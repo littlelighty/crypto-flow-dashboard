@@ -1,0 +1,17 @@
+{
+  "_comment": "TEST DATA — not real market data",
+  "stablecoins": {
+    "start": "2026-10-01",
+    "initial_usd": [280000000000.01, 172000000000.02, 69000000000.03],
+    "daily_change_usd": [300000000, 120000000, 135000000]
+  },
+  "etf": {
+    "end": "2025-02-05",
+    "daily_usd_m": 125.7,
+    "missing_day": "2025-01-17"
+  },
+  "funding": {
+    "date": "2026-12-10",
+    "rates": ["0.0001", "-0.00002", "0.0002"]
+  }
+}

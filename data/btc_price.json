@@ -1,0 +1,919 @@
+{
+  "date_basis": "UTC day",
+  "rows": [
+    {
+      "close": 64106.56,
+      "date": "2026-08-04",
+      "open": 63520.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64665.23,
+      "date": "2026-08-05",
+      "open": 64106.55,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64323.61,
+      "date": "2026-08-06",
+      "open": 64665.24,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64923.19,
+      "date": "2026-08-07",
+      "open": 64323.61,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64962.6,
+      "date": "2026-08-08",
+      "open": 64923.2,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64901.59,
+      "date": "2026-08-09",
+      "open": 64962.6,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63970.01,
+      "date": "2026-08-10",
+      "open": 64901.59,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63600.0,
+      "date": "2026-08-11",
+      "open": 63970.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63479.99,
+      "date": "2026-08-12",
+      "open": 63600.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63490.86,
+      "date": "2026-08-13",
+      "open": 63479.99,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63043.56,
+      "date": "2026-08-14",
+      "open": 63490.86,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63086.01,
+      "date": "2026-08-15",
+      "open": 63043.56,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 62900.0,
+      "date": "2026-08-16",
+      "open": 63086.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64532.1,
+      "date": "2026-08-17",
+      "open": 62900.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64725.42,
+      "date": "2026-08-18",
+      "open": 64532.11,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 69334.79,
+      "date": "2026-08-19",
+      "open": 64725.42,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 73025.15,
+      "date": "2026-08-20",
+      "open": 69334.78,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78338.03,
+      "date": "2026-08-21",
+      "open": 73027.02,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77074.93,
+      "date": "2026-08-22",
+      "open": 78338.03,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77734.0,
+      "date": "2026-08-23",
+      "open": 77074.94,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78992.75,
+      "date": "2026-08-24",
+      "open": 77734.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78539.14,
+      "date": "2026-08-25",
+      "open": 78992.76,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 79023.75,
+      "date": "2026-08-26",
+      "open": 78539.13,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80249.58,
+      "date": "2026-08-27",
+      "open": 79023.75,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77845.87,
+      "date": "2026-08-28",
+      "open": 80249.59,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78230.0,
+      "date": "2026-08-29",
+      "open": 77845.88,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77682.0,
+      "date": "2026-08-30",
+      "open": 78230.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78581.29,
+      "date": "2026-08-31",
+      "open": 77682.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77439.0,
+      "date": "2026-09-01",
+      "open": 78581.3,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77340.01,
+      "date": "2026-09-02",
+      "open": 77439.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81270.37,
+      "date": "2026-09-03",
+      "open": 77340.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 79660.77,
+      "date": "2026-09-04",
+      "open": 81270.37,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 79831.75,
+      "date": "2026-09-05",
+      "open": 79660.77,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80341.83,
+      "date": "2026-09-06",
+      "open": 79831.75,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 79112.01,
+      "date": "2026-09-07",
+      "open": 80341.83,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78455.8,
+      "date": "2026-09-08",
+      "open": 79112.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78306.43,
+      "date": "2026-09-09",
+      "open": 78455.8,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76568.72,
+      "date": "2026-09-10",
+      "open": 78306.43,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77225.7,
+      "date": "2026-09-11",
+      "open": 76568.73,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77278.73,
+      "date": "2026-09-12",
+      "open": 77225.71,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76842.01,
+      "date": "2026-09-13",
+      "open": 77278.73,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78189.21,
+      "date": "2026-09-14",
+      "open": 76842.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 75644.48,
+      "date": "2026-09-15",
+      "open": 78189.2,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76206.01,
+      "date": "2026-09-16",
+      "open": 75644.48,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76417.01,
+      "date": "2026-09-17",
+      "open": 76206.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80883.87,
+      "date": "2026-09-18",
+      "open": 76417.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81249.99,
+      "date": "2026-09-19",
+      "open": 80883.86,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81178.0,
+      "date": "2026-09-20",
+      "open": 81249.99,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 86620.0,
+      "date": "2026-09-21",
+      "open": 81178.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 86208.56,
+      "date": "2026-09-22",
+      "open": 86620.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84397.6,
+      "date": "2026-09-23",
+      "open": 86208.57,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84410.24,
+      "date": "2026-09-24",
+      "open": 84397.6,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84099.99,
+      "date": "2026-09-25",
+      "open": 84410.24,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84433.1,
+      "date": "2026-09-26",
+      "open": 84100.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84472.0,
+      "date": "2026-09-27",
+      "open": 84433.11,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83500.01,
+      "date": "2026-09-28",
+      "open": 84472.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83663.66,
+      "date": "2026-09-29",
+      "open": 83500.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83623.6,
+      "date": "2026-09-30",
+      "open": 83663.66,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84880.05,
+      "date": "2026-10-01",
+      "open": 83623.59,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84518.01,
+      "date": "2026-10-02",
+      "open": 84880.05,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84753.56,
+      "date": "2026-10-03",
+      "open": 84518.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 86530.0,
+      "date": "2026-10-04",
+      "open": 84753.57,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 85766.87,
+      "date": "2026-10-05",
+      "open": 86530.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 85549.93,
+      "date": "2026-10-06",
+      "open": 85766.87,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83321.81,
+      "date": "2026-10-07",
+      "open": 85549.94,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81754.45,
+      "date": "2026-10-08",
+      "open": 83321.81,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 82635.55,
+      "date": "2026-10-09",
+      "open": 81754.46,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 82988.36,
+      "date": "2026-10-10",
+      "open": 82635.56,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83773.12,
+      "date": "2026-10-11",
+      "open": 82988.35,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81850.0,
+      "date": "2026-10-12",
+      "open": 83773.12,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83169.0,
+      "date": "2026-10-13",
+      "open": 81850.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81682.01,
+      "date": "2026-10-14",
+      "open": 83169.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 82245.93,
+      "date": "2026-10-15",
+      "open": 81682.02,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81615.64,
+      "date": "2026-10-16",
+      "open": 82245.93,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81491.04,
+      "date": "2026-10-17",
+      "open": 81615.91,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 82116.0,
+      "date": "2026-10-18",
+      "open": 81491.04,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81938.4,
+      "date": "2026-10-19",
+      "open": 82116.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 83028.15,
+      "date": "2026-10-20",
+      "open": 81938.39,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 84093.42,
+      "date": "2026-10-21",
+      "open": 83028.14,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81416.09,
+      "date": "2026-10-22",
+      "open": 84093.42,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81189.43,
+      "date": "2026-10-23",
+      "open": 81416.09,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80888.16,
+      "date": "2026-10-24",
+      "open": 81189.44,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80154.09,
+      "date": "2026-10-25",
+      "open": 80888.15,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80150.56,
+      "date": "2026-10-26",
+      "open": 80154.09,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80909.77,
+      "date": "2026-10-27",
+      "open": 80150.56,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 81343.5,
+      "date": "2026-10-28",
+      "open": 80909.77,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77991.89,
+      "date": "2026-10-29",
+      "open": 81343.51,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77368.77,
+      "date": "2026-10-30",
+      "open": 77991.89,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77582.02,
+      "date": "2026-10-31",
+      "open": 77368.76,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 78354.0,
+      "date": "2026-11-01",
+      "open": 77582.02,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76816.0,
+      "date": "2026-11-02",
+      "open": 78354.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 77453.86,
+      "date": "2026-11-03",
+      "open": 76816.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 80504.01,
+      "date": "2026-11-04",
+      "open": 77453.85,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 76088.01,
+      "date": "2026-11-05",
+      "open": 80504.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 75844.0,
+      "date": "2026-11-06",
+      "open": 76088.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 75867.59,
+      "date": "2026-11-07",
+      "open": 75844.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 74851.44,
+      "date": "2026-11-08",
+      "open": 75867.58,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 75368.41,
+      "date": "2026-11-09",
+      "open": 74851.44,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 73796.06,
+      "date": "2026-11-10",
+      "open": 75368.41,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 74015.19,
+      "date": "2026-11-11",
+      "open": 73796.06,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 71460.0,
+      "date": "2026-11-12",
+      "open": 74015.2,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 68314.0,
+      "date": "2026-11-13",
+      "open": 71460.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64150.0,
+      "date": "2026-11-14",
+      "open": 68314.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 65351.05,
+      "date": "2026-11-15",
+      "open": 64150.01,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64882.87,
+      "date": "2026-11-16",
+      "open": 65351.05,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 64947.35,
+      "date": "2026-11-17",
+      "open": 64882.88,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 63068.22,
+      "date": "2026-11-18",
+      "open": 64947.36,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 61986.73,
+      "date": "2026-11-19",
+      "open": 63068.21,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 58951.51,
+      "date": "2026-11-20",
+      "open": 61986.73,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 60215.77,
+      "date": "2026-11-21",
+      "open": 58951.51,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 61271.08,
+      "date": "2026-11-22",
+      "open": 60215.78,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 61270.93,
+      "date": "2026-11-23",
+      "open": 61271.09,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 59832.0,
+      "date": "2026-11-24",
+      "open": 61270.92,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 60458.01,
+      "date": "2026-11-25",
+      "open": 59832.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 60577.18,
+      "date": "2026-11-26",
+      "open": 60458.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 59923.1,
+      "date": "2026-11-27",
+      "open": 60577.18,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 59373.34,
+      "date": "2026-11-28",
+      "open": 59923.1,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 60013.02,
+      "date": "2026-11-29",
+      "open": 59373.34,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 59612.76,
+      "date": "2026-11-30",
+      "open": 60013.02,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 59696.32,
+      "date": "2026-12-01",
+      "open": 59612.77,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 58934.83,
+      "date": "2026-12-02",
+      "open": 59696.32,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 52853.16,
+      "date": "2026-12-03",
+      "open": 58934.83,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 45500.0,
+      "date": "2026-12-04",
+      "open": 52853.16,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 43078.71,
+      "date": "2026-12-05",
+      "open": 45500.0,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 46428.74,
+      "date": "2026-12-06",
+      "open": 43077.93,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 47428.06,
+      "date": "2026-12-07",
+      "open": 46428.48,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 47328.08,
+      "date": "2026-12-08",
+      "open": 47427.88,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 50433.05,
+      "date": "2026-12-09",
+      "open": 47328.09,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 46920.25,
+      "date": "2026-12-10",
+      "open": 50431.94,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 47005.35,
+      "date": "2026-12-11",
+      "open": 46921.02,
+      "source": "binance",
+      "status": "provisional"
+    }
+  ],
+  "schema_version": 1,
+  "source": "binance",
+  "source_url": "https://api.binance.com/api/v3/klines",
+  "unit": "USDT"
+}

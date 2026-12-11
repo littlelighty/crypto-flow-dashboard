@@ -1,0 +1,86 @@
+{
+  "retCode": 0,
+  "retMsg": "OK",
+  "result": {
+    "category": "linear",
+    "list": [
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00002036",
+        "fundingRateTimestamp": "1797004800000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00003771",
+        "fundingRateTimestamp": "1796976000000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.0000424",
+        "fundingRateTimestamp": "1796947200000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00000231",
+        "fundingRateTimestamp": "1796918400000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00002822",
+        "fundingRateTimestamp": "1796889600000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00000676",
+        "fundingRateTimestamp": "1796860800000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00002156",
+        "fundingRateTimestamp": "1796832000000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.00001214",
+        "fundingRateTimestamp": "1796803200000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.0000247",
+        "fundingRateTimestamp": "1796774400000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.00000276",
+        "fundingRateTimestamp": "1796745600000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00000065",
+        "fundingRateTimestamp": "1796716800000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.00004055",
+        "fundingRateTimestamp": "1796688000000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00001133",
+        "fundingRateTimestamp": "1796659200000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "-0.00006537",
+        "fundingRateTimestamp": "1796630400000"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fundingRate": "0.00000802",
+        "fundingRateTimestamp": "1796601600000"
+      }
+    ]
+  },
+  "retExtInfo": {},
+  "time": 1797008202217
+}

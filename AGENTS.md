@@ -5,11 +5,16 @@
 
 ## 1. 專案概覽
 - **專案目標**：Crypto Capital Flow & Market Health Dashboard — 追蹤 BTC 現貨 ETF 每日淨流入／出、穩定幣每日淨流入／出（含 USDT／USDC／Others 拆分）、恐懼貪婪指數與少數健康度指標，含 30 日滾動淨值，每日更新；簡潔好看、支援 Dark Mode 開關。
-- **主要技術棧**：待 PLAN.md 核准後決定（見 PLAN.md 架構章節）。
-- **目錄結構**：`DATA_SOURCES.md`（已驗證資料來源）、`PLAN.md`（計畫）、`PLAN_REVIEW.md`（計畫審查）；實作後再補 `src/`、`tests/`。
+- **主要技術棧**：Python 3.13、requests、BeautifulSoup（內建 html.parser）、pytest、靜態 HTML／CSS／JavaScript、本地 ECharts 6.1.0。
+- **目錄結構**：`DATA_SOURCES.md`（已驗證資料來源）、`PLAN.md`（計畫）、`PLAN_REVIEW.md`（計畫審查）；另有 `src/flowdash/`（資料管線）、`site/`（靜態儀表板）、`tests/`（離線測試）、`scripts/`（每日更新）。
 
 ## 2. 常用指令
-- 待實作後補上（安裝、更新資料、build、測試）。
+- 新環境以 `python3.13 -m venv .venv && .venv/bin/python -m pip install -r requirements.lock` 建立虛擬環境並安裝依賴。
+- 從 repo 根目錄執行 `PYTHONPATH=src .venv/bin/python -m flowdash backfill --days 130` 回補市場資料。
+- 日常更新可在 repo 根目錄執行 `PYTHONPATH=src .venv/bin/python -m flowdash update`，或從任意工作目錄以 `scripts/daily_update.sh` 的絕對路徑執行更新與 build。
+- 在 repo 根目錄使用 `PYTHONPATH=src .venv/bin/python -m flowdash build` 離線產生儀表板。
+- 離線測試使用 `.venv/bin/pytest -q`。
+- 本機預覽使用 `.venv/bin/python -m http.server 8000 --bind 127.0.0.1 -d site`。
 
 ## 3. 工作流程規範
 - **計畫落檔**：實作前先依需求產生或更新 `PLAN.md`，列出具體步驟與驗收條件。

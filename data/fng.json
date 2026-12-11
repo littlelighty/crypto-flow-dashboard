@@ -1,0 +1,919 @@
+{
+  "date_basis": "UTC day",
+  "rows": [
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-08-04",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 25
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-05",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 27
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-08-06",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 25
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-07",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-08",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 30
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-09",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 31
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-10",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 30
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-11",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-12",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 27
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-13",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-14",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-15",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 34
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-16",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 34
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-17",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 31
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-18",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 41
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-08-19",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 46
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-20",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 62
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-21",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 72
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-22",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-23",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 66
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-24",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-25",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 74
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-26",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 65
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-27",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-28",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-29",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 68
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-30",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-08-31",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 62
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-01",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-02",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 63
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-03",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 65
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-04",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 74
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-05",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-06",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-07",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-08",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-09",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 66
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-10",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-11",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 56
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-12",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 63
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-13",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 61
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-14",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 57
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-15",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-09-16",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 51
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-09-17",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 50
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-18",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 56
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-19",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-20",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-21",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 70
+    },
+    {
+      "classification": "Extreme Greed",
+      "date": "2026-09-22",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 78
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-23",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-24",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-25",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-26",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 74
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-27",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 70
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-28",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 74
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-29",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-09-30",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-01",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 74
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-02",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 72
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-03",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 67
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-04",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 65
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-05",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 70
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-06",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 73
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-07",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 71
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-08",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 64
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-09",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 59
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-10",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 64
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-11",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 61
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-12",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 69
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-13",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 57
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-14",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 62
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-15",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 53
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-16",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 63
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-17",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 55
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-18",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 53
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-19",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 59
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-20",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 55
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-21",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 63
+    },
+    {
+      "classification": "Greed",
+      "date": "2026-10-22",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 68
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-23",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 50
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-24",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 51
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-25",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 54
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-26",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 50
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-27",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 48
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-28",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 51
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-10-29",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 51
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-10-30",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 30
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-10-31",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 30
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-01",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 34
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-02",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 37
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-03",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 26
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-04",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 34
+    },
+    {
+      "classification": "Neutral",
+      "date": "2026-11-05",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 50
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-06",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 28
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-07",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 25
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-08",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 28
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-09",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-10",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 32
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-11",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 29
+    },
+    {
+      "classification": "Fear",
+      "date": "2026-11-12",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 28
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-13",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 20
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-14",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 13
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-15",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 10
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-16",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 10
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-17",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-18",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-19",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 10
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-20",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-21",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-22",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-23",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-24",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-25",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 13
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-26",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-27",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-28",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 10
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-29",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 11
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-11-30",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 19
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-01",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-02",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 12
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-03",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 13
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-04",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 6
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-05",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 9
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-06",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 8
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-07",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 6
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-08",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 7
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-09",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 5
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-10",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 5
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-11",
+      "fetched_utc": "2026-12-11T17:27:39.010628Z",
+      "status": "final",
+      "value": 5
+    }
+  ],
+  "schema_version": 1,
+  "source": "alternative.me",
+  "source_url": "https://api.alternative.me/fng/",
+  "unit": "index_0_100"
+}

@@ -93,3 +93,21 @@
 | Binance 資金費率時間戳 | `.../fapi/v1/fundingRate?symbol=BTCUSDT&limit=1000&startTime=...` | 200；`fundingTime` 實測帶 **0–4 ms 偏移**（如 …00.002、…00.004）→ 解析時必須對齊整點再分桶 |
 | OKX 資金費率歷史 | `.../public/funding-rate-history?instId=BTC-USDT-SWAP&limit=100` | 200；單次 100 筆 ≈ 33 天（2026-11-08 起）→ 單次請求不足 90D，需分頁 |
 | Bybit 資金費率歷史 | `.../v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=200` | 200；單次 200 筆 ≈ 67 天（2026-10-06 起）→ 單次請求不足 90D，需分頁 |
+
+## 7. v1 實作驗證
+
+錄製時間為 2026-12-11 16:56:42 UTC。裁切方式及實際請求 URL 參見 [錄製 fixture 說明](tests/fixtures/recorded/README.md)。v1 的擷取與結算口徑如下。
+
+| 來源 | 觀測日與單位 | 更新及計算 |
+|---|---|---|
+| Farside | 美東交易日，US$m | 每交易日盤後更新。採來源 Total，美東次日 01:00 後且有數值才定稿。按 30 個日曆日內的交易日加總 |
+| DeFiLlama | UTC 日，USD | 每日存量，當日可隨即時快照變動。取 USD 錨定的流通量與前日或 30 日前作差 |
+| Alternative.me | UTC 日，0–100 分 | 每日一筆，取得即 final，最近 2 日可修正。30 日曆日均值須有連續觀測 |
+| Binance／Bybit 價格 | UTC 日，USDT／BTC | 日更請求 4 筆現貨／永續日 K，UTC 次日 01:00 才定稿。Bybit 備援可補新日與更新暫定日，已定稿的 Binance 現貨列維持原值 |
+| Binance／Bybit 資金費率 | UTC 整點，比率 | 錄製時兩者每 8 小時結算。每日更新保留 UTC 日起點落在最近 72 小時內的資料，另讀前一日以推算首筆間隔。單一來源 UTC 日的結算間隔限 1、2、4 或 8 小時，總和須為 24 小時。完整日內各筆費率加總後乘 365 得簡單年化。7 日曆日均值只取有效日 |
+
+- **NYSE 交叉檢查**。Farside 的 749 個日期列中，733 個為交易日，覆蓋 2024-01-11 至 2026-12-11 期間所有應有交易日。另有 16 個全基金為破折號、Total 為 0.0 的休市占位，解析時排除，其中包含 2025-01-09 國喪休市。2024–2028 已與公告核對，2029–2030 為依 NYSE 規則預列，待年度公告確認。 [NYSE 2024–2026 公告](https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx) · [NYSE 2026–2028 日曆](https://www.nyse.com/trade/hours-calendars) · [國喪休市公告](https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx) · [NYSE 休市規則](https://www.nyse.com/publicdocs/nyse/regulation/nyse/NYSE_Rules.pdf#page=44)
+- **Farside 結算**。錄製檔中 2026-12-11 為 pending，12-10 為 −40.8 US$m，12-09 為 +177.1 US$m。動態容差在該份全歷史錄製中未觸發加總異常。單次錄製無法確認 IBIT 的盤後公布時間，程式與 DST 測試依 PLAN §4 的閘門執行。
+- **DeFiLlama 原子讀取**。同份錄製的 3,300 日範圍內，三值齊備的日期均滿足 Others ≥ 0。USDC 比 Total 與 USDT 晚出現的歷史以 null 表示。
+- **限量端點與分頁**。錄製確認 Binance 日 K 取得 130 筆、Bybit 日 K 取得 200 筆。兩家費率均已驗證欄位與時間對齊，Binance 以 startTime 向前分段，Bybit 依官方文件使用 endTime 分頁。錄製回應沒有游標，程式也支援回應提供 nextPageCursor 時續頁。跨頁行為由 mock 驗證。 [Binance 資金費率 API](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History) · [Bybit 日 K](https://bybit-exchange.github.io/docs/v5/market/kline) · [Bybit 資金費率 API](https://bybit-exchange.github.io/docs/v5/market/history-fund-rate)
+- **Alternative.me**。錄製中 UTC 當日值為 5（Extreme Fear），倒數接近下一個 UTC 換日。v1 採取得即 final，並在 2 日窗內接受修訂。

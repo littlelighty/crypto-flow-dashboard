@@ -1,6 +1,6 @@
 # PLAN.md — Crypto Capital Flow & Market Health Dashboard
 
-> 狀態：修訂版 v2，已整合 PLAN_REVIEW.md 審查，待 Alex 核准（見 §7）。撰寫日：2026-12-12（Asia/Taipei）。
+> 狀態：修訂版 v2，已整合 PLAN_REVIEW.md 審查，Alex 已核准，§7 採預設建議（本次實作範圍見 §6.1）。撰寫日：2026-12-12（Asia/Taipei）。
 > 數字與端點以 DATA_SOURCES.md（§1–§6 實測）為準；標「待確認」者實作時以 recorded fixture 或官方文件補驗。審查採納對照見 §8。
 
 ## 0. v1 範圍
@@ -43,7 +43,7 @@
 ### 1.3 Upsert、覆寫窗與修正規則
 - 寫入：讀舊檔 → 合併 → 依主鍵排序 → 寫暫存檔 → `os.replace`；JSON 以 `allow_nan=False`、key 排序寫出。
 - 冪等：同回應重跑 byte-identical；`fetched_utc` 僅在該列值變動時更新。
-- 覆寫窗（窗內 `provisional` 一律可覆寫）：
+- 已定稿列的覆寫窗。未定稿的每日列可在窗外更新或升級。
   | 來源 | 窗口 |
   |---|---|
   | ETF | 最近 10 個交易日列 |
@@ -51,7 +51,7 @@
   | 資金費率 | 最近 72 小時（以完整 UTC 日為單位換源） |
   | 穩定幣 | 每次取完整序列、逐日比對（不限 7 日，見下） |
 - **final 列的差異**：
-  - ETF、FNG、價格、資金費率：窗內 final→final 差異 → 覆寫，寫入 `status.json` 修正摘要並通知；窗外 → **不覆寫**，記 `historical_drift` 並通知。容差：ETF 0.05 US$m；價格 0.01%；FNG、費率完全相等。
+  - ETF、FNG、價格、資金費率的同源差異在窗內覆寫，寫入 `status.json` 修正摘要。窗外保留已定稿資料並記錄 `historical_drift`。容差為 ETF 0.05 US$m、價格 0.01%，FNG 與費率比較實際值。Bybit 價格備援保留 Binance 已定稿列，跨源差異免記 `historical_drift`。
   - 穩定幣：任一 **final 日**差異超過 `max($1M, 0.01%)`（預設門檻，待確認）即判定**口徑跳變**，**禁止局部覆寫**（審查 🔴#2：局部覆寫會在交界製造假流入）。預設 **B**：自動備份舊檔至 `data/snapshots/<日期>/`，整段一致替換，寫入 diff 摘要並通知；備選 **A**：中止寫入並通知，待人工執行 `flowdash reconcile stablecoins`（見 §7 #1）。
   - 穩定幣僅 provisional 日差異 → 直接覆寫，不屬口徑跳變。
 - 永不刪列；缺列依 §1.5 覆蓋檢查。
@@ -115,7 +115,7 @@ DeFi TVL 延後 v2：它以 USD 計價、隨幣價機械性漲跌，不是資金
 - **穩定幣日淨流** `ΔX_t = C_X(t) − C_X(t−1)`，X ∈ {Total, USDT, USDC}，皆取 `totalCirculatingUSD.peggedUSD`；任一端點缺 → null。
 - **Others 恆等式**：`C_O = C_Total − C_USDT − C_USDC`，故 `ΔTotal ≡ ΔUSDT + ΔUSDC + ΔOthers`。計算以 `Decimal` 進行，容差 **1e-2 USD**（float64 在 2.8×10¹¹ 量級的 1 ULP 約 6×10⁻⁵ USD，1e-6 不可行）。
 - **穩定幣 30D**：`R30_X(t) = C_X(t) − C_X(t−30)`；兩端皆需有值且中間無缺日，否則 null。
-- **資金費率**：時間戳對齊最近整點（容忍 ±60 s，超出報異常）；`interval_h` 為相鄰時間戳差四捨五入之整數小時。日費率 `r_daily = Σ rate`（同源、同 UTC 日、間隔加總 = 24h；否則當日 null，不補）；年化（簡單、不複利）`APR = r_daily × 365`。另顯示 7D 平均 APR（僅取有效日）。
+- **資金費率**：時間戳對齊最近整點（容忍 ±60 s，超出報異常）。`interval_h` 為對齊後的相鄰整點差，限 1、2、4、8 小時，其餘間隔記為 null 並報異常。日費率 `r_daily = Σ rate`（同源、同 UTC 日、間隔加總 = 24h；否則當日 null，不補）；年化（簡單、不複利）`APR = r_daily × 365`。另顯示 7D 平均 APR（僅取有效日）。
 - **狀態（UTC 日 D 的列）**：穩定幣、價格：`fetched_utc ≥ D+1 00:00 UTC + 結算緩衝`（預設 1 小時，待確認）才升為 `final`，否則 `provisional`；過期也不自動升格。FNG：取得即 `final`（與 DATA_SOURCES §3「最新值於 time_until_update 後改變」有張力，P1 實測後定案，§7 #10）。
 - **單位**：單日流量一律 US$m（不足 US$1B 時亦然）；30D 與流通量 US$B（2 位小數）；ETF 單日 1 位小數；費率 %；正負號一律顯示。
 - **Freshness**（每來源一顆，門檻見 §7 #9）：
@@ -197,6 +197,20 @@ BeautifulSoup 指定 `html.parser`（免裝 lxml）。
 | P5 前端 | 頁面、ECharts、雙通道卡、主題兩態、CSP、免責 | 375px 與 1440px 版面正常；主題切換重整後保留、無閃爍；null 為斷點；`innerHTML` 搜尋為零；`dashboard.json` 契約測試（欄位完整、無 NaN）通過；console 無錯誤 |
 | P6 routine | `daily_update.sh`、launchd、fcntl 鎖、就緒檢查、通知 | 模擬斷網／錯誤 URL → update exit ≠ 0、build 仍執行、收到通知、UI 紅條；重複觸發被鎖擋下；連跑兩次 `data/` 不變 |
 | P7 文件 | README（vendored ECharts 版本與 SHA-256、預覽指令）、AGENTS.md §2 指令 | 新人照 README 10 分鐘內本機預覽 |
+
+### 6.1 本次實作執行方式
+
+- P0–P3 依序驗證離線骨架、錄製回應解析、原子儲存與計算；P1 從單次錄製確認欄位及狀態，有待多時點觀測的公布時間列入資料來源紀錄。
+- P5 以本機靜態頁面搭配離線產物驗證 375px／1440px、主題持久化、CSP 與資料缺漏。P6 實作每日腳本與 fcntl 鎖，排程由 Linux box 管理，通知寫入 log 與 status.json；僅 macOS 有 osascript 時加發桌面通知。P7 更新操作文件。
+- P4 真實回補由 Alex 另行執行。本次以錄製與合成資料測試，HTTP 一律使用 mock，最後執行完整 pytest。
+
+### 6.2 Antigravity 程式碼審查修正
+
+1. 設定 `src/` 套件及日曆資源，移除根目錄符號連結。以本機套件離線安裝 editable，並驗證任意工作目錄的 CLI、乾淨排程環境及 update／build 的成功與失敗退出碼。
+2. 允許窗外未定稿列更新及升級，保護已定稿列。驗證價格請求筆數、Bybit 備援與 Binance 定稿資料共存，以及費率日更與 72 小時覆寫窗對齊。驗收時保留同源歷史差異警告。
+3. 驗證費率間隔白名單及 ETF 美東時間閘門。覆蓋 16 小時間隔、4→8 小時切換、無基金明細卻有非零 Total，以及未到閘門時 ETF 日流量與 30D 留白的情境。
+4. 驗證 ETF 長條圖圖例與負值配色，以及不合法來源 URL 的純文字呈現。逐段執行相關離線測試，最後執行 `.venv/bin/pytest -q`，核對歷史資料與 ECharts 檔案的雜湊，並在 `CODE_REVIEW.md` 記錄結果及延後項目。
+5. 補齊審查列出的既有邊界測試，涵蓋穩定幣資料覆蓋與備份、FNG 覆寫及均值、日曆範圍、HTTP 失敗分支與日 K 分頁。
 
 ### 安全檢查清單（每個 PR／階段結束確認）
 - [ ] 只呼叫 §1.1 列出的公開 GET 端點；無 POST、下單、轉帳、簽章程式碼
