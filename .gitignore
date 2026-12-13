@@ -8,3 +8,6 @@ __pycache__/
 /tests/fixtures/recorded/raw/
 .pytest_cache/
 /preview-*.png
+
+# Yahoo snapshots and revision backups are local only
+/data/macro_raw/

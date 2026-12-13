@@ -26411,11 +26411,11 @@
     },
     {
       "date": "2026-12-13",
-      "fetched_utc": "2026-12-13T05:40:12.783501Z",
+      "fetched_utc": "2026-12-13T10:51:17.013946Z",
       "status": "provisional",
-      "total_circ_usd": 281070875954.5,
-      "usdc_circ_usd": 69734634103.42,
-      "usdt_circ_usd": 172318003427.66
+      "total_circ_usd": 281104929192.75,
+      "usdc_circ_usd": 69733587138.62,
+      "usdt_circ_usd": 172319727642.22
     }
   ],
   "schema_version": 1,

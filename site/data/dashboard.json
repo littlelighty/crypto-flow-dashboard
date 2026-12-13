@@ -4,7 +4,7 @@
       "expected_date": null,
       "failed": false,
       "label": "BTC 價格",
-      "last_success_utc": "2026-12-13T05:40:15.945929Z",
+      "last_success_utc": "2026-12-13T10:51:19.956417Z",
       "latest_observation": "2026-12-13",
       "state": "fresh"
     },
@@ -12,7 +12,7 @@
       "expected_date": "2026-12-11",
       "failed": false,
       "label": "BTC 現貨 ETF",
-      "last_success_utc": "2026-12-13T05:40:11.821692Z",
+      "last_success_utc": "2026-12-13T10:51:16.222104Z",
       "latest_observation": "2026-12-11",
       "state": "fresh"
     },
@@ -20,7 +20,7 @@
       "expected_date": null,
       "failed": false,
       "label": "恐懼貪婪指數",
-      "last_success_utc": "2026-12-13T05:40:14.424625Z",
+      "last_success_utc": "2026-12-13T10:51:18.579735Z",
       "latest_observation": "2026-12-13",
       "state": "fresh"
     },
@@ -28,25 +28,25 @@
       "expected_date": null,
       "failed": false,
       "label": "永續資金費率",
-      "last_success_utc": "2026-12-13T05:40:15.948319Z",
-      "latest_observation": "2026-12-13T00:00:00Z",
+      "last_success_utc": "2026-12-13T10:51:19.958234Z",
+      "latest_observation": "2026-12-13T08:00:00Z",
       "state": "fresh"
     },
     "stablecoins": {
       "expected_date": null,
       "failed": false,
       "label": "穩定幣流通量",
-      "last_success_utc": "2026-12-13T05:40:12.914069Z",
+      "last_success_utc": "2026-12-13T10:51:17.134514Z",
       "latest_observation": "2026-12-13",
       "state": "fresh"
     }
   },
   "data_available": true,
   "errors": [],
-  "generated_utc": "2026-12-13T05:40:17.503455Z",
+  "generated_utc": "2026-12-13T10:51:34.668943Z",
   "kpis": {
     "btc_price": {
-      "close": 48443.88,
+      "close": 47689.94,
       "date": "2026-12-13",
       "open": 47625.37,
       "source": "binance",
@@ -126,7 +126,7 @@
       "window_start": "2026-11-13"
     }
   },
-  "last_updated_utc": "2026-12-13T05:40:15.948319Z",
+  "last_updated_utc": "2026-12-13T10:51:19.958234Z",
   "methodology": [
     {
       "label": "ETF",
@@ -793,7 +793,7 @@
         "status": "final"
       },
       {
-        "close": 48443.88,
+        "close": 47689.94,
         "date": "2026-12-13",
         "open": 47625.37,
         "source": "binance",
@@ -3230,7 +3230,7 @@
         "avg_apr_7d": 0.0012130166666666667,
         "daily_rate": null,
         "date": "2026-12-13",
-        "settlements": 1,
+        "settlements": 2,
         "source": "binance",
         "status": "incomplete",
         "valid_days_7d": 6
@@ -5832,27 +5832,27 @@
         "anomaly": [],
         "baseline_date": "2026-11-13",
         "circulation_usd_b": {
-          "fiat": 242.05263753108,
-          "others": 39.01823842342,
-          "total": 281.0708759545,
-          "usdc": 69.73463410342,
-          "usdt": 172.31800342766
+          "fiat": 242.05331478084,
+          "others": 39.05161441191,
+          "total": 281.10492919275,
+          "usdc": 69.73358713862,
+          "usdt": 172.31972764222
         },
         "daily_usd_m": {
-          "fiat": 140.21106108,
-          "others": 76.18327042,
-          "total": 216.3943315,
-          "usdc": 34.23867142,
-          "usdt": 105.97238966
+          "fiat": 140.88831084,
+          "others": 109.55925891,
+          "total": 250.44756975,
+          "usdc": 33.19170662,
+          "usdt": 107.69660422
         },
         "date": "2026-12-13",
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
-          "fiat": -2.94408353092,
-          "others": -2.90987079658,
-          "total": -5.8539543275,
-          "usdc": 0.27306559442,
-          "usdt": -3.21714912534
+          "fiat": -2.94340628116,
+          "others": -2.87649480809,
+          "total": -5.81990108925,
+          "usdc": 0.27201862962,
+          "usdt": -3.21542491078
         },
         "status": "provisional",
         "window_start": "2026-11-14"

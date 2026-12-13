@@ -42,3 +42,7 @@ def etf_gate(day):
 def dates(start, end):
     for offset in range((end - start).days + 1):
         yield start + offset * DAY
+
+
+def equity_gate(day):
+    return datetime.combine(day, time(18), ET)

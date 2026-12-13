@@ -1,5 +1,6 @@
 import argparse
 import logging
+import os
 from pathlib import Path
 
 from .build import run_build
@@ -28,6 +29,44 @@ def _record_build_status(root, now, error=None):
         write_json(path, status)
 
 
+def _run_macro(root, clock, client=None):
+    # Protect the crypto result even if importing a macro module or recording
+    # the failure itself fails. Both operations run under the existing lock.
+    building = client is None
+    try:
+        from .macro_update import record_macro_status, run_macro_update
+
+        if os.environ.get("FLOWDASH_MACRO", "on").strip().lower() == "off":
+            record_macro_status(root, disabled=True)
+            if building:
+                from .macro_build import mark_macro_stale
+
+                mark_macro_stale(root, clock(), disabled=True)
+            return
+        try:
+            if building:
+                from .macro_build import run_macro_build
+
+                run_macro_build(root, clock())
+                record_macro_status(root, disabled=False, build_error=None)
+            else:
+                run_macro_update(root, client, clock)
+        except Exception as exc:
+            action = "build" if building else "update"
+            message = f"{type(exc).__name__} during macro {action}"
+            LOG.warning("%s", message)
+            if building:
+                now = clock()
+                record_macro_status(root, disabled=False, build_error={"time_utc": iso_utc(now), "message": message})
+                from .macro_build import mark_macro_stale
+
+                mark_macro_stale(root, now)
+            else:
+                record_macro_status(root, disabled=False, error=message, last_attempt_utc=iso_utc(clock()))
+    except Exception as exc:
+        LOG.warning("Macro unavailable (%s)", type(exc).__name__)
+
+
 def main(argv=None, *, root=ROOT, clock=utc_now, client_factory=HttpClient):
     parser = argparse.ArgumentParser(prog="flowdash")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -46,11 +85,16 @@ def main(argv=None, *, root=ROOT, clock=utc_now, client_factory=HttpClient):
                 except (ValueError, OSError, TypeError, KeyError) as exc:
                     _record_build_status(root, now, f"{type(exc).__name__} while building dashboard")
                     raise
-                _record_build_status(root, now)
-                LOG.info("Wrote site/data/dashboard.json")
-                return 0
+                else:
+                    _record_build_status(root, now)
+                    LOG.info("Wrote site/data/dashboard.json")
+                    return 0
+                finally:
+                    _run_macro(root, lambda: now)
             with client_factory() as client:
-                return run_update(root, client, getattr(args, "days", None), clock)
+                rc = run_update(root, client, getattr(args, "days", None), clock)
+                _run_macro(root, clock, client)
+                return rc
     except (LockBusy, ValueError, OSError, TypeError, KeyError) as exc:
         LOG.error("%s", exc)
         return 1

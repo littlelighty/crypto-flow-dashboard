@@ -2,7 +2,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from .model import DAY, ET, etf_gate
+from .model import DAY, ET, equity_gate, etf_gate
 
 DIRECTORY = Path(__file__).parent
 FIRST_YEAR = 2024
@@ -37,3 +37,12 @@ def expected_etf_date(now):
     if day and eastern < etf_gate(day):
         day = previous_trading_day(day)
     return day
+
+
+def expected_equity_date(now):
+    day = now.astimezone(ET).date()
+    if not calendar_known(day):
+        return None
+    if is_trading_day(day) and now >= equity_gate(day):
+        return day
+    return previous_trading_day(day)

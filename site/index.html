@@ -177,6 +177,76 @@
         <p class="disclaimer">本頁為公開資料的整理與代理指標，非投資建議；資料可能延遲、修正或有誤，請自行查證。</p>
       </footer>
     </div>
+
+    <section id="macro" aria-labelledby="macro-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="macro-title">Macro Credit Stress</h2>
+          <p>美股信用與影子銀行壓力 · 美東交易日 · 除息與分割調整</p>
+        </div>
+        <p><span id="macro-asof"></span> <span class="badge-state" id="macro-freshness"></span></p>
+      </div>
+      <div id="macro-message" class="banner" role="status" hidden></div>
+      <ul class="notices" id="macro-notices" hidden></ul>
+      <div id="macro-body" hidden>
+        <article class="panel macro-status" aria-labelledby="macro-stress-title">
+          <div class="channel-heading">
+            <div>
+              <h3 id="macro-stress-title">信用壓力燈號</h3>
+              <p id="macro-stress-meta"></p>
+            </div>
+            <span class="stress-tag" id="macro-stress"></span>
+          </div>
+          <div id="macro-signals" class="kpi-grid macro-kpis"></div>
+          <details class="channel-help">
+            <summary>如何解讀訊號與門檻</summary>
+            <p>BIZD/XLF 反映 BDC 相對金融類股的表現。BIZD 與 ARCC、ARES、OWL 的成分或業務有重疊，訊號可能同時變動。個別公司的財報也會影響結果。</p>
+            <p>HYG/IEI 比較高收益債與美國公債 ETF，仍受存續期差異與流動性影響，無法直接衡量信用利差。美股收盤與 UTC 日結算不同步，燈號不預測加密貨幣走勢。</p>
+            <dl id="macro-methodology" class="macro-methodology"></dl>
+          </details>
+        </article>
+        <div class="section-heading macro-controls">
+          <div>
+            <h3>區間比較</h3>
+            <p id="macro-rebased-caption"></p>
+          </div>
+          <div class="range-toggle" role="group" aria-label="圖表與表格的比較期間">
+            <button type="button" id="macro-window-30" aria-pressed="false">30D</button>
+            <button type="button" id="macro-window-90" aria-pressed="true">90D</button>
+            <button type="button" id="macro-window-130" aria-pressed="false">130D</button>
+          </div>
+        </div>
+        <div class="chart-grid" id="macro-plots">
+          <article class="panel">
+            <div class="panel-heading"><div>
+              <h3>標的走勢</h3>
+              <p>期初 = 100 · 點選圖例可切換標的</p>
+            </div></div>
+            <div id="chart-macro-rebased" class="chart" role="img" aria-label="九檔標的基準化走勢"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div>
+              <h3>信用比值走勢</h3>
+              <p>期初 = 100 · 左右軸刻度不同，請勿直接比較振幅</p>
+            </div></div>
+            <div id="chart-macro-ratios" class="chart" role="img" aria-label="兩組信用比值基準化走勢"></div>
+          </article>
+        </div>
+        <div class="table-wrap panel" tabindex="0" role="region" aria-label="各標的表現，可左右捲動">
+          <table class="macro-table">
+            <caption id="macro-table-caption">各標的表現</caption>
+            <thead><tr>
+              <th scope="col">標的</th><th scope="col">類別</th><th scope="col">最新定稿日</th>
+              <th scope="col">30D 報酬</th><th scope="col">期間報酬</th>
+              <th scope="col">距期間高點</th><th scope="col">期間對 SPY 超額</th>
+            </tr></thead>
+            <tbody id="macro-table-body"></tbody>
+          </table>
+        </div>
+        <ul id="macro-sources" class="source-list"></ul>
+        <p id="macro-disclaimer" class="disclaimer"></p>
+      </div>
+    </section>
   </main>
 </body>
 </html>

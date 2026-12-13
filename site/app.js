@@ -212,7 +212,7 @@ function commonOptions(rows, color, formatTooltip, plot = {}) {
       axisPointer: { type: "line", lineStyle: { color: color.muted, type: "dashed" } },
       formatter: (points) => {
         const row = rows[points[0]?.dataIndex];
-        return row ? [row.date, ...formatTooltip(row, points[0].dataIndex)].join("\n") : "";
+        return row ? [row.date, ...formatTooltip(row, points[0].dataIndex, points)].join("\n") : "";
       },
     },
   };
@@ -360,6 +360,7 @@ byId("theme-toggle").addEventListener("click", () => {
   }
   syncThemeControl();
   if (charts.size) createCharts();
+  if (macroCharts.size) createMacroCharts();
 });
 
 byId("btc-overlay").addEventListener("change", () => {
@@ -392,4 +393,239 @@ async function loadDashboard() {
   }
 }
 
+const macroChartIds = ["chart-macro-rebased", "chart-macro-ratios"];
+const macroCharts = new Map();
+const macroWindows = ["30", "90", "130"];
+const macroGroups = { shadow: "影子銀行與私募信貸", benchmark: "市場基準", credit: "信用代理" };
+const signalNames = ["平穩", "留意", "承壓"];
+const signalStates = ["calm", "watch", "stress"];
+let macro;
+let macroWindow = "90";
+let macroResizeObserver;
+
+function renderMacroSummary(data) {
+  const { stress, freshness } = data;
+  show("macro-asof", `美東 ${data.asof} · 上次更新 ${taipei(freshness.last_success_utc)}（台北）`);
+  show("macro-stress", stress.label);
+  byId("macro-stress").dataset.stress = stress.state;
+  const meta = [`${stress.available_signals} / 4 項訊號可用`];
+  if (stress.state === "stale") meta.push(`最後計算為${stress.computed_label}`);
+  else if (stress.changed_on) meta.push(`自 ${stress.changed_on} 起`);
+  if (data.asof !== data.expected_date) meta.push(`應到 ${data.expected_date}`);
+  show("macro-stress-meta", meta.join(" · "));
+  const grid = byId("macro-signals");
+  grid.dataset.stress = stress.state;
+  grid.replaceChildren(...stress.signals.map((signal) => {
+    const card = element("article", null, "metric");
+    const line = element("div");
+    const value = element("strong", formatted(signal.value, "percent"));
+    if (signal.value) value.dataset.sign = signal.value > 0 ? "positive" : "negative";
+    if (signal.reason) value.title = signal.reason;
+    const level = element("span", signalNames[signal.level] || "資料不足");
+    level.dataset.stress = signalStates[signal.level] || "unavailable";
+    if (signal.level !== signal.raw_level) level.textContent += "（緩衝）";
+    line.replaceChildren(value, level);
+    const high = data.kpis[signal.key].high_date;
+    const period = signal.base_date ? `${signal.base_date} 至 ${signal.end_date}` : "缺少基準日";
+    card.replaceChildren(element("h3", signal.label), line,
+      element("p", `留意 ${formatted(signal.watch, "percent")} · 承壓 ${formatted(signal.stress, "percent")}`),
+      element("p", period));
+    if (high) card.append(element("p", `高點 ${high}`));
+    return card;
+  }));
+}
+
+function renderMacroStatus(data) {
+  show("macro-freshness", freshnessLabels[data.freshness.state]);
+  byId("macro-freshness").dataset.state = data.freshness.state;
+  const notes = [
+    ...data.errors.map((e) => `${e.ticker} · ${e.message} · 上次成功 ${taipei(e.last_success_utc)}`),
+    ...data.notices.map((n) => [n.ticker, n.label].filter(Boolean).join(" · ")),
+  ];
+  byId("macro-notices").replaceChildren(...notes.map((text) => element("li", text)));
+  byId("macro-notices").hidden = !notes.length;
+  byId("macro-sources").replaceChildren(...data.sources.map((source) => {
+    const item = element("li", source.label);
+    let url;
+    try { url = new URL(source.url); } catch { return item; }
+    if (url.origin === "https://finance.yahoo.com" && !url.username && !url.password) {
+      const link = element("a", source.label);
+      link.href = url.href;
+      item.replaceChildren(link);
+    }
+    return item;
+  }));
+  byId("macro-methodology").replaceChildren(...data.methodology.flatMap(({ label, text }) =>
+    [element("dt", label), element("dd", text)]));
+  show("macro-disclaimer", data.disclaimer);
+}
+
+function renderMacroTable(data, key) {
+  const w = data.windows[key];
+  show("macro-table-caption", `各標的表現 · ${key}D`);
+  byId("macro-table-body").replaceChildren(...data.tickers.map((item) => {
+    const t = item.ticker;
+    const row = element("tr");
+    const name = element("th", t);
+    name.setAttribute("scope", "row");
+    const latest = element("td", item.latest_date || "—");
+    const notes = [item.stale && "較舊", item.has_partial_bar && "盤中資料未計入",
+      w.insufficient.includes(t) && "樣本不足", item.error && `${item.error} · 上次成功 ${taipei(item.last_success_utc)}`];
+    if (notes.some(Boolean)) latest.append(element("small", notes.filter(Boolean).join(" · ")));
+    const values = [item.return_30d, w.window_return[t], w.drawdown[t], w.excess_vs_spy[t]];
+    row.replaceChildren(name, element("td", macroGroups[item.group]), latest, ...values.map((v) => {
+      const cell = element("td", formatted(v, "percent"));
+      if (v) cell.dataset.sign = v > 0 ? "positive" : "negative";
+      return cell;
+    }));
+    return row;
+  }));
+}
+
+function macroOptions(w, color, series) {
+  const rows = w.dates.map((date) => ({ date }));
+  const option = commonOptions(rows, color, (_, index, points) => points.map((point) => {
+    const s = series[point.seriesIndex ?? 0];
+    return `${s.name}  ${s.data[index]?.toFixed(3) ?? "缺資料"}`;
+  }), { bottom: 64, right: 44 });
+  Object.assign(option.legend, { type: "scroll", left: 4, right: 4, pageIconSize: 11,
+    pageIconColor: color.muted, pageTextStyle: { color: color.muted } });
+  return { ...option, series };
+}
+
+function macroRebasedOptions(data, key, color) {
+  const w = data.windows[key];
+  const colors = { BIZD: color.negative, ARCC: color.amber, OWL: color.text, ARES: color.negative,
+    APO: color.amber, SPY: color.blue, XLF: color.accent, HYG: color.violet, IEI: color.muted };
+  const series = data.tickers.map(({ ticker: t, group }) => {
+    const type = group === "credit" ? "dashed" : ["ARES", "APO"].includes(t) ? "dotted" : "solid";
+    return plotLine(t, w.rebased[t], colors[t], { lineStyle: { color: colors[t], type, width: 2 } });
+  });
+  const option = macroOptions(w, color, series);
+  option.legend.selected = { ARCC: false, OWL: false, ARES: false, APO: false };
+  option.yAxis = axis("指數", color, { scale: true });
+  return option;
+}
+
+function macroRatioOptions(data, key, color) {
+  const w = data.windows[key];
+  const series = ["BIZD_XLF", "HYG_IEI"].map((pair, index) => {
+    const ink = index ? color.violet : color.negative;
+    return plotLine(pair.replace("_", "/"), w.ratios[pair], ink, {
+      yAxisIndex: index, lineStyle: { color: ink, width: 2, type: index ? "dashed" : "solid" },
+      markLine: { silent: true, symbol: "none", label: { show: false }, data: [{ yAxis: 100 }],
+        lineStyle: { color: ink, type: "dashed", opacity: 0.45 } },
+    });
+  });
+  const option = macroOptions(w, color, series);
+  option.yAxis = series.map((s, index) => (index ? rightAxis : axis)(s.name,
+    { ...color, muted: s.itemStyle.color }, {
+      scale: true, min: (v) => Math.min(v.min, 100), max: (v) => Math.max(v.max, 100),
+    }));
+  return option;
+}
+
+function updateMacroCharts() {
+  const color = palette();
+  [macroRebasedOptions, macroRatioOptions].forEach((options, i) => {
+    const option = options(macro, macroWindow, color);
+    const summary = option.series.map((s) => `${s.name} ${s.data.at(-1) ?? "缺資料"}`).join("、");
+    byId(macroChartIds[i]).setAttribute("aria-label", `${macroWindow}D 期初 100，期末 ${summary}`);
+    macroCharts.get(macroChartIds[i]).setOption(option, { notMerge: true });
+  });
+}
+
+function createMacroCharts() {
+  const theme = document.documentElement.dataset.theme === "dark" ? "dark" : undefined;
+  for (const id of macroChartIds) {
+    macroCharts.get(id)?.dispose();
+    macroCharts.set(id, echarts.init(byId(id), theme, { renderer: "canvas" }));
+  }
+  updateMacroCharts();
+}
+
+function setMacroWindow(key) {
+  if (!macro || !macroWindows.includes(key)) return;
+  macroWindow = key;
+  try { localStorage.setItem("macroWindow", key); } catch { /* Storage is optional. */ }
+  for (const w of macroWindows) byId(`macro-window-${w}`)?.setAttribute("aria-pressed", String(key === w));
+  const w = macro.windows[key];
+  show("macro-rebased-caption", `${w.base_date} 至 ${w.end} · ${key} 個日曆日 · 僅列 NYSE 交易日`);
+  renderMacroTable(macro, key);
+  if (macroCharts.size) updateMacroCharts();
+}
+
+function macroExpired(data, now) {
+  const generated = Date.parse(data.generated_utc);
+  if (!Number.isFinite(generated) || now - generated > 36 * 3600000) return true;
+  const expected = data.expected_date;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(expected)) return true;
+
+  // Match the builder's 18:00 New York cutoff regardless of the viewer's zone.
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", hourCycle: "h23",
+  }).formatToParts(now);
+  const et = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const day = new Date(Date.UTC(et.year, et.month - 1, et.day));
+  if (et.hour < 18) day.setUTCDate(day.getUTCDate() - 1);
+  const closures = new Set(data.freshness.nyse_closures);
+  let lag = 0;
+  while (lag < 2) {
+    const date = day.toISOString().slice(0, 10);
+    if (date <= expected) return false;
+    if (day.getUTCDay() !== 0 && day.getUTCDay() !== 6 && !closures.has(date)) {
+      lag++;
+    }
+    day.setUTCDate(day.getUTCDate() - 1);
+  }
+  return true;
+}
+
+async function loadMacro() {
+  if (!byId("macro")) return;
+  try {
+    for (const key of macroWindows) {
+      byId(`macro-window-${key}`)?.addEventListener("click", () => setMacroWindow(key));
+    }
+    const response = await fetch("data/macro_credit.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Macro unavailable");
+    const data = await response.json();
+    if (data.schema_version !== 1) {
+      chartNote("macro-message", ["美股信用資料格式不相容，請重新建置。"]);
+      return;
+    }
+    if (macroExpired(data, Date.now())) {
+      data.freshness.state = "stale";
+      data.stress.state = "stale";
+      data.stress.label = "資料過期";
+    }
+    renderMacroStatus(data);
+    if (!data.data_available) {
+      chartNote("macro-message", ["尚無共同定稿的美股信用資料。"]);
+      return;
+    }
+    macro = data;
+    renderMacroSummary(data);
+    let key;
+    try { key = localStorage.getItem("macroWindow"); } catch { /* Use default. */ }
+    setMacroWindow(macroWindows.includes(key) ? key : String(data.default_window));
+    byId("macro-body").hidden = false;
+  } catch {
+    chartNote("macro-message", ["美股信用資料目前無法讀取。"]);
+    return;
+  }
+  try {
+    createMacroCharts();
+    macroResizeObserver = new ResizeObserver((entries) => {
+      for (const { target } of entries) macroCharts.get(target.id)?.resize();
+    });
+    macroChartIds.forEach((id) => macroResizeObserver.observe(byId(id)));
+  } catch {
+    byId("macro-plots").hidden = true;
+    chartNote("macro-message", ["信用圖表無法載入，請參閱下方表格。"]);
+  }
+}
+
 loadDashboard();
+loadMacro();

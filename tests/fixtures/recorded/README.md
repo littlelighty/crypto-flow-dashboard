@@ -14,3 +14,9 @@
 | binance_funding.json | https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=1000 | 最近 15 筆結算費率 |
 | bybit_kline.json | https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=200 | 最近 6 根日 K |
 | bybit_funding.json | https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=200 | 最近 15 筆結算費率 |
+
+## Yahoo Finance 測試資料
+
+2026-12-13 10:26 UTC 錄製 `https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?range=1y&interval=1d&events=div,splits`。9 檔各 251 根日線，含 BIZD 與 ARCC 配息。完整回應只放在已忽略的 `raw/yahoo_chart_<ticker>.json`，時間記在同目錄的 `RECORDED_AT.txt`。不得加入版本控制。
+
+離線整合測試在錄製檔齊備時額外驗證這批回應。乾淨 checkout 使用 `tests/macro_fixture.py` 產生確定性的合成測試資料，涵蓋至少 200 根定稿日線與 260 個日曆日。錯誤、同日多筆配息與分割均用合成案例，不連線。

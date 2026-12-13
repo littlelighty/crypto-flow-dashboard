@@ -313,3 +313,50 @@ main.shell { padding-block: 30px 0; }
   .panel { padding-inline: 10px; }
   .chart { height: 278px; }
 }
+
+#macro { border-top: 1px solid var(--line); padding-top: 24px; }
+#macro-title { margin-bottom: 5px; }
+#macro-notices { margin-block: 0 14px; overflow-wrap: anywhere; }
+.macro-status { padding: 18px; }
+.stress-tag {
+  font-size: .94rem; font-weight: 700; background: var(--surface-muted);
+  border-radius: 999px; padding: 6px 16px; color: var(--muted);
+}
+[data-stress="calm"] { color: var(--positive); }
+[data-stress="watch"] { color: var(--amber); }
+[data-stress="stress"] { color: var(--negative); }
+.stress-tag[data-stress="calm"] { background: var(--accent-fill); }
+.stress-tag[data-stress="watch"] { background: var(--amber-bg); }
+.stress-tag[data-stress="stress"] { background: var(--error-bg); }
+.macro-kpis { margin-top: 15px; grid-template-columns: 1fr; }
+.macro-kpis .metric { background: var(--surface-muted); box-shadow: none; }
+.macro-kpis .metric div { display: flex; align-items: center; gap: 12px; }
+.macro-kpis .metric span { font-size: .78rem; font-weight: 650; }
+.macro-kpis[data-stress="stale"] .metric :is(strong, span) { color: var(--muted); }
+.macro-methodology { line-height: 1.7; max-width: 86ch; }
+.macro-methodology dt { color: var(--text); font-weight: 650; margin-top: 8px; }
+.macro-methodology dd { margin: 0; }
+.macro-controls { margin-top: 24px; align-items: center; }
+.macro-controls p { margin-top: 4px; }
+.range-toggle { display: flex; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.range-toggle button {
+  border: 0; border-radius: 7px; font-size: .84rem; min-height: 40px; min-width: 56px;
+  background: transparent; color: var(--muted); font-weight: 650;
+}
+.range-toggle button[aria-pressed="true"] { background: var(--accent-fill); color: var(--accent); }
+.table-wrap { overflow-x: auto; margin-top: 14px; padding: 0; }
+.macro-table { width: 100%; border-spacing: 0; font-size: .82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.macro-table caption { text-align: left; padding: 15px; font-size: 1rem; font-weight: 650; }
+.macro-table :is(th, td) { text-align: right; padding: 11px 15px; border-top: 1px solid var(--line); }
+.macro-table :is(th, td):nth-child(-n+3) { text-align: left; }
+.macro-table thead th { color: var(--muted); background: var(--surface-muted); }
+.macro-table tbody th { background: var(--surface); }
+.macro-table th:first-child { position: sticky; left: 0; border-right: 1px solid var(--line); }
+.macro-table small { display: block; color: var(--amber); margin-top: 3px; }
+
+@media (min-width: 701px) {
+  .macro-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1240px) {
+  .macro-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
