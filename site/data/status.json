@@ -1,0 +1,132 @@
+{
+  "failed_sources": [],
+  "last_attempt_utc": "2026-12-13T05:40:17.315397Z",
+  "sources": {
+    "btc_price": {
+      "error": null,
+      "last_success_utc": "2026-12-13T05:40:15.945929Z",
+      "warnings": []
+    },
+    "etf_flows": {
+      "error": null,
+      "last_success_utc": "2026-12-13T05:40:11.821692Z",
+      "warnings": [
+        {
+          "code": "closure_placeholder",
+          "date": "2024-01-15"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-02-19"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-03-29"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-05-27"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-06-19"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-07-04"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-09-02"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-11-28"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2024-12-25"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-01-01"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-01-09"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-01-20"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-02-17"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-04-18"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-05-26"
+        },
+        {
+          "code": "closure_placeholder",
+          "date": "2025-06-19"
+        }
+      ]
+    },
+    "fng": {
+      "error": null,
+      "last_success_utc": "2026-12-13T05:40:14.424625Z",
+      "warnings": []
+    },
+    "funding": {
+      "error": null,
+      "last_success_utc": "2026-12-13T05:40:15.948319Z",
+      "warnings": []
+    },
+    "stablecoins": {
+      "error": null,
+      "last_success_utc": "2026-12-13T05:40:12.914069Z",
+      "warnings": [
+        {
+          "code": "anomaly",
+          "components": [
+            "usdc"
+          ],
+          "date": "2026-09-16"
+        },
+        {
+          "code": "anomaly",
+          "components": [
+            "others"
+          ],
+          "date": "2026-09-28"
+        },
+        {
+          "code": "anomaly",
+          "components": [
+            "usdc"
+          ],
+          "date": "2026-11-19"
+        },
+        {
+          "code": "anomaly",
+          "components": [
+            "others"
+          ],
+          "date": "2026-11-20"
+        },
+        {
+          "code": "anomaly",
+          "components": [
+            "others"
+          ],
+          "date": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

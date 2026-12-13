@@ -1,0 +1,5892 @@
+{
+  "badges": {
+    "btc_price": {
+      "expected_date": null,
+      "failed": false,
+      "label": "BTC 價格",
+      "last_success_utc": "2026-12-13T05:40:15.945929Z",
+      "latest_observation": "2026-12-13",
+      "state": "fresh"
+    },
+    "etf_flows": {
+      "expected_date": "2026-12-11",
+      "failed": false,
+      "label": "BTC 現貨 ETF",
+      "last_success_utc": "2026-12-13T05:40:11.821692Z",
+      "latest_observation": "2026-12-11",
+      "state": "fresh"
+    },
+    "fng": {
+      "expected_date": null,
+      "failed": false,
+      "label": "恐懼貪婪指數",
+      "last_success_utc": "2026-12-13T05:40:14.424625Z",
+      "latest_observation": "2026-12-13",
+      "state": "fresh"
+    },
+    "funding": {
+      "expected_date": null,
+      "failed": false,
+      "label": "永續資金費率",
+      "last_success_utc": "2026-12-13T05:40:15.948319Z",
+      "latest_observation": "2026-12-13T00:00:00Z",
+      "state": "fresh"
+    },
+    "stablecoins": {
+      "expected_date": null,
+      "failed": false,
+      "label": "穩定幣流通量",
+      "last_success_utc": "2026-12-13T05:40:12.914069Z",
+      "latest_observation": "2026-12-13",
+      "state": "fresh"
+    }
+  },
+  "data_available": true,
+  "errors": [],
+  "generated_utc": "2026-12-13T05:40:17.503455Z",
+  "kpis": {
+    "btc_price": {
+      "close": 48443.88,
+      "date": "2026-12-13",
+      "open": 47625.37,
+      "source": "binance",
+      "status": "provisional"
+    },
+    "dual_channel": {
+      "etf": {
+        "end": "2026-12-11",
+        "start": "2026-11-12",
+        "trading_days": 21,
+        "value_usd_b": -5.1303
+      },
+      "label": "雙通道淨流出",
+      "neutral_threshold_usd_b": 0.5,
+      "stablecoins": {
+        "baseline": "2026-11-12",
+        "end": "2026-12-12",
+        "start": "2026-11-13",
+        "value_usd_b": -3.646834507
+      },
+      "state": "outflow"
+    },
+    "etf_flows": {
+      "calendar_known": true,
+      "daily_usd_m": -197.2,
+      "date": "2026-12-11",
+      "missing_dates": [],
+      "rolling_30d_usd_b": -5.1303,
+      "status": "final",
+      "trading_days": 21,
+      "window_start": "2026-11-12"
+    },
+    "fng": {
+      "classification": "Extreme Fear",
+      "date": "2026-12-13",
+      "mean_30d": 10.033333333333333,
+      "status": "final",
+      "value": 7
+    },
+    "funding": {
+      "apr": 0.00167535,
+      "avg_apr_7d": 0.004430057142857143,
+      "daily_rate": 4.59e-06,
+      "date": "2026-12-12",
+      "settlements": 3,
+      "source": "binance",
+      "status": "final",
+      "valid_days_7d": 7
+    },
+    "stablecoins": {
+      "anomaly": [],
+      "baseline_date": "2026-11-12",
+      "circulation_usd_b": {
+        "fiat": 241.91242647,
+        "others": 38.942055153,
+        "total": 280.854481623,
+        "usdc": 69.700395432,
+        "usdt": 172.212031038
+      },
+      "daily_usd_m": {
+        "fiat": 124.672902,
+        "others": 177.030784,
+        "total": 301.703686,
+        "usdc": 97.16285,
+        "usdt": 27.510052
+      },
+      "date": "2026-12-12",
+      "missing_30d_dates": {},
+      "rolling_30d_usd_b": {
+        "fiat": -3.646834507,
+        "others": -3.278297917,
+        "total": -6.925132424,
+        "usdc": -0.197285159,
+        "usdt": -3.449549348
+      },
+      "status": "final",
+      "window_start": "2026-11-13"
+    }
+  },
+  "last_updated_utc": "2026-12-13T05:40:15.948319Z",
+  "methodology": [
+    {
+      "label": "ETF",
+      "text": "以美東交易日標示。次日 01:00 ET 後才認定 final。30 日曆日窗口內，任何應有交易日缺漏或尚未完成時，30D 留白。"
+    },
+    {
+      "label": "穩定幣",
+      "text": "以 UTC 日標示。日淨流量為 USD 流通量日差，30D 為當日減去 30 日前存量，期間須連續。Others 為 Total 減 USDT 與 USDC，涵蓋 CDP 與合成穩定幣。"
+    },
+    {
+      "label": "雙通道",
+      "text": "以 ETF 與 USDT＋USDC 的 30D 變化衡量資金環境。各通道採各自最新 final 日，任一通道絕對值小於或等於 US$0.50B 時為中性。"
+    },
+    {
+      "label": "時間與價格",
+      "text": "ETF 和 BTC 價格依日期標籤對齊，涵蓋時段有差異。價格主來源為 Binance 現貨 BTCUSDT，Bybit 備援採永續合約，可能出現基差。穩定幣和價格在 UTC 次日 01:00 前標為暫定。"
+    },
+    {
+      "label": "恐懼貪婪指數",
+      "text": "UTC 當日取得即為 final，30D 為連續 30 個日曆日的算術平均。"
+    },
+    {
+      "label": "資金費率",
+      "text": "同一交易所的 UTC 日結算間隔限 1、2、4 或 8 小時，且須合計 24 小時。日費率加總後乘以 365 得簡單年化，7D 平均只採有完整費率的日期。"
+    }
+  ],
+  "notices": [
+    {
+      "code": "anomaly",
+      "count": 5,
+      "label": "穩定幣日變動超過異常門檻",
+      "source": "stablecoins"
+    }
+  ],
+  "range": {
+    "days": 90,
+    "end": "2026-12-13",
+    "start": "2026-09-15"
+  },
+  "schema_version": 1,
+  "series": {
+    "btc_price": [
+      {
+        "close": 75644.48,
+        "date": "2026-09-15",
+        "open": 78189.2,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 76206.01,
+        "date": "2026-09-16",
+        "open": 75644.48,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 76417.01,
+        "date": "2026-09-17",
+        "open": 76206.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80883.87,
+        "date": "2026-09-18",
+        "open": 76417.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81249.99,
+        "date": "2026-09-19",
+        "open": 80883.86,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81178.0,
+        "date": "2026-09-20",
+        "open": 81249.99,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 86620.0,
+        "date": "2026-09-21",
+        "open": 81178.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 86208.56,
+        "date": "2026-09-22",
+        "open": 86620.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84397.6,
+        "date": "2026-09-23",
+        "open": 86208.57,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84410.24,
+        "date": "2026-09-24",
+        "open": 84397.6,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84099.99,
+        "date": "2026-09-25",
+        "open": 84410.24,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84433.1,
+        "date": "2026-09-26",
+        "open": 84100.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84472.0,
+        "date": "2026-09-27",
+        "open": 84433.11,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83500.01,
+        "date": "2026-09-28",
+        "open": 84472.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83663.66,
+        "date": "2026-09-29",
+        "open": 83500.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83623.6,
+        "date": "2026-09-30",
+        "open": 83663.66,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84880.05,
+        "date": "2026-10-01",
+        "open": 83623.59,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84518.01,
+        "date": "2026-10-02",
+        "open": 84880.05,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84753.56,
+        "date": "2026-10-03",
+        "open": 84518.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 86530.0,
+        "date": "2026-10-04",
+        "open": 84753.57,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 85766.87,
+        "date": "2026-10-05",
+        "open": 86530.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 85549.93,
+        "date": "2026-10-06",
+        "open": 85766.87,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83321.81,
+        "date": "2026-10-07",
+        "open": 85549.94,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81754.45,
+        "date": "2026-10-08",
+        "open": 83321.81,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 82635.55,
+        "date": "2026-10-09",
+        "open": 81754.46,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 82988.36,
+        "date": "2026-10-10",
+        "open": 82635.56,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83773.12,
+        "date": "2026-10-11",
+        "open": 82988.35,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81850.0,
+        "date": "2026-10-12",
+        "open": 83773.12,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83169.0,
+        "date": "2026-10-13",
+        "open": 81850.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81682.01,
+        "date": "2026-10-14",
+        "open": 83169.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 82245.93,
+        "date": "2026-10-15",
+        "open": 81682.02,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81615.64,
+        "date": "2026-10-16",
+        "open": 82245.93,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81491.04,
+        "date": "2026-10-17",
+        "open": 81615.91,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 82116.0,
+        "date": "2026-10-18",
+        "open": 81491.04,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81938.4,
+        "date": "2026-10-19",
+        "open": 82116.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 83028.15,
+        "date": "2026-10-20",
+        "open": 81938.39,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 84093.42,
+        "date": "2026-10-21",
+        "open": 83028.14,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81416.09,
+        "date": "2026-10-22",
+        "open": 84093.42,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81189.43,
+        "date": "2026-10-23",
+        "open": 81416.09,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80888.16,
+        "date": "2026-10-24",
+        "open": 81189.44,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80154.09,
+        "date": "2026-10-25",
+        "open": 80888.15,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80150.56,
+        "date": "2026-10-26",
+        "open": 80154.09,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80909.77,
+        "date": "2026-10-27",
+        "open": 80150.56,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 81343.5,
+        "date": "2026-10-28",
+        "open": 80909.77,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 77991.89,
+        "date": "2026-10-29",
+        "open": 81343.51,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 77368.77,
+        "date": "2026-10-30",
+        "open": 77991.89,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 77582.02,
+        "date": "2026-10-31",
+        "open": 77368.76,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 78354.0,
+        "date": "2026-11-01",
+        "open": 77582.02,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 76816.0,
+        "date": "2026-11-02",
+        "open": 78354.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 77453.86,
+        "date": "2026-11-03",
+        "open": 76816.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 80504.01,
+        "date": "2026-11-04",
+        "open": 77453.85,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 76088.01,
+        "date": "2026-11-05",
+        "open": 80504.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 75844.0,
+        "date": "2026-11-06",
+        "open": 76088.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 75867.59,
+        "date": "2026-11-07",
+        "open": 75844.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 74851.44,
+        "date": "2026-11-08",
+        "open": 75867.58,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 75368.41,
+        "date": "2026-11-09",
+        "open": 74851.44,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 73796.06,
+        "date": "2026-11-10",
+        "open": 75368.41,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 74015.19,
+        "date": "2026-11-11",
+        "open": 73796.06,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 71460.0,
+        "date": "2026-11-12",
+        "open": 74015.2,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 68314.0,
+        "date": "2026-11-13",
+        "open": 71460.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 64150.0,
+        "date": "2026-11-14",
+        "open": 68314.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 65351.05,
+        "date": "2026-11-15",
+        "open": 64150.01,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 64882.87,
+        "date": "2026-11-16",
+        "open": 65351.05,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 64947.35,
+        "date": "2026-11-17",
+        "open": 64882.88,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 63068.22,
+        "date": "2026-11-18",
+        "open": 64947.36,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 61986.73,
+        "date": "2026-11-19",
+        "open": 63068.21,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 58951.51,
+        "date": "2026-11-20",
+        "open": 61986.73,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 60215.77,
+        "date": "2026-11-21",
+        "open": 58951.51,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 61271.08,
+        "date": "2026-11-22",
+        "open": 60215.78,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 61270.93,
+        "date": "2026-11-23",
+        "open": 61271.09,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 59832.0,
+        "date": "2026-11-24",
+        "open": 61270.92,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 60458.01,
+        "date": "2026-11-25",
+        "open": 59832.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 60577.18,
+        "date": "2026-11-26",
+        "open": 60458.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 59923.1,
+        "date": "2026-11-27",
+        "open": 60577.18,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 59373.34,
+        "date": "2026-11-28",
+        "open": 59923.1,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 60013.02,
+        "date": "2026-11-29",
+        "open": 59373.34,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 59612.76,
+        "date": "2026-11-30",
+        "open": 60013.02,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 59696.32,
+        "date": "2026-12-01",
+        "open": 59612.77,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 58934.83,
+        "date": "2026-12-02",
+        "open": 59696.32,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 52853.16,
+        "date": "2026-12-03",
+        "open": 58934.83,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 45500.0,
+        "date": "2026-12-04",
+        "open": 52853.16,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 43078.71,
+        "date": "2026-12-05",
+        "open": 45500.0,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 46428.74,
+        "date": "2026-12-06",
+        "open": 43077.93,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 47428.06,
+        "date": "2026-12-07",
+        "open": 46428.48,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 47328.08,
+        "date": "2026-12-08",
+        "open": 47427.88,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 50433.05,
+        "date": "2026-12-09",
+        "open": 47328.09,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 46920.25,
+        "date": "2026-12-10",
+        "open": 50431.94,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 46962.88,
+        "date": "2026-12-11",
+        "open": 46921.02,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 47625.38,
+        "date": "2026-12-12",
+        "open": 46962.88,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 48443.88,
+        "date": "2026-12-13",
+        "open": 47625.37,
+        "source": "binance",
+        "status": "provisional"
+      }
+    ],
+    "etf_flows": [
+      {
+        "calendar_known": true,
+        "daily_usd_m": -450.4,
+        "date": "2026-09-15",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.0758,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-17"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -295.9,
+        "date": "2026-09-16",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.4824,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-18"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 159.5,
+        "date": "2026-09-17",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.4526,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-19"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 433.0,
+        "date": "2026-09-18",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.3684,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-20"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-09-19",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.7621,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-08-21"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-09-20",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.4546,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-08-22"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 999.0,
+        "date": "2026-09-21",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.4536,
+        "status": "final",
+        "trading_days": 20,
+        "window_start": "2026-08-23"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 714.7,
+        "date": "2026-09-22",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.1683,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-24"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 346.9,
+        "date": "2026-09-23",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.1776,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-25"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 190.7,
+        "date": "2026-09-24",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.054,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-26"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 134.5,
+        "date": "2026-09-25",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.9563,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-27"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-09-26",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.714,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-08-28"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-09-27",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.9159,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-08-29"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 31.0,
+        "date": "2026-09-28",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.9469,
+        "status": "final",
+        "trading_days": 20,
+        "window_start": "2026-08-30"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 66.2,
+        "date": "2026-09-29",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.0131,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-08-31"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -148.7,
+        "date": "2026-09-30",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.6477,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-01"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 102.7,
+        "date": "2026-10-01",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.9869,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-02"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 189.9,
+        "date": "2026-10-02",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 3.0757,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-03"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-03",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.3449,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-09-04"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-04",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.1703,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-09-05"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -89.8,
+        "date": "2026-10-05",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.0805,
+        "status": "final",
+        "trading_days": 20,
+        "window_start": "2026-09-06"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 118.8,
+        "date": "2026-10-06",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.1993,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-07"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -484.9,
+        "date": "2026-10-07",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.7144,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-08"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -244.1,
+        "date": "2026-10-08",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.5169,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-09"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 21.1,
+        "date": "2026-10-09",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.6582,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-10"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-10",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.9409,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-09-11"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-11",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.9541,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-09-12"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -65.4,
+        "date": "2026-10-12",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.8887,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-13"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 175.7,
+        "date": "2026-10-13",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.0644,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-14"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -261.4,
+        "date": "2026-10-14",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.6431,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-15"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 5.1,
+        "date": "2026-10-15",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.0986,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-16"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -82.4,
+        "date": "2026-10-16",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.3121,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-17"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-17",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.1526,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-09-18"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-18",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.7196,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-09-19"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 526.7,
+        "date": "2026-10-19",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.2463,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-20"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 23.2,
+        "date": "2026-10-20",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 2.2695,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-21"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 524.8,
+        "date": "2026-10-21",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 1.7953,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-22"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -635.6,
+        "date": "2026-10-22",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 0.445,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-23"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -137.9,
+        "date": "2026-10-23",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.0398,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-24"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-24",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.2305,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-09-25"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-25",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.365,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-09-26"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 110.3,
+        "date": "2026-10-26",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.2547,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-09-27"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 176.0,
+        "date": "2026-10-27",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.0787,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-28"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 137.3,
+        "date": "2026-10-28",
+        "missing_dates": [],
+        "rolling_30d_usd_b": 0.0276,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-29"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 17.2,
+        "date": "2026-10-29",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.0214,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-09-30"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -643.2,
+        "date": "2026-10-30",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.5159,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-01"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-10-31",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.6186,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-10-02"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-01",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -0.8085,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-10-03"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -398.6,
+        "date": "2026-11-02",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.2071,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-10-04"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -115.6,
+        "date": "2026-11-03",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.3227,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-05"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 74.6,
+        "date": "2026-11-04",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.1583,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-06"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -430.2,
+        "date": "2026-11-05",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.7073,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-07"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -411.9,
+        "date": "2026-11-06",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.6343,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-08"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-07",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.3902,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-10-09"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-08",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.4113,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-10-10"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -201.0,
+        "date": "2026-11-09",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.6123,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-10-11"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -95.0,
+        "date": "2026-11-10",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.7073,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-12"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -299.8,
+        "date": "2026-11-11",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -1.9417,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-13"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -284.1,
+        "date": "2026-11-12",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.4015,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-14"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -185.4,
+        "date": "2026-11-13",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.3255,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-15"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-14",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.3306,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-10-16"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-15",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.2482,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-10-17"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 7.9,
+        "date": "2026-11-16",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.2403,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-10-18"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -239.9,
+        "date": "2026-11-17",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -2.4802,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-19"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -306.5,
+        "date": "2026-11-18",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -3.3134,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-20"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -582.3,
+        "date": "2026-11-19",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -3.9189,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-21"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -669.2,
+        "date": "2026-11-20",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.1129,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-22"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-21",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -4.4773,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-10-23"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-22",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -4.3394,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-10-24"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -569.7,
+        "date": "2026-11-23",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -4.9091,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-10-25"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -231.4,
+        "date": "2026-11-24",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.1405,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-26"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -453.0,
+        "date": "2026-11-25",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.7038,
+        "status": "final",
+        "trading_days": 22,
+        "window_start": "2026-10-27"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-26",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.8798,
+        "status": "closed",
+        "trading_days": 21,
+        "window_start": "2026-10-28"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -389.0,
+        "date": "2026-11-27",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.4061,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-10-29"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-28",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.4233,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-10-30"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-11-29",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.7801,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-10-31"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -423.5,
+        "date": "2026-11-30",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.2036,
+        "status": "final",
+        "trading_days": 20,
+        "window_start": "2026-11-01"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -314.4,
+        "date": "2026-12-01",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.518,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-02"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 190.2,
+        "date": "2026-12-02",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.9292,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-03"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -715.6,
+        "date": "2026-12-03",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.5292,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-04"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -535.7,
+        "date": "2026-12-04",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -7.1395,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-05"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-05",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.7093,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-11-06"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-06",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.2974,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-11-07"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 214.0,
+        "date": "2026-12-07",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -6.0834,
+        "status": "final",
+        "trading_days": 20,
+        "window_start": "2026-11-08"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 418.2,
+        "date": "2026-12-08",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.6652,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-09"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": 177.1,
+        "date": "2026-12-09",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.2871,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-10"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -40.8,
+        "date": "2026-12-10",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.2329,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-11"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": -197.2,
+        "date": "2026-12-11",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -5.1303,
+        "status": "final",
+        "trading_days": 21,
+        "window_start": "2026-11-12"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-12",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -4.8462,
+        "status": "closed",
+        "trading_days": 20,
+        "window_start": "2026-11-13"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-13",
+        "missing_dates": [],
+        "rolling_30d_usd_b": -4.6608,
+        "status": "closed",
+        "trading_days": 19,
+        "window_start": "2026-11-14"
+      }
+    ],
+    "fng": [
+      {
+        "classification": "Greed",
+        "date": "2026-09-15",
+        "mean_30d": 64.73333333333333,
+        "status": "final",
+        "value": 69
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-09-16",
+        "mean_30d": 65.4,
+        "status": "final",
+        "value": 51
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-09-17",
+        "mean_30d": 65.7,
+        "status": "final",
+        "value": 50
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-18",
+        "mean_30d": 66.03333333333333,
+        "status": "final",
+        "value": 56
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-19",
+        "mean_30d": 66.33333333333333,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-20",
+        "mean_30d": 66.3,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-21",
+        "mean_30d": 66.26666666666667,
+        "status": "final",
+        "value": 70
+      },
+      {
+        "classification": "Extreme Greed",
+        "date": "2026-09-22",
+        "mean_30d": 66.66666666666667,
+        "status": "final",
+        "value": 78
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-23",
+        "mean_30d": 66.6,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-24",
+        "mean_30d": 66.5,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-25",
+        "mean_30d": 66.7,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-26",
+        "mean_30d": 66.8,
+        "status": "final",
+        "value": 74
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-27",
+        "mean_30d": 66.7,
+        "status": "final",
+        "value": 70
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-28",
+        "mean_30d": 66.9,
+        "status": "final",
+        "value": 74
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-29",
+        "mean_30d": 67.03333333333333,
+        "status": "final",
+        "value": 73
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-09-30",
+        "mean_30d": 67.33333333333333,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-01",
+        "mean_30d": 67.5,
+        "status": "final",
+        "value": 74
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-02",
+        "mean_30d": 67.8,
+        "status": "final",
+        "value": 72
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-03",
+        "mean_30d": 67.86666666666666,
+        "status": "final",
+        "value": 67
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-04",
+        "mean_30d": 67.56666666666666,
+        "status": "final",
+        "value": 65
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-05",
+        "mean_30d": 67.46666666666667,
+        "status": "final",
+        "value": 70
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-06",
+        "mean_30d": 67.46666666666667,
+        "status": "final",
+        "value": 73
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-07",
+        "mean_30d": 67.46666666666667,
+        "status": "final",
+        "value": 71
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-08",
+        "mean_30d": 67.3,
+        "status": "final",
+        "value": 64
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-09",
+        "mean_30d": 67.06666666666666,
+        "status": "final",
+        "value": 59
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-10",
+        "mean_30d": 66.9,
+        "status": "final",
+        "value": 64
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-11",
+        "mean_30d": 67.06666666666666,
+        "status": "final",
+        "value": 61
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-12",
+        "mean_30d": 67.26666666666667,
+        "status": "final",
+        "value": 69
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-13",
+        "mean_30d": 67.13333333333334,
+        "status": "final",
+        "value": 57
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-14",
+        "mean_30d": 67.3,
+        "status": "final",
+        "value": 62
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-15",
+        "mean_30d": 66.76666666666667,
+        "status": "final",
+        "value": 53
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-16",
+        "mean_30d": 67.16666666666667,
+        "status": "final",
+        "value": 63
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-17",
+        "mean_30d": 67.33333333333333,
+        "status": "final",
+        "value": 55
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-18",
+        "mean_30d": 67.23333333333333,
+        "status": "final",
+        "value": 53
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-19",
+        "mean_30d": 66.83333333333333,
+        "status": "final",
+        "value": 59
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-20",
+        "mean_30d": 66.3,
+        "status": "final",
+        "value": 55
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-21",
+        "mean_30d": 66.06666666666666,
+        "status": "final",
+        "value": 63
+      },
+      {
+        "classification": "Greed",
+        "date": "2026-10-22",
+        "mean_30d": 65.73333333333333,
+        "status": "final",
+        "value": 68
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-23",
+        "mean_30d": 65.03333333333333,
+        "status": "final",
+        "value": 50
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-24",
+        "mean_30d": 64.36666666666666,
+        "status": "final",
+        "value": 51
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-25",
+        "mean_30d": 63.8,
+        "status": "final",
+        "value": 54
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-26",
+        "mean_30d": 63.0,
+        "status": "final",
+        "value": 50
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-27",
+        "mean_30d": 62.266666666666666,
+        "status": "final",
+        "value": 48
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-28",
+        "mean_30d": 61.5,
+        "status": "final",
+        "value": 51
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-10-29",
+        "mean_30d": 60.766666666666666,
+        "status": "final",
+        "value": 51
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-10-30",
+        "mean_30d": 59.4,
+        "status": "final",
+        "value": 30
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-10-31",
+        "mean_30d": 57.93333333333333,
+        "status": "final",
+        "value": 30
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-01",
+        "mean_30d": 56.666666666666664,
+        "status": "final",
+        "value": 34
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-02",
+        "mean_30d": 55.666666666666664,
+        "status": "final",
+        "value": 37
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-03",
+        "mean_30d": 54.36666666666667,
+        "status": "final",
+        "value": 26
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-04",
+        "mean_30d": 53.166666666666664,
+        "status": "final",
+        "value": 34
+      },
+      {
+        "classification": "Neutral",
+        "date": "2026-11-05",
+        "mean_30d": 52.4,
+        "status": "final",
+        "value": 50
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-06",
+        "mean_30d": 50.96666666666667,
+        "status": "final",
+        "value": 28
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-07",
+        "mean_30d": 49.666666666666664,
+        "status": "final",
+        "value": 25
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-08",
+        "mean_30d": 48.63333333333333,
+        "status": "final",
+        "value": 28
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-09",
+        "mean_30d": 47.46666666666667,
+        "status": "final",
+        "value": 29
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-10",
+        "mean_30d": 46.5,
+        "status": "final",
+        "value": 32
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-11",
+        "mean_30d": 45.166666666666664,
+        "status": "final",
+        "value": 29
+      },
+      {
+        "classification": "Fear",
+        "date": "2026-11-12",
+        "mean_30d": 44.2,
+        "status": "final",
+        "value": 28
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-13",
+        "mean_30d": 42.8,
+        "status": "final",
+        "value": 20
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-14",
+        "mean_30d": 41.46666666666667,
+        "status": "final",
+        "value": 13
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-15",
+        "mean_30d": 39.7,
+        "status": "final",
+        "value": 10
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-16",
+        "mean_30d": 38.2,
+        "status": "final",
+        "value": 10
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-17",
+        "mean_30d": 36.833333333333336,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-18",
+        "mean_30d": 35.233333333333334,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-19",
+        "mean_30d": 33.733333333333334,
+        "status": "final",
+        "value": 10
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-20",
+        "mean_30d": 32.03333333333333,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-21",
+        "mean_30d": 30.166666666666668,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-22",
+        "mean_30d": 28.866666666666667,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-23",
+        "mean_30d": 27.533333333333335,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-24",
+        "mean_30d": 26.1,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-25",
+        "mean_30d": 24.866666666666667,
+        "status": "final",
+        "value": 13
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-26",
+        "mean_30d": 23.633333333333333,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-27",
+        "mean_30d": 22.333333333333332,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-28",
+        "mean_30d": 20.966666666666665,
+        "status": "final",
+        "value": 10
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-29",
+        "mean_30d": 20.333333333333332,
+        "status": "final",
+        "value": 11
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-11-30",
+        "mean_30d": 19.966666666666665,
+        "status": "final",
+        "value": 19
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-01",
+        "mean_30d": 19.233333333333334,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-02",
+        "mean_30d": 18.4,
+        "status": "final",
+        "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-03",
+        "mean_30d": 17.966666666666665,
+        "status": "final",
+        "value": 13
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-04",
+        "mean_30d": 17.033333333333335,
+        "status": "final",
+        "value": 6
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-05",
+        "mean_30d": 15.666666666666666,
+        "status": "final",
+        "value": 9
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-06",
+        "mean_30d": 15.0,
+        "status": "final",
+        "value": 8
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-07",
+        "mean_30d": 14.366666666666667,
+        "status": "final",
+        "value": 6
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-08",
+        "mean_30d": 13.666666666666666,
+        "status": "final",
+        "value": 7
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-09",
+        "mean_30d": 12.866666666666667,
+        "status": "final",
+        "value": 5
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-10",
+        "mean_30d": 11.966666666666667,
+        "status": "final",
+        "value": 5
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-11",
+        "mean_30d": 11.166666666666666,
+        "status": "final",
+        "value": 5
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-12",
+        "mean_30d": 10.466666666666667,
+        "status": "final",
+        "value": 7
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-13",
+        "mean_30d": 10.033333333333333,
+        "status": "final",
+        "value": 7
+      }
+    ],
+    "funding": [
+      {
+        "apr": 0.07140495,
+        "avg_apr_7d": 0.06322582142857143,
+        "daily_rate": 0.00019563,
+        "date": "2026-09-15",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.04378905,
+        "avg_apr_7d": 0.05972912142857143,
+        "daily_rate": 0.00011997,
+        "date": "2026-09-16",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0772559,
+        "avg_apr_7d": 0.061051464285714285,
+        "daily_rate": 0.00021166,
+        "date": "2026-09-17",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.08221625,
+        "avg_apr_7d": 0.06616355,
+        "daily_rate": 0.00022525,
+        "date": "2026-09-18",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.09724695,
+        "avg_apr_7d": 0.07192377142857143,
+        "daily_rate": 0.00026643,
+        "date": "2026-09-19",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1004626,
+        "avg_apr_7d": 0.07760525714285714,
+        "daily_rate": 0.00027524,
+        "date": "2026-09-20",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.07185025,
+        "avg_apr_7d": 0.07774656428571429,
+        "daily_rate": 0.00019685,
+        "date": "2026-09-21",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.07463155,
+        "avg_apr_7d": 0.07820750714285714,
+        "daily_rate": 0.00020447,
+        "date": "2026-09-22",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.00963965,
+        "avg_apr_7d": 0.07332902142857142,
+        "daily_rate": 2.641e-05,
+        "date": "2026-09-23",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0231775,
+        "avg_apr_7d": 0.06560353571428572,
+        "daily_rate": 6.35e-05,
+        "date": "2026-09-24",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0115048,
+        "avg_apr_7d": 0.0555019,
+        "daily_rate": 3.152e-05,
+        "date": "2026-09-25",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0188121,
+        "avg_apr_7d": 0.04429692142857143,
+        "daily_rate": 5.154e-05,
+        "date": "2026-09-26",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.02629095,
+        "avg_apr_7d": 0.03370097142857143,
+        "daily_rate": 7.203e-05,
+        "date": "2026-09-27",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.02154595,
+        "avg_apr_7d": 0.026514642857142858,
+        "daily_rate": 5.903e-05,
+        "date": "2026-09-28",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.04392045,
+        "avg_apr_7d": 0.022127342857142858,
+        "daily_rate": 0.00012033,
+        "date": "2026-09-29",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.05131535,
+        "avg_apr_7d": 0.028081014285714287,
+        "daily_rate": 0.00014059,
+        "date": "2026-09-30",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.07128085,
+        "avg_apr_7d": 0.034952921428571426,
+        "daily_rate": 0.00019529,
+        "date": "2026-10-01",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.05076055,
+        "avg_apr_7d": 0.04056088571428571,
+        "daily_rate": 0.00013907,
+        "date": "2026-10-02",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.03453995,
+        "avg_apr_7d": 0.04280772142857143,
+        "daily_rate": 9.463e-05,
+        "date": "2026-10-03",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0214985,
+        "avg_apr_7d": 0.04212308571428571,
+        "daily_rate": 5.89e-05,
+        "date": "2026-10-04",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.03700005,
+        "avg_apr_7d": 0.04433081428571429,
+        "daily_rate": 0.00010137,
+        "date": "2026-10-05",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.0066868,
+        "avg_apr_7d": 0.03710120714285714,
+        "daily_rate": -1.832e-05,
+        "date": "2026-10-06",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.0118552,
+        "avg_apr_7d": 0.028076842857142858,
+        "daily_rate": -3.248e-05,
+        "date": "2026-10-07",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0046282,
+        "avg_apr_7d": 0.018555035714285715,
+        "daily_rate": 1.268e-05,
+        "date": "2026-10-08",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.02996285,
+        "avg_apr_7d": 0.015583935714285714,
+        "daily_rate": 8.209e-05,
+        "date": "2026-10-09",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0191917,
+        "avg_apr_7d": 0.013391328571428572,
+        "daily_rate": 5.258e-05,
+        "date": "2026-10-10",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.0086286,
+        "avg_apr_7d": 0.009087457142857143,
+        "daily_rate": -2.364e-05,
+        "date": "2026-10-11",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0159359,
+        "avg_apr_7d": 0.0060782928571428575,
+        "daily_rate": 4.366e-05,
+        "date": "2026-10-12",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06768925,
+        "avg_apr_7d": 0.016703442857142856,
+        "daily_rate": 0.00018545,
+        "date": "2026-10-13",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.0046793,
+        "avg_apr_7d": 0.017728571428571427,
+        "daily_rate": -1.282e-05,
+        "date": "2026-10-14",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0157315,
+        "avg_apr_7d": 0.01931475714285714,
+        "daily_rate": 4.31e-05,
+        "date": "2026-10-15",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06038925,
+        "avg_apr_7d": 0.023661385714285714,
+        "daily_rate": 0.00016545,
+        "date": "2026-10-16",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0636414,
+        "avg_apr_7d": 0.030011342857142857,
+        "daily_rate": 0.00017436,
+        "date": "2026-10-17",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06673295,
+        "avg_apr_7d": 0.04077727857142857,
+        "daily_rate": 0.00018283,
+        "date": "2026-10-18",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0836653,
+        "avg_apr_7d": 0.05045290714285714,
+        "daily_rate": 0.00022922,
+        "date": "2026-10-19",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0882059,
+        "avg_apr_7d": 0.05338385714285714,
+        "daily_rate": 0.00024166,
+        "date": "2026-10-20",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0729197,
+        "avg_apr_7d": 0.06446942857142857,
+        "daily_rate": 0.00019978,
+        "date": "2026-10-21",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.00135415,
+        "avg_apr_7d": 0.06241552142857143,
+        "daily_rate": 3.71e-06,
+        "date": "2026-10-22",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0819206,
+        "avg_apr_7d": 0.06549142857142858,
+        "daily_rate": 0.00022444,
+        "date": "2026-10-23",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0304045,
+        "avg_apr_7d": 0.0607433,
+        "daily_rate": 8.33e-05,
+        "date": "2026-10-24",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.08555965,
+        "avg_apr_7d": 0.06343282857142857,
+        "daily_rate": 0.00023441,
+        "date": "2026-10-25",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0717517,
+        "avg_apr_7d": 0.06173088571428571,
+        "daily_rate": 0.00019658,
+        "date": "2026-10-26",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1047404,
+        "avg_apr_7d": 0.06409295714285715,
+        "daily_rate": 0.00028696,
+        "date": "2026-10-27",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.07755155,
+        "avg_apr_7d": 0.06475465,
+        "daily_rate": 0.00021247,
+        "date": "2026-10-28",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0785553,
+        "avg_apr_7d": 0.07578338571428571,
+        "daily_rate": 0.00021522,
+        "date": "2026-10-29",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06542625,
+        "avg_apr_7d": 0.07342705,
+        "daily_rate": 0.00017925,
+        "date": "2026-10-30",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1095,
+        "avg_apr_7d": 0.08472640714285715,
+        "daily_rate": 0.0003,
+        "date": "2026-10-31",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1095,
+        "avg_apr_7d": 0.08814645714285714,
+        "daily_rate": 0.0003,
+        "date": "2026-11-01",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1017474,
+        "avg_apr_7d": 0.09243155714285714,
+        "daily_rate": 0.00027876,
+        "date": "2026-11-02",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1095,
+        "avg_apr_7d": 0.0931115,
+        "daily_rate": 0.0003,
+        "date": "2026-11-03",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1095,
+        "avg_apr_7d": 0.09767556428571429,
+        "daily_rate": 0.0003,
+        "date": "2026-11-04",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.08177825,
+        "avg_apr_7d": 0.09813598571428571,
+        "daily_rate": 0.00022405,
+        "date": "2026-11-05",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0895491,
+        "avg_apr_7d": 0.10158210714285715,
+        "daily_rate": 0.00024534,
+        "date": "2026-11-06",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0461141,
+        "avg_apr_7d": 0.09252697857142857,
+        "daily_rate": 0.00012634,
+        "date": "2026-11-07",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0577941,
+        "avg_apr_7d": 0.08514042142857142,
+        "daily_rate": 0.00015834,
+        "date": "2026-11-08",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0946445,
+        "avg_apr_7d": 0.08412572142857143,
+        "daily_rate": 0.0002593,
+        "date": "2026-11-09",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.09462625,
+        "avg_apr_7d": 0.0820009,
+        "daily_rate": 0.00025925,
+        "date": "2026-11-10",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.08266885,
+        "avg_apr_7d": 0.07816787857142857,
+        "daily_rate": 0.00022649,
+        "date": "2026-11-11",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06780605,
+        "avg_apr_7d": 0.07617185,
+        "daily_rate": 0.00018577,
+        "date": "2026-11-12",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.05589975,
+        "avg_apr_7d": 0.0713648,
+        "daily_rate": 0.00015315,
+        "date": "2026-11-13",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.05221325,
+        "avg_apr_7d": 0.07223610714285714,
+        "daily_rate": 0.00014305,
+        "date": "2026-11-14",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.02453895,
+        "avg_apr_7d": 0.06748537142857143,
+        "daily_rate": 6.723e-05,
+        "date": "2026-11-15",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.02054585,
+        "avg_apr_7d": 0.05689985,
+        "daily_rate": 5.629e-05,
+        "date": "2026-11-16",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0104828,
+        "avg_apr_7d": 0.044879357142857144,
+        "daily_rate": 2.872e-05,
+        "date": "2026-11-17",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.05514785,
+        "avg_apr_7d": 0.040947785714285714,
+        "daily_rate": 0.00015109,
+        "date": "2026-11-18",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0656197,
+        "avg_apr_7d": 0.04063545,
+        "daily_rate": 0.00017978,
+        "date": "2026-11-19",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.01931215,
+        "avg_apr_7d": 0.03540865,
+        "daily_rate": 5.291e-05,
+        "date": "2026-11-20",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.0117603,
+        "avg_apr_7d": 0.026269571428571427,
+        "daily_rate": -3.222e-05,
+        "date": "2026-11-21",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0065408,
+        "avg_apr_7d": 0.023698407142857144,
+        "daily_rate": 1.792e-05,
+        "date": "2026-11-22",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.03577365,
+        "avg_apr_7d": 0.02587380714285714,
+        "daily_rate": 9.801e-05,
+        "date": "2026-11-23",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.04043835,
+        "avg_apr_7d": 0.030153171428571428,
+        "daily_rate": 0.00011079,
+        "date": "2026-11-24",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0751462,
+        "avg_apr_7d": 0.03301007857142857,
+        "daily_rate": 0.00020588,
+        "date": "2026-11-25",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.076504,
+        "avg_apr_7d": 0.034564978571428574,
+        "daily_rate": 0.0002096,
+        "date": "2026-11-26",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.058546,
+        "avg_apr_7d": 0.040169814285714284,
+        "daily_rate": 0.0001604,
+        "date": "2026-11-27",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0677586,
+        "avg_apr_7d": 0.05152965714285714,
+        "daily_rate": 0.00018564,
+        "date": "2026-11-28",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.06238945,
+        "avg_apr_7d": 0.059508035714285715,
+        "daily_rate": 0.00017093,
+        "date": "2026-11-29",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0562465,
+        "avg_apr_7d": 0.06243272857142857,
+        "daily_rate": 0.0001541,
+        "date": "2026-11-30",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.1003823,
+        "avg_apr_7d": 0.07099615,
+        "daily_rate": 0.00027502,
+        "date": "2026-12-01",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.04425625,
+        "avg_apr_7d": 0.0665833,
+        "daily_rate": 0.00012125,
+        "date": "2026-12-02",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0274991,
+        "avg_apr_7d": 0.0595826,
+        "daily_rate": 7.534e-05,
+        "date": "2026-12-03",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0583416,
+        "avg_apr_7d": 0.0595534,
+        "daily_rate": 0.00015984,
+        "date": "2026-12-04",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0208415,
+        "avg_apr_7d": 0.05285095714285714,
+        "daily_rate": 5.71e-05,
+        "date": "2026-12-05",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0237323,
+        "avg_apr_7d": 0.04732850714285714,
+        "daily_rate": 6.502e-05,
+        "date": "2026-12-06",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.04307,
+        "avg_apr_7d": 0.03314043571428572,
+        "daily_rate": -0.000118,
+        "date": "2026-12-07",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": -0.00754455,
+        "avg_apr_7d": 0.017722314285714285,
+        "daily_rate": -2.067e-05,
+        "date": "2026-12-08",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.01134785,
+        "avg_apr_7d": 0.013021114285714286,
+        "daily_rate": 3.109e-05,
+        "date": "2026-12-09",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.0094973,
+        "avg_apr_7d": 0.010449428571428571,
+        "daily_rate": 2.602e-05,
+        "date": "2026-12-10",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.03537215,
+        "avg_apr_7d": 0.007168078571428572,
+        "daily_rate": 9.691e-05,
+        "date": "2026-12-11",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": 0.00167535,
+        "avg_apr_7d": 0.004430057142857143,
+        "daily_rate": 4.59e-06,
+        "date": "2026-12-12",
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": null,
+        "avg_apr_7d": 0.0012130166666666667,
+        "daily_rate": null,
+        "date": "2026-12-13",
+        "settlements": 1,
+        "source": "binance",
+        "status": "incomplete",
+        "valid_days_7d": 6
+      }
+    ],
+    "stablecoins": [
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-16",
+        "circulation_usd_b": {
+          "fiat": 257.72583074,
+          "others": 42.032196046,
+          "total": 299.758026786,
+          "usdc": 74.425198725,
+          "usdt": 183.300632015
+        },
+        "daily_usd_m": {
+          "fiat": -19.357313,
+          "others": 219.504825,
+          "total": 200.147512,
+          "usdc": 68.327116,
+          "usdt": -87.684429
+        },
+        "date": "2026-09-15",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 2.741018231,
+          "others": 1.707190125,
+          "total": 4.448208356,
+          "usdc": 2.430102781,
+          "usdt": 0.31091545
+        },
+        "status": "final",
+        "window_start": "2026-08-17"
+      },
+      {
+        "anomaly": [
+          "usdc"
+        ],
+        "baseline_date": "2026-08-17",
+        "circulation_usd_b": {
+          "fiat": 256.950727452,
+          "others": 42.043177749,
+          "total": 298.993905201,
+          "usdc": 73.655368521,
+          "usdt": 183.295358931
+        },
+        "daily_usd_m": {
+          "fiat": -775.103288,
+          "others": 10.981703,
+          "total": -764.121585,
+          "usdc": -769.830204,
+          "usdt": -5.273084
+        },
+        "date": "2026-09-16",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.990619866,
+          "others": 1.692582365,
+          "total": 3.683202231,
+          "usdc": 1.686242886,
+          "usdt": 0.30437698
+        },
+        "status": "final",
+        "window_start": "2026-08-18"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-18",
+        "circulation_usd_b": {
+          "fiat": 257.050073003,
+          "others": 42.061027422,
+          "total": 299.111100425,
+          "usdc": 73.786016608,
+          "usdt": 183.264056395
+        },
+        "daily_usd_m": {
+          "fiat": 99.345551,
+          "others": 17.849673,
+          "total": 117.195224,
+          "usdc": 130.648087,
+          "usdt": -31.302536
+        },
+        "date": "2026-09-17",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 2.038205217,
+          "others": 1.63791265,
+          "total": 3.676117867,
+          "usdc": 1.776101567,
+          "usdt": 0.26210365
+        },
+        "status": "final",
+        "window_start": "2026-08-19"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-19",
+        "circulation_usd_b": {
+          "fiat": 257.324299333,
+          "others": 42.103364709,
+          "total": 299.427664042,
+          "usdc": 73.988236949,
+          "usdt": 183.336062384
+        },
+        "daily_usd_m": {
+          "fiat": 274.22633,
+          "others": 42.337287,
+          "total": 316.563617,
+          "usdc": 202.220341,
+          "usdt": 72.005989
+        },
+        "date": "2026-09-18",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 2.390556569,
+          "others": 1.634341896,
+          "total": 4.024898465,
+          "usdc": 2.021483004,
+          "usdt": 0.369073565
+        },
+        "status": "final",
+        "window_start": "2026-08-20"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-20",
+        "circulation_usd_b": {
+          "fiat": 257.714431532,
+          "others": 42.298787519,
+          "total": 300.013219051,
+          "usdc": 74.428586611,
+          "usdt": 183.285844921
+        },
+        "daily_usd_m": {
+          "fiat": 390.132199,
+          "others": 195.42281,
+          "total": 585.555009,
+          "usdc": 440.349662,
+          "usdt": -50.217463
+        },
+        "date": "2026-09-19",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 2.2110361,
+          "others": 1.703707144,
+          "total": 3.914743244,
+          "usdc": 1.945904843,
+          "usdt": 0.265131257
+        },
+        "status": "final",
+        "window_start": "2026-08-21"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-21",
+        "circulation_usd_b": {
+          "fiat": 257.658735927,
+          "others": 42.330951464,
+          "total": 299.989687391,
+          "usdc": 74.3460443,
+          "usdt": 183.312691627
+        },
+        "daily_usd_m": {
+          "fiat": -55.695605,
+          "others": 32.163945,
+          "total": -23.53166,
+          "usdc": -82.542311,
+          "usdt": 26.846706
+        },
+        "date": "2026-09-20",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.256215685,
+          "others": 1.597365765,
+          "total": 2.85358145,
+          "usdc": 0.994206961,
+          "usdt": 0.262008724
+        },
+        "status": "final",
+        "window_start": "2026-08-22"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-22",
+        "circulation_usd_b": {
+          "fiat": 257.76170365,
+          "others": 42.432723727,
+          "total": 300.194427377,
+          "usdc": 74.441169666,
+          "usdt": 183.320533984
+        },
+        "daily_usd_m": {
+          "fiat": 102.967723,
+          "others": 101.772263,
+          "total": 204.739986,
+          "usdc": 95.125366,
+          "usdt": 7.842357
+        },
+        "date": "2026-09-21",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.016513774,
+          "others": 1.632276585,
+          "total": 2.648790359,
+          "usdc": 0.842283407,
+          "usdt": 0.174230367
+        },
+        "status": "final",
+        "window_start": "2026-08-23"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-23",
+        "circulation_usd_b": {
+          "fiat": 258.359681533,
+          "others": 42.564566117,
+          "total": 300.92424765,
+          "usdc": 74.833140787,
+          "usdt": 183.526540746
+        },
+        "daily_usd_m": {
+          "fiat": 597.977883,
+          "others": 131.84239,
+          "total": 729.820273,
+          "usdc": 391.971121,
+          "usdt": 206.006762
+        },
+        "date": "2026-09-22",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.531617484,
+          "others": 1.736850033,
+          "total": 3.268467517,
+          "usdc": 1.217186736,
+          "usdt": 0.314430748
+        },
+        "status": "final",
+        "window_start": "2026-08-24"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-24",
+        "circulation_usd_b": {
+          "fiat": 258.853338668,
+          "others": 42.482996051,
+          "total": 301.336334719,
+          "usdc": 75.423220106,
+          "usdt": 183.430118562
+        },
+        "daily_usd_m": {
+          "fiat": 493.657135,
+          "others": -81.570066,
+          "total": 412.087069,
+          "usdc": 590.079319,
+          "usdt": -96.422184
+        },
+        "date": "2026-09-23",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.973558236,
+          "others": 1.627456843,
+          "total": 3.601015079,
+          "usdc": 1.750890455,
+          "usdt": 0.222667781
+        },
+        "status": "final",
+        "window_start": "2026-08-25"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-25",
+        "circulation_usd_b": {
+          "fiat": 258.912047758,
+          "others": 42.184498094,
+          "total": 301.096545852,
+          "usdc": 75.443757467,
+          "usdt": 183.468290291
+        },
+        "daily_usd_m": {
+          "fiat": 58.70909,
+          "others": -298.497957,
+          "total": -239.788867,
+          "usdc": 20.537361,
+          "usdt": 38.171729
+        },
+        "date": "2026-09-24",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.908727459,
+          "others": 1.369887026,
+          "total": 3.278614485,
+          "usdc": 1.558499732,
+          "usdt": 0.350227727
+        },
+        "status": "final",
+        "window_start": "2026-08-26"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-26",
+        "circulation_usd_b": {
+          "fiat": 259.192245998,
+          "others": 42.301260188,
+          "total": 301.493506186,
+          "usdc": 75.476511047,
+          "usdt": 183.715734951
+        },
+        "daily_usd_m": {
+          "fiat": 280.19824,
+          "others": 116.762094,
+          "total": 396.960334,
+          "usdc": 32.75358,
+          "usdt": 247.44466
+        },
+        "date": "2026-09-25",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 2.102585521,
+          "others": 1.461770624,
+          "total": 3.564356145,
+          "usdc": 1.582988619,
+          "usdt": 0.519596902
+        },
+        "status": "final",
+        "window_start": "2026-08-27"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-27",
+        "circulation_usd_b": {
+          "fiat": 259.229049678,
+          "others": 42.537882267,
+          "total": 301.766931945,
+          "usdc": 75.469616849,
+          "usdt": 183.759432829
+        },
+        "daily_usd_m": {
+          "fiat": 36.80368,
+          "others": 236.622079,
+          "total": 273.425759,
+          "usdc": -6.894198,
+          "usdt": 43.697878
+        },
+        "date": "2026-09-26",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.8375949,
+          "others": 1.625822819,
+          "total": 3.463417719,
+          "usdc": 1.437409706,
+          "usdt": 0.400185194
+        },
+        "status": "final",
+        "window_start": "2026-08-28"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-28",
+        "circulation_usd_b": {
+          "fiat": 259.094421129,
+          "others": 42.709183042,
+          "total": 301.803604171,
+          "usdc": 75.33753267,
+          "usdt": 183.756888459
+        },
+        "daily_usd_m": {
+          "fiat": -134.628549,
+          "others": 171.300775,
+          "total": 36.672226,
+          "usdc": -132.084179,
+          "usdt": -2.54437
+        },
+        "date": "2026-09-27",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.829085135,
+          "others": 1.627189418,
+          "total": 3.456274553,
+          "usdc": 1.387913316,
+          "usdt": 0.441171819
+        },
+        "status": "final",
+        "window_start": "2026-08-29"
+      },
+      {
+        "anomaly": [
+          "others"
+        ],
+        "baseline_date": "2026-08-29",
+        "circulation_usd_b": {
+          "fiat": 258.979337269,
+          "others": 44.280550534,
+          "total": 303.259887803,
+          "usdc": 75.245210049,
+          "usdt": 183.73412722
+        },
+        "daily_usd_m": {
+          "fiat": -115.08386,
+          "others": 1571.367492,
+          "total": 1456.283632,
+          "usdc": -92.322621,
+          "usdt": -22.761239
+        },
+        "date": "2026-09-28",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.393162938,
+          "others": 3.816073141,
+          "total": 5.209236079,
+          "usdc": 1.043682061,
+          "usdt": 0.349480877
+        },
+        "status": "final",
+        "window_start": "2026-08-30"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-30",
+        "circulation_usd_b": {
+          "fiat": 258.652114925,
+          "others": 44.255209957,
+          "total": 302.907324882,
+          "usdc": 74.858223801,
+          "usdt": 183.793891124
+        },
+        "daily_usd_m": {
+          "fiat": -327.222344,
+          "others": -25.340577,
+          "total": -352.562921,
+          "usdc": -386.986248,
+          "usdt": 59.763904
+        },
+        "date": "2026-09-29",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.229249652,
+          "others": 3.7135047,
+          "total": 4.942754352,
+          "usdc": 0.80333926,
+          "usdt": 0.425910392
+        },
+        "status": "final",
+        "window_start": "2026-08-31"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-08-31",
+        "circulation_usd_b": {
+          "fiat": 258.341658662,
+          "others": 44.486190867,
+          "total": 302.827849529,
+          "usdc": 74.576425844,
+          "usdt": 183.765232818
+        },
+        "daily_usd_m": {
+          "fiat": -310.456263,
+          "others": 230.98091,
+          "total": -79.475353,
+          "usdc": -281.797957,
+          "usdt": -28.658306
+        },
+        "date": "2026-09-30",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.819833085,
+          "others": 3.907392142,
+          "total": 4.727225227,
+          "usdc": 0.512929504,
+          "usdt": 0.306903581
+        },
+        "status": "final",
+        "window_start": "2026-09-01"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-01",
+        "circulation_usd_b": {
+          "fiat": 257.940204587,
+          "others": 44.403410061,
+          "total": 302.343614648,
+          "usdc": 74.142945613,
+          "usdt": 183.797258974
+        },
+        "daily_usd_m": {
+          "fiat": -401.454075,
+          "others": -82.780806,
+          "total": -484.234881,
+          "usdc": -433.480231,
+          "usdt": 32.026156
+        },
+        "date": "2026-10-01",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.969216485,
+          "others": 3.329181712,
+          "total": 4.298398197,
+          "usdc": 0.450996766,
+          "usdt": 0.518219719
+        },
+        "status": "final",
+        "window_start": "2026-09-02"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-02",
+        "circulation_usd_b": {
+          "fiat": 258.084524872,
+          "others": 45.06536157,
+          "total": 303.149886442,
+          "usdc": 74.068391479,
+          "usdt": 184.016133393
+        },
+        "daily_usd_m": {
+          "fiat": 144.320285,
+          "others": 661.951509,
+          "total": 806.271794,
+          "usdc": -74.554134,
+          "usdt": 218.874419
+        },
+        "date": "2026-10-02",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 1.081719653,
+          "others": 3.944913873,
+          "total": 5.026633526,
+          "usdc": 0.369310096,
+          "usdt": 0.712409557
+        },
+        "status": "final",
+        "window_start": "2026-09-03"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-03",
+        "circulation_usd_b": {
+          "fiat": 258.245616458,
+          "others": 45.275955659,
+          "total": 303.521572117,
+          "usdc": 74.206491041,
+          "usdt": 184.039125417
+        },
+        "daily_usd_m": {
+          "fiat": 161.091586,
+          "others": 210.594089,
+          "total": 371.685675,
+          "usdc": 138.099562,
+          "usdt": 22.992024
+        },
+        "date": "2026-10-03",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.983350438,
+          "others": 4.056265961,
+          "total": 5.039616399,
+          "usdc": 0.301218372,
+          "usdt": 0.682132066
+        },
+        "status": "final",
+        "window_start": "2026-09-04"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-04",
+        "circulation_usd_b": {
+          "fiat": 258.267053824,
+          "others": 45.343063713,
+          "total": 303.610117537,
+          "usdc": 74.22478477,
+          "usdt": 184.042269054
+        },
+        "daily_usd_m": {
+          "fiat": 21.437366,
+          "others": 67.108054,
+          "total": 88.54542,
+          "usdc": 18.293729,
+          "usdt": 3.143637
+        },
+        "date": "2026-10-04",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.356076396,
+          "others": 3.740077338,
+          "total": 4.096153734,
+          "usdc": -0.285613081,
+          "usdt": 0.641689477
+        },
+        "status": "final",
+        "window_start": "2026-09-05"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-05",
+        "circulation_usd_b": {
+          "fiat": 258.265541299,
+          "others": 45.580284592,
+          "total": 303.845825891,
+          "usdc": 74.207318554,
+          "usdt": 184.058222745
+        },
+        "daily_usd_m": {
+          "fiat": -1.512525,
+          "others": 237.220879,
+          "total": 235.708354,
+          "usdc": -17.466216,
+          "usdt": 15.953691
+        },
+        "date": "2026-10-05",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.132099603,
+          "others": 3.97202824,
+          "total": 4.104127843,
+          "usdc": -0.546188587,
+          "usdt": 0.67828819
+        },
+        "status": "final",
+        "window_start": "2026-09-06"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-06",
+        "circulation_usd_b": {
+          "fiat": 258.500020829,
+          "others": 45.798189253,
+          "total": 304.298210082,
+          "usdc": 74.331415276,
+          "usdt": 184.168605553
+        },
+        "daily_usd_m": {
+          "fiat": 234.47953,
+          "others": 217.904661,
+          "total": 452.384191,
+          "usdc": 124.096722,
+          "usdt": 110.382808
+        },
+        "date": "2026-10-06",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.39105841,
+          "others": 4.125615516,
+          "total": 4.516673926,
+          "usdc": -0.393973055,
+          "usdt": 0.785031465
+        },
+        "status": "final",
+        "window_start": "2026-09-07"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-07",
+        "circulation_usd_b": {
+          "fiat": 258.430607429,
+          "others": 45.992459125,
+          "total": 304.423066554,
+          "usdc": 74.295847288,
+          "usdt": 184.134760141
+        },
+        "daily_usd_m": {
+          "fiat": -69.4134,
+          "others": 194.269872,
+          "total": 124.856472,
+          "usdc": -35.567988,
+          "usdt": -33.845412
+        },
+        "date": "2026-10-07",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.365274607,
+          "others": 4.264555425,
+          "total": 4.629830032,
+          "usdc": -0.411316816,
+          "usdt": 0.776591423
+        },
+        "status": "final",
+        "window_start": "2026-09-08"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-08",
+        "circulation_usd_b": {
+          "fiat": 258.056038311,
+          "others": 45.829199541,
+          "total": 303.885237852,
+          "usdc": 73.833701071,
+          "usdt": 184.22233724
+        },
+        "daily_usd_m": {
+          "fiat": -374.569118,
+          "others": -163.259584,
+          "total": -537.828702,
+          "usdc": -462.146217,
+          "usdt": 87.577099
+        },
+        "date": "2026-10-08",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": 0.145260037,
+          "others": 4.079550882,
+          "total": 4.224810919,
+          "usdc": -0.698006176,
+          "usdt": 0.843266213
+        },
+        "status": "final",
+        "window_start": "2026-09-09"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-09",
+        "circulation_usd_b": {
+          "fiat": 257.601695996,
+          "others": 45.587213311,
+          "total": 303.188909307,
+          "usdc": 73.287051504,
+          "usdt": 184.314644492
+        },
+        "daily_usd_m": {
+          "fiat": -454.342315,
+          "others": -241.98623,
+          "total": -696.328545,
+          "usdc": -546.649567,
+          "usdt": 92.307252
+        },
+        "date": "2026-10-09",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.437550559,
+          "others": 3.690284377,
+          "total": 3.252733818,
+          "usdc": -1.356832898,
+          "usdt": 0.919282339
+        },
+        "status": "final",
+        "window_start": "2026-09-10"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-10",
+        "circulation_usd_b": {
+          "fiat": 257.075176349,
+          "others": 45.465489505,
+          "total": 302.540665854,
+          "usdc": 72.991691815,
+          "usdt": 184.083484534
+        },
+        "daily_usd_m": {
+          "fiat": -526.519647,
+          "others": -121.723806,
+          "total": -648.243453,
+          "usdc": -295.359689,
+          "usdt": -231.159958
+        },
+        "date": "2026-10-10",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.848111645,
+          "others": 3.569087265,
+          "total": 2.72097562,
+          "usdc": -1.544386009,
+          "usdt": 0.696274364
+        },
+        "status": "final",
+        "window_start": "2026-09-11"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-11",
+        "circulation_usd_b": {
+          "fiat": 257.218221565,
+          "others": 45.409610293,
+          "total": 302.627831858,
+          "usdc": 73.134959798,
+          "usdt": 184.083261767
+        },
+        "daily_usd_m": {
+          "fiat": 143.045216,
+          "others": -55.879212,
+          "total": 87.166004,
+          "usdc": 143.267983,
+          "usdt": -0.222767
+        },
+        "date": "2026-10-11",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.626400317,
+          "others": 3.78690548,
+          "total": 3.160505163,
+          "usdc": -1.214722542,
+          "usdt": 0.588322225
+        },
+        "status": "final",
+        "window_start": "2026-09-12"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-12",
+        "circulation_usd_b": {
+          "fiat": 256.987861787,
+          "others": 45.714884125,
+          "total": 302.702745912,
+          "usdc": 72.934747875,
+          "usdt": 184.053113912
+        },
+        "daily_usd_m": {
+          "fiat": -230.359778,
+          "others": 305.273832,
+          "total": 74.914054,
+          "usdc": -200.211923,
+          "usdt": -30.147855
+        },
+        "date": "2026-10-12",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.938900536,
+          "others": 3.955112315,
+          "total": 3.016211779,
+          "usdc": -1.524228286,
+          "usdt": 0.58532775
+        },
+        "status": "final",
+        "window_start": "2026-09-13"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-13",
+        "circulation_usd_b": {
+          "fiat": 256.932890525,
+          "others": 45.735987839,
+          "total": 302.668878364,
+          "usdc": 72.868136898,
+          "usdt": 184.064753627
+        },
+        "daily_usd_m": {
+          "fiat": -54.971262,
+          "others": 21.103714,
+          "total": -33.867548,
+          "usdc": -66.610977,
+          "usdt": 11.639715
+        },
+        "date": "2026-10-13",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.959287639,
+          "others": 3.951963057,
+          "total": 2.992675418,
+          "usdc": -1.540748462,
+          "usdt": 0.581460823
+        },
+        "status": "final",
+        "window_start": "2026-09-14"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-14",
+        "circulation_usd_b": {
+          "fiat": 257.101823241,
+          "others": 45.653706812,
+          "total": 302.755530053,
+          "usdc": 73.140890343,
+          "usdt": 183.960932898
+        },
+        "daily_usd_m": {
+          "fiat": 168.932716,
+          "others": -82.281027,
+          "total": 86.651689,
+          "usdc": 272.753445,
+          "usdt": -103.820729
+        },
+        "date": "2026-10-14",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.643364812,
+          "others": 3.841015591,
+          "total": 3.197650779,
+          "usdc": -1.215981266,
+          "usdt": 0.572616454
+        },
+        "status": "final",
+        "window_start": "2026-09-15"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-15",
+        "circulation_usd_b": {
+          "fiat": 256.632201004,
+          "others": 45.539699894,
+          "total": 302.171900898,
+          "usdc": 72.770860505,
+          "usdt": 183.861340499
+        },
+        "daily_usd_m": {
+          "fiat": -469.622237,
+          "others": -114.006918,
+          "total": -583.629155,
+          "usdc": -370.029838,
+          "usdt": -99.592399
+        },
+        "date": "2026-10-15",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -1.093629736,
+          "others": 3.507503848,
+          "total": 2.413874112,
+          "usdc": -1.65433822,
+          "usdt": 0.560708484
+        },
+        "status": "final",
+        "window_start": "2026-09-16"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-16",
+        "circulation_usd_b": {
+          "fiat": 256.305888338,
+          "others": 45.531690724,
+          "total": 301.837579062,
+          "usdc": 72.836554899,
+          "usdt": 183.469333439
+        },
+        "daily_usd_m": {
+          "fiat": -326.312666,
+          "others": -8.00917,
+          "total": -334.321836,
+          "usdc": 65.694394,
+          "usdt": -392.00706
+        },
+        "date": "2026-10-16",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.644839114,
+          "others": 3.488512975,
+          "total": 2.843673861,
+          "usdc": -0.818813622,
+          "usdt": 0.173974508
+        },
+        "status": "final",
+        "window_start": "2026-09-17"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-17",
+        "circulation_usd_b": {
+          "fiat": 256.222750147,
+          "others": 45.27923973,
+          "total": 301.501989877,
+          "usdc": 72.742631275,
+          "usdt": 183.480118872
+        },
+        "daily_usd_m": {
+          "fiat": -83.138191,
+          "others": -252.450994,
+          "total": -335.589185,
+          "usdc": -93.923624,
+          "usdt": 10.785433
+        },
+        "date": "2026-10-17",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -0.827322856,
+          "others": 3.218212308,
+          "total": 2.390889452,
+          "usdc": -1.043385333,
+          "usdt": 0.216062477
+        },
+        "status": "final",
+        "window_start": "2026-09-18"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-18",
+        "circulation_usd_b": {
+          "fiat": 256.04010212,
+          "others": 45.250685064,
+          "total": 301.290787184,
+          "usdc": 72.627512861,
+          "usdt": 183.412589259
+        },
+        "daily_usd_m": {
+          "fiat": -182.648027,
+          "others": -28.554666,
+          "total": -211.202693,
+          "usdc": -115.118414,
+          "usdt": -67.529613
+        },
+        "date": "2026-10-18",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -1.284197213,
+          "others": 3.147320355,
+          "total": 1.863123142,
+          "usdc": -1.360724088,
+          "usdt": 0.076526875
+        },
+        "status": "final",
+        "window_start": "2026-09-19"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-19",
+        "circulation_usd_b": {
+          "fiat": 256.039603017,
+          "others": 45.219430566,
+          "total": 301.259033583,
+          "usdc": 72.596746372,
+          "usdt": 183.442856645
+        },
+        "daily_usd_m": {
+          "fiat": -0.499103,
+          "others": -31.254498,
+          "total": -31.753601,
+          "usdc": -30.766489,
+          "usdt": 30.267386
+        },
+        "date": "2026-10-19",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -1.674828515,
+          "others": 2.920643047,
+          "total": 1.245814532,
+          "usdc": -1.831840239,
+          "usdt": 0.157011724
+        },
+        "status": "final",
+        "window_start": "2026-09-20"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-20",
+        "circulation_usd_b": {
+          "fiat": 255.274936308,
+          "others": 45.104709898,
+          "total": 300.379646206,
+          "usdc": 72.25389325,
+          "usdt": 183.021043058
+        },
+        "daily_usd_m": {
+          "fiat": -764.666709,
+          "others": -114.720668,
+          "total": -879.387377,
+          "usdc": -342.853122,
+          "usdt": -421.813587
+        },
+        "date": "2026-10-20",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -2.383799619,
+          "others": 2.773758434,
+          "total": 0.389958815,
+          "usdc": -2.09215105,
+          "usdt": -0.291648569
+        },
+        "status": "final",
+        "window_start": "2026-09-21"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-21",
+        "circulation_usd_b": {
+          "fiat": 255.06420703,
+          "others": 45.099803502,
+          "total": 300.164010532,
+          "usdc": 72.24402347,
+          "usdt": 182.82018356
+        },
+        "daily_usd_m": {
+          "fiat": -210.729278,
+          "others": -4.906396,
+          "total": -215.635674,
+          "usdc": -9.86978,
+          "usdt": -200.859498
+        },
+        "date": "2026-10-21",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -2.69749662,
+          "others": 2.667079775,
+          "total": -0.030416845,
+          "usdc": -2.197146196,
+          "usdt": -0.500350424
+        },
+        "status": "final",
+        "window_start": "2026-09-22"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-22",
+        "circulation_usd_b": {
+          "fiat": 255.254239143,
+          "others": 45.079329047,
+          "total": 300.33356819,
+          "usdc": 72.63159148,
+          "usdt": 182.622647663
+        },
+        "daily_usd_m": {
+          "fiat": 190.032113,
+          "others": -20.474455,
+          "total": 169.557658,
+          "usdc": 387.56801,
+          "usdt": -197.535897
+        },
+        "date": "2026-10-22",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -3.10544239,
+          "others": 2.51476293,
+          "total": -0.59067946,
+          "usdc": -2.201549307,
+          "usdt": -0.903893083
+        },
+        "status": "final",
+        "window_start": "2026-09-23"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-23",
+        "circulation_usd_b": {
+          "fiat": 254.794850226,
+          "others": 45.103371519,
+          "total": 299.898221745,
+          "usdc": 72.241077946,
+          "usdt": 182.55377228
+        },
+        "daily_usd_m": {
+          "fiat": -459.388917,
+          "others": 24.042472,
+          "total": -435.346445,
+          "usdc": -390.513534,
+          "usdt": -68.875383
+        },
+        "date": "2026-10-23",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.058488442,
+          "others": 2.620375468,
+          "total": -1.438112974,
+          "usdc": -3.18214216,
+          "usdt": -0.876346282
+        },
+        "status": "final",
+        "window_start": "2026-09-24"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-24",
+        "circulation_usd_b": {
+          "fiat": 254.295783919,
+          "others": 45.152271983,
+          "total": 299.448055902,
+          "usdc": 71.836921484,
+          "usdt": 182.458862435
+        },
+        "daily_usd_m": {
+          "fiat": -499.066307,
+          "others": 48.900464,
+          "total": -450.165843,
+          "usdc": -404.156462,
+          "usdt": -94.909845
+        },
+        "date": "2026-10-24",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.616263839,
+          "others": 2.967773889,
+          "total": -1.64848995,
+          "usdc": -3.606835983,
+          "usdt": -1.009427856
+        },
+        "status": "final",
+        "window_start": "2026-09-25"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-25",
+        "circulation_usd_b": {
+          "fiat": 254.17348501,
+          "others": 45.072542682,
+          "total": 299.246027692,
+          "usdc": 71.754557658,
+          "usdt": 182.418927352
+        },
+        "daily_usd_m": {
+          "fiat": -122.298909,
+          "others": -79.729301,
+          "total": -202.02821,
+          "usdc": -82.363826,
+          "usdt": -39.935083
+        },
+        "date": "2026-10-25",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -5.018760988,
+          "others": 2.771282494,
+          "total": -2.247478494,
+          "usdc": -3.721953389,
+          "usdt": -1.296807599
+        },
+        "status": "final",
+        "window_start": "2026-09-26"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-26",
+        "circulation_usd_b": {
+          "fiat": 253.904836171,
+          "others": 45.022847237,
+          "total": 298.927683408,
+          "usdc": 71.670829285,
+          "usdt": 182.234006886
+        },
+        "daily_usd_m": {
+          "fiat": -268.648839,
+          "others": -49.695445,
+          "total": -318.344284,
+          "usdc": -83.728373,
+          "usdt": -184.920466
+        },
+        "date": "2026-10-26",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -5.324213507,
+          "others": 2.48496497,
+          "total": -2.839248537,
+          "usdc": -3.798787564,
+          "usdt": -1.525425943
+        },
+        "status": "final",
+        "window_start": "2026-09-27"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-27",
+        "circulation_usd_b": {
+          "fiat": 253.102425526,
+          "others": 45.127489818,
+          "total": 298.229915344,
+          "usdc": 71.216428898,
+          "usdt": 181.885996628
+        },
+        "daily_usd_m": {
+          "fiat": -802.410645,
+          "others": 104.642581,
+          "total": -697.768064,
+          "usdc": -454.400387,
+          "usdt": -348.010258
+        },
+        "date": "2026-10-27",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -5.991995603,
+          "others": 2.418306776,
+          "total": -3.573688827,
+          "usdc": -4.121103772,
+          "usdt": -1.870891831
+        },
+        "status": "final",
+        "window_start": "2026-09-28"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-28",
+        "circulation_usd_b": {
+          "fiat": 253.155518606,
+          "others": 45.094182566,
+          "total": 298.249701172,
+          "usdc": 71.306224924,
+          "usdt": 181.849293682
+        },
+        "daily_usd_m": {
+          "fiat": 53.09308,
+          "others": -33.307252,
+          "total": 19.785828,
+          "usdc": 89.796026,
+          "usdt": -36.702946
+        },
+        "date": "2026-10-28",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -5.823818663,
+          "others": 0.813632032,
+          "total": -5.010186631,
+          "usdc": -3.938985125,
+          "usdt": -1.884833538
+        },
+        "status": "final",
+        "window_start": "2026-09-29"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-29",
+        "circulation_usd_b": {
+          "fiat": 252.045648336,
+          "others": 44.698432036,
+          "total": 296.744080372,
+          "usdc": 71.329403436,
+          "usdt": 180.7162449
+        },
+        "daily_usd_m": {
+          "fiat": -1109.87027,
+          "others": -395.75053,
+          "total": -1505.6208,
+          "usdc": 23.178512,
+          "usdt": -1133.048782
+        },
+        "date": "2026-10-29",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.606466589,
+          "others": 0.443222079,
+          "total": -6.16324451,
+          "usdc": -3.528820365,
+          "usdt": -3.077646224
+        },
+        "status": "final",
+        "window_start": "2026-09-30"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-09-30",
+        "circulation_usd_b": {
+          "fiat": 251.804653279,
+          "others": 44.589204047,
+          "total": 296.393857326,
+          "usdc": 71.472913834,
+          "usdt": 180.331739445
+        },
+        "daily_usd_m": {
+          "fiat": -240.995057,
+          "others": -109.227989,
+          "total": -350.223046,
+          "usdc": 143.510398,
+          "usdt": -384.505455
+        },
+        "date": "2026-10-30",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.537005383,
+          "others": 0.10301318,
+          "total": -6.433992203,
+          "usdc": -3.10351201,
+          "usdt": -3.433493373
+        },
+        "status": "final",
+        "window_start": "2026-10-01"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-01",
+        "circulation_usd_b": {
+          "fiat": 251.933344389,
+          "others": 43.782581334,
+          "total": 295.715925723,
+          "usdc": 71.916724401,
+          "usdt": 180.016619988
+        },
+        "daily_usd_m": {
+          "fiat": 128.69111,
+          "others": -806.622713,
+          "total": -677.931603,
+          "usdc": 443.810567,
+          "usdt": -315.119457
+        },
+        "date": "2026-10-31",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.006860198,
+          "others": -0.620828727,
+          "total": -6.627688925,
+          "usdc": -2.226221212,
+          "usdt": -3.780638986
+        },
+        "status": "final",
+        "window_start": "2026-10-02"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-02",
+        "circulation_usd_b": {
+          "fiat": 251.500665364,
+          "others": 43.618729678,
+          "total": 295.119395042,
+          "usdc": 71.862375574,
+          "usdt": 179.63828979
+        },
+        "daily_usd_m": {
+          "fiat": -432.679025,
+          "others": -163.851656,
+          "total": -596.530681,
+          "usdc": -54.348827,
+          "usdt": -378.330198
+        },
+        "date": "2026-11-01",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.583859508,
+          "others": -1.446631892,
+          "total": -8.0304914,
+          "usdc": -2.206015905,
+          "usdt": -4.377843603
+        },
+        "status": "final",
+        "window_start": "2026-10-03"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-03",
+        "circulation_usd_b": {
+          "fiat": 250.796932191,
+          "others": 43.601317823,
+          "total": 294.398250014,
+          "usdc": 71.634572616,
+          "usdt": 179.162359575
+        },
+        "daily_usd_m": {
+          "fiat": -703.733173,
+          "others": -17.411855,
+          "total": -721.145028,
+          "usdc": -227.802958,
+          "usdt": -475.930215
+        },
+        "date": "2026-11-02",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -7.448684267,
+          "others": -1.674637836,
+          "total": -9.123322103,
+          "usdc": -2.571918425,
+          "usdt": -4.876765842
+        },
+        "status": "final",
+        "window_start": "2026-10-04"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-04",
+        "circulation_usd_b": {
+          "fiat": 249.862575729,
+          "others": 43.563587901,
+          "total": 293.42616363,
+          "usdc": 71.27868522,
+          "usdt": 178.583890509
+        },
+        "daily_usd_m": {
+          "fiat": -934.356462,
+          "others": -37.729922,
+          "total": -972.086384,
+          "usdc": -355.887396,
+          "usdt": -578.469066
+        },
+        "date": "2026-11-03",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -8.404478095,
+          "others": -1.779475812,
+          "total": -10.183953907,
+          "usdc": -2.94609955,
+          "usdt": -5.458378545
+        },
+        "status": "final",
+        "window_start": "2026-10-05"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-05",
+        "circulation_usd_b": {
+          "fiat": 249.112400922,
+          "others": 43.455614166,
+          "total": 292.568015088,
+          "usdc": 70.940865514,
+          "usdt": 178.171535408
+        },
+        "daily_usd_m": {
+          "fiat": -750.174807,
+          "others": -107.973735,
+          "total": -858.148542,
+          "usdc": -337.819706,
+          "usdt": -412.355101
+        },
+        "date": "2026-11-04",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -9.153140377,
+          "others": -2.124670426,
+          "total": -11.277810803,
+          "usdc": -3.26645304,
+          "usdt": -5.886687337
+        },
+        "status": "final",
+        "window_start": "2026-10-06"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-06",
+        "circulation_usd_b": {
+          "fiat": 248.783805276,
+          "others": 43.299446579,
+          "total": 292.083251855,
+          "usdc": 71.134762988,
+          "usdt": 177.649042288
+        },
+        "daily_usd_m": {
+          "fiat": -328.595646,
+          "others": -156.167587,
+          "total": -484.763233,
+          "usdc": 193.897474,
+          "usdt": -522.49312
+        },
+        "date": "2026-11-05",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -9.716215553,
+          "others": -2.498742674,
+          "total": -12.214958227,
+          "usdc": -3.196652288,
+          "usdt": -6.519563265
+        },
+        "status": "final",
+        "window_start": "2026-10-07"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-07",
+        "circulation_usd_b": {
+          "fiat": 248.010632098,
+          "others": 43.067387233,
+          "total": 291.078019331,
+          "usdc": 70.72415431,
+          "usdt": 177.286477788
+        },
+        "daily_usd_m": {
+          "fiat": -773.173178,
+          "others": -232.059346,
+          "total": -1005.232524,
+          "usdc": -410.608678,
+          "usdt": -362.5645
+        },
+        "date": "2026-11-06",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.419975331,
+          "others": -2.925071892,
+          "total": -13.345047223,
+          "usdc": -3.571692978,
+          "usdt": -6.848282353
+        },
+        "status": "final",
+        "window_start": "2026-10-08"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-08",
+        "circulation_usd_b": {
+          "fiat": 247.376635171,
+          "others": 42.804201067,
+          "total": 290.180836238,
+          "usdc": 70.599046634,
+          "usdt": 176.777588537
+        },
+        "daily_usd_m": {
+          "fiat": -633.996927,
+          "others": -263.186166,
+          "total": -897.183093,
+          "usdc": -125.107676,
+          "usdt": -508.889251
+        },
+        "date": "2026-11-07",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.67940314,
+          "others": -3.024998474,
+          "total": -13.704401614,
+          "usdc": -3.234654437,
+          "usdt": -7.444748703
+        },
+        "status": "final",
+        "window_start": "2026-10-09"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-09",
+        "circulation_usd_b": {
+          "fiat": 247.446138929,
+          "others": 42.781561778,
+          "total": 290.227700707,
+          "usdc": 70.658668516,
+          "usdt": 176.787470413
+        },
+        "daily_usd_m": {
+          "fiat": 69.503758,
+          "others": -22.639289,
+          "total": 46.864469,
+          "usdc": 59.621882,
+          "usdt": 9.881876
+        },
+        "date": "2026-11-08",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.155557067,
+          "others": -2.805651533,
+          "total": -12.9612086,
+          "usdc": -2.628382988,
+          "usdt": -7.527174079
+        },
+        "status": "final",
+        "window_start": "2026-10-10"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-10",
+        "circulation_usd_b": {
+          "fiat": 247.343632512,
+          "others": 42.618346989,
+          "total": 289.961979501,
+          "usdc": 70.541585889,
+          "usdt": 176.802046623
+        },
+        "daily_usd_m": {
+          "fiat": -102.506417,
+          "others": -163.214789,
+          "total": -265.721206,
+          "usdc": -117.082627,
+          "usdt": 14.57621
+        },
+        "date": "2026-11-09",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -9.731543837,
+          "others": -2.847142516,
+          "total": -12.578686353,
+          "usdc": -2.450105926,
+          "usdt": -7.281437911
+        },
+        "status": "final",
+        "window_start": "2026-10-11"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-11",
+        "circulation_usd_b": {
+          "fiat": 246.645820463,
+          "others": 42.472975937,
+          "total": 289.1187964,
+          "usdc": 70.390900297,
+          "usdt": 176.254920166
+        },
+        "daily_usd_m": {
+          "fiat": -697.812049,
+          "others": -145.371052,
+          "total": -843.183101,
+          "usdc": -150.685592,
+          "usdt": -547.126457
+        },
+        "date": "2026-11-10",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.572401102,
+          "others": -2.936634356,
+          "total": -13.509035458,
+          "usdc": -2.744059501,
+          "usdt": -7.828341601
+        },
+        "status": "final",
+        "window_start": "2026-10-12"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-12",
+        "circulation_usd_b": {
+          "fiat": 245.895140147,
+          "others": 42.304940845,
+          "total": 288.200080992,
+          "usdc": 70.148730173,
+          "usdt": 175.746409974
+        },
+        "daily_usd_m": {
+          "fiat": -750.680316,
+          "others": -168.035092,
+          "total": -918.715408,
+          "usdc": -242.170124,
+          "usdt": -508.510192
+        },
+        "date": "2026-11-11",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.09272164,
+          "others": -3.40994328,
+          "total": -14.50266492,
+          "usdc": -2.786017702,
+          "usdt": -8.306703938
+        },
+        "status": "final",
+        "window_start": "2026-10-13"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-13",
+        "circulation_usd_b": {
+          "fiat": 245.559260977,
+          "others": 42.22035307,
+          "total": 287.779614047,
+          "usdc": 69.897680591,
+          "usdt": 175.661580386
+        },
+        "daily_usd_m": {
+          "fiat": -335.87917,
+          "others": -84.587775,
+          "total": -420.466945,
+          "usdc": -251.049582,
+          "usdt": -84.829588
+        },
+        "date": "2026-11-12",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.373629548,
+          "others": -3.515634769,
+          "total": -14.889264317,
+          "usdc": -2.970456307,
+          "usdt": -8.403173241
+        },
+        "status": "final",
+        "window_start": "2026-10-14"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-14",
+        "circulation_usd_b": {
+          "fiat": 244.996721062,
+          "others": 41.92810922,
+          "total": 286.924830282,
+          "usdc": 69.461568509,
+          "usdt": 175.535152553
+        },
+        "daily_usd_m": {
+          "fiat": -562.539915,
+          "others": -292.24385,
+          "total": -854.783765,
+          "usdc": -436.112082,
+          "usdt": -126.427833
+        },
+        "date": "2026-11-13",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -12.105102179,
+          "others": -3.725597592,
+          "total": -15.830699771,
+          "usdc": -3.679321834,
+          "usdt": -8.425780345
+        },
+        "status": "final",
+        "window_start": "2026-10-15"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-15",
+        "circulation_usd_b": {
+          "fiat": 244.475085445,
+          "others": 41.720334689,
+          "total": 286.195420134,
+          "usdc": 69.211462231,
+          "usdt": 175.263623214
+        },
+        "daily_usd_m": {
+          "fiat": -521.635617,
+          "others": -207.774531,
+          "total": -729.410148,
+          "usdc": -250.106278,
+          "usdt": -271.529339
+        },
+        "date": "2026-11-14",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -12.157115559,
+          "others": -3.819365205,
+          "total": -15.976480764,
+          "usdc": -3.559398274,
+          "usdt": -8.597717285
+        },
+        "status": "final",
+        "window_start": "2026-10-16"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-16",
+        "circulation_usd_b": {
+          "fiat": 244.671103691,
+          "others": 41.578209215,
+          "total": 286.249312906,
+          "usdc": 69.28972959,
+          "usdt": 175.381374101
+        },
+        "daily_usd_m": {
+          "fiat": 196.018246,
+          "others": -142.125474,
+          "total": 53.892772,
+          "usdc": 78.267359,
+          "usdt": 117.750887
+        },
+        "date": "2026-11-15",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.634784647,
+          "others": -3.953481509,
+          "total": -15.588266156,
+          "usdc": -3.546825309,
+          "usdt": -8.087959338
+        },
+        "status": "final",
+        "window_start": "2026-10-17"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-17",
+        "circulation_usd_b": {
+          "fiat": 244.680966526,
+          "others": 41.505677184,
+          "total": 286.18664371,
+          "usdc": 69.335605931,
+          "usdt": 175.345360595
+        },
+        "daily_usd_m": {
+          "fiat": 9.862835,
+          "others": -72.532031,
+          "total": -62.669196,
+          "usdc": 45.876341,
+          "usdt": -36.013506
+        },
+        "date": "2026-11-16",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.541783621,
+          "others": -3.773562546,
+          "total": -15.315346167,
+          "usdc": -3.407025344,
+          "usdt": -8.134758277
+        },
+        "status": "final",
+        "window_start": "2026-10-18"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-18",
+        "circulation_usd_b": {
+          "fiat": 244.689664345,
+          "others": 40.903332934,
+          "total": 285.592997279,
+          "usdc": 69.450006606,
+          "usdt": 175.239657739
+        },
+        "daily_usd_m": {
+          "fiat": 8.697819,
+          "others": -602.34425,
+          "total": -593.646431,
+          "usdc": 114.400675,
+          "usdt": -105.702856
+        },
+        "date": "2026-11-17",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.350437775,
+          "others": -4.34735213,
+          "total": -15.697789905,
+          "usdc": -3.177506255,
+          "usdt": -8.17293152
+        },
+        "status": "final",
+        "window_start": "2026-10-19"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-19",
+        "circulation_usd_b": {
+          "fiat": 244.493346412,
+          "others": 40.906457608,
+          "total": 285.39980402,
+          "usdc": 69.325984568,
+          "usdt": 175.167361844
+        },
+        "daily_usd_m": {
+          "fiat": -196.317933,
+          "others": 3.124674,
+          "total": -193.193259,
+          "usdc": -124.022038,
+          "usdt": -72.295895
+        },
+        "date": "2026-11-18",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.546256605,
+          "others": -4.312972958,
+          "total": -15.859229563,
+          "usdc": -3.270761804,
+          "usdt": -8.275494801
+        },
+        "status": "final",
+        "window_start": "2026-10-20"
+      },
+      {
+        "anomaly": [
+          "usdc"
+        ],
+        "baseline_date": "2026-10-20",
+        "circulation_usd_b": {
+          "fiat": 243.601574355,
+          "others": 40.785506069,
+          "total": 284.387080424,
+          "usdc": 68.578923932,
+          "usdt": 175.022650423
+        },
+        "daily_usd_m": {
+          "fiat": -891.772057,
+          "others": -120.951539,
+          "total": -1012.723596,
+          "usdc": -747.060636,
+          "usdt": -144.711421
+        },
+        "date": "2026-11-19",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.673361953,
+          "others": -4.319203829,
+          "total": -15.992565782,
+          "usdc": -3.674969318,
+          "usdt": -7.998392635
+        },
+        "status": "final",
+        "window_start": "2026-10-21"
+      },
+      {
+        "anomaly": [
+          "others"
+        ],
+        "baseline_date": "2026-10-21",
+        "circulation_usd_b": {
+          "fiat": 243.694902265,
+          "others": 38.873687261,
+          "total": 282.568589526,
+          "usdc": 68.81282078,
+          "usdt": 174.882081485
+        },
+        "daily_usd_m": {
+          "fiat": 93.32791,
+          "others": -1911.818808,
+          "total": -1818.490898,
+          "usdc": 233.896848,
+          "usdt": -140.568938
+        },
+        "date": "2026-11-20",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.369304765,
+          "others": -6.226116241,
+          "total": -17.595421006,
+          "usdc": -3.43120269,
+          "usdt": -7.938102075
+        },
+        "status": "final",
+        "window_start": "2026-10-22"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-22",
+        "circulation_usd_b": {
+          "fiat": 243.129646793,
+          "others": 38.520490007,
+          "total": 281.6501368,
+          "usdc": 68.695522626,
+          "usdt": 174.434124167
+        },
+        "daily_usd_m": {
+          "fiat": -565.255472,
+          "others": -353.197254,
+          "total": -918.452726,
+          "usdc": -117.298154,
+          "usdt": -447.957318
+        },
+        "date": "2026-11-21",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -12.12459235,
+          "others": -6.55883904,
+          "total": -18.68343139,
+          "usdc": -3.936068854,
+          "usdt": -8.188523496
+        },
+        "status": "final",
+        "window_start": "2026-10-23"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-23",
+        "circulation_usd_b": {
+          "fiat": 243.234160297,
+          "others": 38.394649833,
+          "total": 281.62881013,
+          "usdc": 68.723552703,
+          "usdt": 174.510607594
+        },
+        "daily_usd_m": {
+          "fiat": 104.513504,
+          "others": -125.840174,
+          "total": -21.32667,
+          "usdc": 28.030077,
+          "usdt": 76.483427
+        },
+        "date": "2026-11-22",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.560689929,
+          "others": -6.708721686,
+          "total": -18.269411615,
+          "usdc": -3.517525243,
+          "usdt": -8.043164686
+        },
+        "status": "final",
+        "window_start": "2026-10-24"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-24",
+        "circulation_usd_b": {
+          "fiat": 243.275861391,
+          "others": 38.593100878,
+          "total": 281.868962269,
+          "usdc": 68.677796649,
+          "usdt": 174.598064742
+        },
+        "daily_usd_m": {
+          "fiat": 41.701094,
+          "others": 198.451045,
+          "total": 240.152139,
+          "usdc": -45.756054,
+          "usdt": 87.457148
+        },
+        "date": "2026-11-23",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -11.019922528,
+          "others": -6.559171105,
+          "total": -17.579093633,
+          "usdc": -3.159124835,
+          "usdt": -7.860797693
+        },
+        "status": "final",
+        "window_start": "2026-10-25"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-25",
+        "circulation_usd_b": {
+          "fiat": 244.013654392,
+          "others": 38.345026547,
+          "total": 282.358680939,
+          "usdc": 69.36779846,
+          "usdt": 174.645855932
+        },
+        "daily_usd_m": {
+          "fiat": 737.793001,
+          "others": -248.074331,
+          "total": 489.71867,
+          "usdc": 690.001811,
+          "usdt": 47.79119
+        },
+        "date": "2026-11-24",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.159830618,
+          "others": -6.727516135,
+          "total": -16.887346753,
+          "usdc": -2.386759198,
+          "usdt": -7.77307142
+        },
+        "status": "final",
+        "window_start": "2026-10-26"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-26",
+        "circulation_usd_b": {
+          "fiat": 243.222927821,
+          "others": 38.371423622,
+          "total": 281.594351443,
+          "usdc": 69.033461721,
+          "usdt": 174.1894661
+        },
+        "daily_usd_m": {
+          "fiat": -790.726571,
+          "others": 26.397075,
+          "total": -764.329496,
+          "usdc": -334.336739,
+          "usdt": -456.389832
+        },
+        "date": "2026-11-25",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.68190835,
+          "others": -6.651423615,
+          "total": -17.333331965,
+          "usdc": -2.637367564,
+          "usdt": -8.044540786
+        },
+        "status": "final",
+        "window_start": "2026-10-27"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-27",
+        "circulation_usd_b": {
+          "fiat": 243.084604002,
+          "others": 38.254985938,
+          "total": 281.33958994,
+          "usdc": 69.371882478,
+          "usdt": 173.712721524
+        },
+        "daily_usd_m": {
+          "fiat": -138.323819,
+          "others": -116.437684,
+          "total": -254.761503,
+          "usdc": 338.420757,
+          "usdt": -476.744576
+        },
+        "date": "2026-11-26",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.017821524,
+          "others": -6.87250388,
+          "total": -16.890325404,
+          "usdc": -1.84454642,
+          "usdt": -8.173275104
+        },
+        "status": "final",
+        "window_start": "2026-10-28"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-28",
+        "circulation_usd_b": {
+          "fiat": 242.805822554,
+          "others": 38.246758587,
+          "total": 281.052581141,
+          "usdc": 69.205737631,
+          "usdt": 173.600084923
+        },
+        "daily_usd_m": {
+          "fiat": -278.781448,
+          "others": -8.227351,
+          "total": -287.008799,
+          "usdc": -166.144847,
+          "usdt": -112.636601
+        },
+        "date": "2026-11-27",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -10.349696052,
+          "others": -6.847423979,
+          "total": -17.197120031,
+          "usdc": -2.100487293,
+          "usdt": -8.249208759
+        },
+        "status": "final",
+        "window_start": "2026-10-29"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-29",
+        "circulation_usd_b": {
+          "fiat": 243.105367342,
+          "others": 38.212044661,
+          "total": 281.317412003,
+          "usdc": 69.379184944,
+          "usdt": 173.726182398
+        },
+        "daily_usd_m": {
+          "fiat": 299.544788,
+          "others": -34.713926,
+          "total": 264.830862,
+          "usdc": 173.447313,
+          "usdt": 126.097475
+        },
+        "date": "2026-11-28",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -8.940280994,
+          "others": -6.486387375,
+          "total": -15.426668369,
+          "usdc": -1.950218492,
+          "usdt": -6.990062502
+        },
+        "status": "final",
+        "window_start": "2026-10-30"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-30",
+        "circulation_usd_b": {
+          "fiat": 243.037900137,
+          "others": 37.711865036,
+          "total": 280.749765173,
+          "usdc": 69.554972495,
+          "usdt": 173.482927642
+        },
+        "daily_usd_m": {
+          "fiat": -67.467205,
+          "others": -500.179625,
+          "total": -567.64683,
+          "usdc": 175.787551,
+          "usdt": -243.254756
+        },
+        "date": "2026-11-29",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -8.766753142,
+          "others": -6.877339011,
+          "total": -15.644092153,
+          "usdc": -1.917941339,
+          "usdt": -6.848811803
+        },
+        "status": "final",
+        "window_start": "2026-10-31"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-10-31",
+        "circulation_usd_b": {
+          "fiat": 242.825779402,
+          "others": 37.568717211,
+          "total": 280.394496613,
+          "usdc": 69.367165143,
+          "usdt": 173.458614259
+        },
+        "daily_usd_m": {
+          "fiat": -212.120735,
+          "others": -143.147825,
+          "total": -355.26856,
+          "usdc": -187.807352,
+          "usdt": -24.313383
+        },
+        "date": "2026-11-30",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -9.107564987,
+          "others": -6.213864123,
+          "total": -15.32142911,
+          "usdc": -2.549559258,
+          "usdt": -6.558005729
+        },
+        "status": "final",
+        "window_start": "2026-11-01"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-01",
+        "circulation_usd_b": {
+          "fiat": 242.412850534,
+          "others": 37.351899528,
+          "total": 279.764750062,
+          "usdc": 69.285272825,
+          "usdt": 173.127577709
+        },
+        "daily_usd_m": {
+          "fiat": -412.928868,
+          "others": -216.817683,
+          "total": -629.746551,
+          "usdc": -81.892318,
+          "usdt": -331.03655
+        },
+        "date": "2026-12-01",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -9.08781483,
+          "others": -6.26683015,
+          "total": -15.35464498,
+          "usdc": -2.577102749,
+          "usdt": -6.510712081
+        },
+        "status": "final",
+        "window_start": "2026-11-02"
+      },
+      {
+        "anomaly": [
+          "others"
+        ],
+        "baseline_date": "2026-11-02",
+        "circulation_usd_b": {
+          "fiat": 241.975543209,
+          "others": 38.617883364,
+          "total": 280.593426573,
+          "usdc": 68.814768837,
+          "usdt": 173.160774372
+        },
+        "daily_usd_m": {
+          "fiat": -437.307325,
+          "others": 1265.983836,
+          "total": 828.676511,
+          "usdc": -470.503988,
+          "usdt": 33.196663
+        },
+        "date": "2026-12-02",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -8.821388982,
+          "others": -4.983434459,
+          "total": -13.804823441,
+          "usdc": -2.819803779,
+          "usdt": -6.001585203
+        },
+        "status": "final",
+        "window_start": "2026-11-03"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-03",
+        "circulation_usd_b": {
+          "fiat": 241.605446348,
+          "others": 38.68347431,
+          "total": 280.288920658,
+          "usdc": 68.605516282,
+          "usdt": 172.999930066
+        },
+        "daily_usd_m": {
+          "fiat": -370.096861,
+          "others": 65.590946,
+          "total": -304.505915,
+          "usdc": -209.252555,
+          "usdt": -160.844306
+        },
+        "date": "2026-12-03",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -8.257129381,
+          "others": -4.880113591,
+          "total": -13.137242972,
+          "usdc": -2.673168938,
+          "usdt": -5.583960443
+        },
+        "status": "final",
+        "window_start": "2026-11-04"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-04",
+        "circulation_usd_b": {
+          "fiat": 241.337025936,
+          "others": 38.171192381,
+          "total": 279.508218317,
+          "usdc": 68.477396669,
+          "usdt": 172.859629267
+        },
+        "daily_usd_m": {
+          "fiat": -268.420412,
+          "others": -512.281929,
+          "total": -780.702341,
+          "usdc": -128.119613,
+          "usdt": -140.300799
+        },
+        "date": "2026-12-04",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -7.775374986,
+          "others": -5.284421785,
+          "total": -13.059796771,
+          "usdc": -2.463468845,
+          "usdt": -5.311906141
+        },
+        "status": "final",
+        "window_start": "2026-11-05"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-05",
+        "circulation_usd_b": {
+          "fiat": 240.890987683,
+          "others": 38.021260469,
+          "total": 278.912248152,
+          "usdc": 68.511398066,
+          "usdt": 172.379589617
+        },
+        "daily_usd_m": {
+          "fiat": -446.038253,
+          "others": -149.931912,
+          "total": -595.970165,
+          "usdc": 34.001397,
+          "usdt": -480.03965
+        },
+        "date": "2026-12-05",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -7.892817593,
+          "others": -5.27818611,
+          "total": -13.171003703,
+          "usdc": -2.623364922,
+          "usdt": -5.269452671
+        },
+        "status": "final",
+        "window_start": "2026-11-06"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-06",
+        "circulation_usd_b": {
+          "fiat": 240.560908884,
+          "others": 37.576598375,
+          "total": 278.137507259,
+          "usdc": 68.737144126,
+          "usdt": 171.823764758
+        },
+        "daily_usd_m": {
+          "fiat": -330.078799,
+          "others": -444.662094,
+          "total": -774.740893,
+          "usdc": 225.74606,
+          "usdt": -555.824859
+        },
+        "date": "2026-12-06",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -7.449723214,
+          "others": -5.490788858,
+          "total": -12.940512072,
+          "usdc": -1.987010184,
+          "usdt": -5.46271303
+        },
+        "status": "final",
+        "window_start": "2026-11-07"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-07",
+        "circulation_usd_b": {
+          "fiat": 240.681590472,
+          "others": 37.917908295,
+          "total": 278.599498767,
+          "usdc": 68.801956451,
+          "usdt": 171.879634021
+        },
+        "daily_usd_m": {
+          "fiat": 120.681588,
+          "others": 341.30992,
+          "total": 461.991508,
+          "usdc": 64.812325,
+          "usdt": 55.869263
+        },
+        "date": "2026-12-07",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.695044699,
+          "others": -4.886292772,
+          "total": -11.581337471,
+          "usdc": -1.797090183,
+          "usdt": -4.897954516
+        },
+        "status": "final",
+        "window_start": "2026-11-08"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-08",
+        "circulation_usd_b": {
+          "fiat": 241.051688472,
+          "others": 38.338242879,
+          "total": 279.389931351,
+          "usdc": 69.323092066,
+          "usdt": 171.728596406
+        },
+        "daily_usd_m": {
+          "fiat": 370.098,
+          "others": 420.334584,
+          "total": 790.432584,
+          "usdc": 521.135615,
+          "usdt": -151.037615
+        },
+        "date": "2026-12-08",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -6.394450457,
+          "others": -4.443318899,
+          "total": -10.837769356,
+          "usdc": -1.33557645,
+          "usdt": -5.058874007
+        },
+        "status": "final",
+        "window_start": "2026-11-09"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-09",
+        "circulation_usd_b": {
+          "fiat": 241.672798737,
+          "others": 38.537980572,
+          "total": 280.210779309,
+          "usdc": 69.356387501,
+          "usdt": 172.316411236
+        },
+        "daily_usd_m": {
+          "fiat": 621.110265,
+          "others": 199.737693,
+          "total": 820.847958,
+          "usdc": 33.295435,
+          "usdt": 587.81483
+        },
+        "date": "2026-12-09",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -5.670833775,
+          "others": -4.080366417,
+          "total": -9.751200192,
+          "usdc": -1.185198388,
+          "usdt": -4.485635387
+        },
+        "status": "final",
+        "window_start": "2026-11-10"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-10",
+        "circulation_usd_b": {
+          "fiat": 242.114513536,
+          "others": 38.616157022,
+          "total": 280.730670558,
+          "usdc": 69.894728323,
+          "usdt": 172.219785213
+        },
+        "daily_usd_m": {
+          "fiat": 441.714799,
+          "others": 78.17645,
+          "total": 519.891249,
+          "usdc": 538.340822,
+          "usdt": -96.626023
+        },
+        "date": "2026-12-10",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.531306927,
+          "others": -3.856818915,
+          "total": -8.388125842,
+          "usdc": -0.496171974,
+          "usdt": -4.035134953
+        },
+        "status": "final",
+        "window_start": "2026-11-11"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-11",
+        "circulation_usd_b": {
+          "fiat": 241.787753568,
+          "others": 38.765024369,
+          "total": 280.552777937,
+          "usdc": 69.603232582,
+          "usdt": 172.184520986
+        },
+        "daily_usd_m": {
+          "fiat": -326.759968,
+          "others": 148.867347,
+          "total": -177.892621,
+          "usdc": -291.495741,
+          "usdt": -35.264227
+        },
+        "date": "2026-12-11",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.107386579,
+          "others": -3.539916476,
+          "total": -7.647303055,
+          "usdc": -0.545497591,
+          "usdt": -3.561888988
+        },
+        "status": "final",
+        "window_start": "2026-11-12"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-12",
+        "circulation_usd_b": {
+          "fiat": 241.91242647,
+          "others": 38.942055153,
+          "total": 280.854481623,
+          "usdc": 69.700395432,
+          "usdt": 172.212031038
+        },
+        "daily_usd_m": {
+          "fiat": 124.672902,
+          "others": 177.030784,
+          "total": 301.703686,
+          "usdc": 97.16285,
+          "usdt": 27.510052
+        },
+        "date": "2026-12-12",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -3.646834507,
+          "others": -3.278297917,
+          "total": -6.925132424,
+          "usdc": -0.197285159,
+          "usdt": -3.449549348
+        },
+        "status": "final",
+        "window_start": "2026-11-13"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-13",
+        "circulation_usd_b": {
+          "fiat": 242.05263753108,
+          "others": 39.01823842342,
+          "total": 281.0708759545,
+          "usdc": 69.73463410342,
+          "usdt": 172.31800342766
+        },
+        "daily_usd_m": {
+          "fiat": 140.21106108,
+          "others": 76.18327042,
+          "total": 216.3943315,
+          "usdc": 34.23867142,
+          "usdt": 105.97238966
+        },
+        "date": "2026-12-13",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -2.94408353092,
+          "others": -2.90987079658,
+          "total": -5.8539543275,
+          "usdc": 0.27306559442,
+          "usdt": -3.21714912534
+        },
+        "status": "provisional",
+        "window_start": "2026-11-14"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Farside Investors",
+      "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/"
+    },
+    {
+      "label": "DeFiLlama",
+      "url": "https://stablecoins.llama.fi/stablecoincharts/all"
+    },
+    {
+      "label": "Alternative.me",
+      "url": "https://api.alternative.me/fng/"
+    },
+    {
+      "label": "Binance 現貨",
+      "url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "label": "Binance 永續",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate"
+    },
+    {
+      "label": "Bybit 永續價格",
+      "url": "https://api.bybit.com/v5/market/kline"
+    },
+    {
+      "label": "Bybit 永續費率",
+      "url": "https://api.bybit.com/v5/market/funding/history"
+    }
+  ]
+}

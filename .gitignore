@@ -3,8 +3,7 @@ node_modules/
 __pycache__/
 .venv/
 /logs/
-/site/data/status.json
-/site/data/dashboard.json
+# site/data/*.json is tracked so GitHub Pages can serve the built dashboard
 /data/snapshots/
 /tests/fixtures/recorded/raw/
 .pytest_cache/

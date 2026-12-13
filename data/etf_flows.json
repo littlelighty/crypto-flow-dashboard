@@ -15375,24 +15375,24 @@
     },
     {
       "by_fund": {
-        "ARKB": null,
-        "BITB": null,
-        "BRRR": null,
-        "BTC": null,
-        "BTCO": null,
-        "BTCW": null,
-        "EZBC": null,
-        "FBTC": null,
-        "GBTC": null,
-        "HODL": null,
-        "IBIT": null,
-        "MSBT": null
+        "ARKB": 0.0,
+        "BITB": 0.0,
+        "BRRR": 0.0,
+        "BTC": 0.0,
+        "BTCO": 0.0,
+        "BTCW": 0.0,
+        "EZBC": 0.0,
+        "FBTC": -121.4,
+        "GBTC": 0.0,
+        "HODL": 0.0,
+        "IBIT": -75.8,
+        "MSBT": 0.0
       },
       "date": "2026-12-11",
-      "fetched_utc": "2026-12-11T17:27:36.046588Z",
-      "status": "pending",
-      "sum_check_diff": null,
-      "total_usd_m": null
+      "fetched_utc": "2026-12-13T05:40:11.821692Z",
+      "status": "final",
+      "sum_check_diff": 0.0,
+      "total_usd_m": -197.2
     }
   ],
   "schema_version": 1,

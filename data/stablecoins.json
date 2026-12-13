@@ -26395,11 +26395,27 @@
     },
     {
       "date": "2026-12-11",
-      "fetched_utc": "2026-12-11T17:27:36.988565Z",
+      "fetched_utc": "2026-12-12T05:41:50.291228Z",
+      "status": "final",
+      "total_circ_usd": 280552777937.0,
+      "usdc_circ_usd": 69603232582.0,
+      "usdt_circ_usd": 172184520986.0
+    },
+    {
+      "date": "2026-12-12",
+      "fetched_utc": "2026-12-13T05:40:12.783501Z",
+      "status": "final",
+      "total_circ_usd": 280854481623.0,
+      "usdc_circ_usd": 69700395432.0,
+      "usdt_circ_usd": 172212031038.0
+    },
+    {
+      "date": "2026-12-13",
+      "fetched_utc": "2026-12-13T05:40:12.783501Z",
       "status": "provisional",
-      "total_circ_usd": 280560240769.57,
-      "usdc_circ_usd": 69603584477.72,
-      "usdt_circ_usd": 172193136673.73
+      "total_circ_usd": 281070875954.5,
+      "usdc_circ_usd": 69734634103.42,
+      "usdt_circ_usd": 172318003427.66
     }
   ],
   "schema_version": 1,
