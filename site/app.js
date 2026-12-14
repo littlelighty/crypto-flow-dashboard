@@ -7,9 +7,13 @@ const locale = "zh-TW";
 const timeLabel = new Intl.DateTimeFormat(locale, {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Taipei",
 });
+const signedTwoDecimals = new Intl.NumberFormat(locale, {
+  minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always",
+});
 const formats = {
   millions: new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "always" }),
-  billions: new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" }),
+  billions: signedTwoDecimals,
+  points: signedTwoDecimals,
   percent: new Intl.NumberFormat(locale, { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" }),
   price: new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   mean: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
@@ -18,8 +22,8 @@ const classifications = {
   "Extreme Fear": "極度恐懼", Fear: "恐懼", Neutral: "中性", Greed: "貪婪", "Extreme Greed": "極度貪婪",
 };
 const statusText = {
-  final: "已定稿", incomplete: "結算間隔未滿 24h 或來源不一致", pending: "更新中（尚未公布）",
-  partial: "更新中（部分公布）", provisional: "暫定", missing: "缺資料", closed: "NYSE 休市",
+  final: "已定稿", incomplete: "結算間隔未滿 24 小時或來源不一致", pending: "更新中（尚未公布）",
+  partial: "更新中（部分公布）", provisional: "暫定", missing: "缺資料", closed: "美股休市",
   calendar_unavailable: "日曆未涵蓋",
 };
 const freshnessLabels = { fresh: "正常", delayed: "延遲", stale: "過期", unknown: "未知" };
@@ -36,8 +40,8 @@ function provider(source, price = false) {
 
 function formatted(value, type) {
   if (!present(value)) return "—";
-  const suffix = { millions: " US$m", billions: " US$B", price: " USDT" }[type] || "";
-  return formats[type].format(value) + suffix;
+  const suffix = { millions: " 百萬美元", billions: " 十億美元", price: " USDT", points: " 個百分點" }[type] || "";
+  return formats[type].format(type === "points" ? value * 100 : value) + suffix;
 }
 
 function signed(id, value, type) {
@@ -87,9 +91,8 @@ function renderSummary(data) {
   show("kpi-btc", formatted(btc?.close, "price"));
   show("kpi-btc-source", btc ? `${provider(btc.source, true)} · ${btc.date} · ${statusText[btc.status]}` : "—");
   signed("kpi-apr", funding?.apr, "percent");
-  if (funding) {
-    show("apr-chart-caption", `UTC 日 · 最新完整日 ${funding.date} · 7D 均值 ${formatted(funding.avg_apr_7d, "percent")}`);
-  }
+  chartNote("apr-chart-caption", [funding &&
+    `最新完整日 ${funding.date}（UTC） · 近 7 日平均 ${formatted(funding.avg_apr_7d, "percent")}`]);
   signed("channel-etf", dual.etf.value_usd_b, "billions");
   signed("channel-stable", dual.stablecoins.value_usd_b, "billions");
   show("channel-etf-window", interval(dual.etf,
@@ -97,7 +100,7 @@ function renderSummary(data) {
   show("channel-stable-window", interval(dual.stablecoins, "UTC"));
 
   const etfPending = data.series.etf_flows.filter((point) => ["pending", "partial"].includes(point.status)).at(-1);
-  const etfMissing = etf?.missing_dates.length ? `30D 資料不完整，缺 ${etf.missing_dates.join("、")}` : "";
+  const etfMissing = etf?.missing_dates.length ? `近 30 日資料不完整，缺 ${etf.missing_dates.join("、")}` : "";
   const stableLatest = data.series.stablecoins.filter((point) => point.status !== "missing").at(-1);
   const anomaly = data.series.stablecoins.filter((point) => point.anomaly.length).at(-1);
   chartNote("etf-chart-note", [etfPending && `${etfPending.date} ${statusText[etfPending.status]}`, etfMissing]);
@@ -231,23 +234,23 @@ function etfOptions(data, color) {
   const flows = rows.map(({ daily_usd_m: value }) =>
     value < 0 ? { value, itemStyle: { color: color.negative } } : value);
   const series = [
-    plotBar("ETF 日淨流", flows, color.usdt, {
+    plotBar("每日淨流量", flows, color.usdt, {
       color: color.usdt,
       markLine: pendingMarker,
     }),
-    plotLine("ETF 30D", rows.map((row) => row.rolling_30d_usd_b), color.blue, { yAxisIndex: 1 }),
+    plotLine("近 30 日累計", rows.map((row) => row.rolling_30d_usd_b), color.blue, { yAxisIndex: 1 }),
   ];
-  const axes = [axis("US$m", color), rightAxis("US$B", color)];
+  const axes = [axis("百萬美元", color), rightAxis("十億美元", color)];
   if (overlay) {
     axes.push(rightAxis("USDT", color, { offset: 42, scale: true }));
-    series.push(plotLine("BTC 價格", prices.map((row) => row.close), color.violet, {
+    series.push(plotLine("比特幣價格", prices.map((row) => row.close), color.violet, {
       yAxisIndex: 2, lineStyle: { color: color.violet, width: 1.5, type: "dashed" },
     }));
   }
   return {
     ...commonOptions(rows, color, (row, index) => {
       const notes = [`日淨流量  ${formatted(row.daily_usd_m, "millions")} · ${statusText[row.status]}`,
-        `30D  ${formatted(row.rolling_30d_usd_b, "billions")} · ${row.trading_days ?? "—"} 個交易日`];
+        `近 30 日累計  ${formatted(row.rolling_30d_usd_b, "billions")} · ${row.trading_days ?? "—"} 個交易日`];
       if (row.missing_dates.length) {
         for (let offset = 0; offset < row.missing_dates.length; offset += 3) {
           notes.push(`缺 ${row.missing_dates.slice(offset, offset + 3).map(shortDate).join("、")}`);
@@ -255,7 +258,7 @@ function etfOptions(data, color) {
       }
       if (overlay) {
         const price = prices[index];
-        notes.push(`BTC  ${formatted(price.close, "price")} · ${provider(price.source, true)} · ${statusText[price.status]}`);
+        notes.push(`比特幣  ${formatted(price.close, "price")} · ${provider(price.source, true)} · ${statusText[price.status]}`);
       }
       return notes;
     }, { right: overlay ? 88 : 45 }),
@@ -268,25 +271,25 @@ function stableOptions(data, color) {
   const series = [
     plotBar("USDT", rows.map((row) => row.daily_usd_m.usdt), color.usdt, { stack: "daily" }),
     plotBar("USDC", rows.map((row) => row.daily_usd_m.usdc), color.usdc, { stack: "daily" }),
-    plotBar("Others", rows.map((row) => row.daily_usd_m.others), color.others, {
+    plotBar("其他穩定幣", rows.map((row) => row.daily_usd_m.others), color.others, {
       stack: "daily",
       itemStyle: { color: color.others, decal: { symbol: "rect", color: color.surface,
         dashArrayX: [1, 0], dashArrayY: [2, 4], rotation: Math.PI / 4 } },
     }),
-    plotLine("Total 30D", rows.map((row) => row.rolling_30d_usd_b.total), color.blue, { yAxisIndex: 1 }),
+    plotLine("近 30 日總變化", rows.map((row) => row.rolling_30d_usd_b.total), color.blue, { yAxisIndex: 1 }),
   ];
   return {
     ...commonOptions(rows, color, (row) => {
       const notes = [statusText[row.status], `USDT  ${formatted(row.daily_usd_m.usdt, "millions")}`,
         `USDC  ${formatted(row.daily_usd_m.usdc, "millions")}`,
-        `Others  ${formatted(row.daily_usd_m.others, "millions")}`,
-        `Total 30D  ${formatted(row.rolling_30d_usd_b.total, "billions")}`];
+        `其他穩定幣  ${formatted(row.daily_usd_m.others, "millions")}`,
+        `近 30 日總變化  ${formatted(row.rolling_30d_usd_b.total, "billions")}`];
       const absent = row.missing_30d_dates.total;
-      if (absent?.length) notes.push(`30D 缺 ${shortDate(absent[0])}（共 ${absent.length} 日）`);
+      if (absent?.length) notes.push(`近 30 日缺 ${shortDate(absent[0])}（共 ${absent.length} 日）`);
       if (row.anomaly.length) notes.push("流通量變動超過異常門檻");
       return notes;
     }, { right: 46 }),
-    yAxis: [axis("US$m", color), rightAxis("US$B", color)], series,
+    yAxis: [axis("百萬美元", color), rightAxis("十億美元", color)], series,
   };
 }
 
@@ -297,7 +300,7 @@ function fngOptions(data, color) {
   return {
     ...commonOptions(rows, color, (row) => [
       present(row.value) ? `指數  ${row.value} / 100` : "缺資料",
-      `30D 均值  ${formatted(row.mean_30d, "mean")}`,
+      `近 30 日平均  ${formatted(row.mean_30d, "mean")}`,
     ]),
     yAxis: axis("指數", color, { min: 0, max: 100, interval: 25 }),
     series: [plotLine("恐懼貪婪指數", rows.map((row) => row.value), color.accent, {
@@ -312,14 +315,14 @@ function fundingOptions(data, color) {
   const rows = data.series.funding;
   return {
     ...commonOptions(rows, color, (row) => [
-      `APR  ${formatted(row.apr, "percent")} · ${statusText[row.status]}`,
-      `7D 平均  ${formatted(row.avg_apr_7d, "percent")} · ${row.valid_days_7d} 個有效日`,
+      `日費率換算成年率  ${formatted(row.apr, "percent")} · ${statusText[row.status]}`,
+      `近 7 日平均  ${formatted(row.avg_apr_7d, "percent")} · ${row.valid_days_7d} 個有效日`,
       `來源  ${provider(row.source)}`,
     ]),
-    yAxis: axis("APR %", color, { suffix: "%" }),
+    yAxis: axis("年化費率", color, { suffix: "%" }),
     series: [
-      plotLine("日費率 APR", rows.map((row) => present(row.apr) ? row.apr * 100 : null), color.accent),
-      plotLine("7D 平均", rows.map((row) => present(row.avg_apr_7d) ? row.avg_apr_7d * 100 : null), color.violet),
+      plotLine("日費率換算成年率", rows.map((row) => present(row.apr) ? row.apr * 100 : null), color.accent),
+      plotLine("近 7 日平均", rows.map((row) => present(row.avg_apr_7d) ? row.avg_apr_7d * 100 : null), color.violet),
     ],
   };
 }
@@ -393,15 +396,67 @@ async function loadDashboard() {
   }
 }
 
-const macroChartIds = ["chart-macro-rebased", "chart-macro-ratios"];
+const macroPlots = [
+  { id: "chart-macro-rebased", title: "九檔標的基準化走勢", options: macroRebasedOptions },
+  { id: "chart-macro-ratios", title: "兩組信用比值基準化走勢", options: macroRatioOptions },
+];
 const macroCharts = new Map();
 const macroWindows = ["30", "90", "130"];
-const macroGroups = { shadow: "影子銀行與私募信貸", benchmark: "市場基準", credit: "信用代理" };
+const macroGroups = { shadow: "影子銀行與私募信貸", benchmark: "比較基準", credit: "債券基金" };
+const tickerLabels = {
+  SPY: "美股大盤", XLF: "美國金融股", BIZD: "私募信貸基金",
+  ARCC: "艾瑞斯資本", ARES: "艾瑞斯資管", OWL: "藍貓頭鷹", APO: "阿波羅資管",
+  HYG: "高收益公司債", IEI: "中期美國公債",
+};
+const ratioLabels = { "BIZD/XLF": "私募信貸對金融股", "HYG/IEI": "高收益債對美債" };
 const signalNames = ["平穩", "留意", "承壓"];
 const signalStates = ["calm", "watch", "stress"];
+const signalGuides = {
+  bizd_xlf_30d: {
+    title: "私募信貸對大型金融股 · 近 30 日",
+    description: "用 BIZD／XLF 比較影子銀行與以大銀行為代表的傳統金融股。",
+    direction: "往上代表私募信貸跑贏大銀行，往下代表落後，可能是影子銀行先受傷的跡象。",
+    format: "percent",
+  },
+  hyg_iei_30d: {
+    title: "高收益債對美國公債 · 近 30 日",
+    description: "用 HYG／IEI 比較垃圾債與期限相近的安全美債，從債市看企業借貸的風險偏好（與股市無直接關係）。",
+    direction: "往上代表市場更敢冒險，往下代表市場更擔心企業違約，信用利差可能擴大。",
+    format: "percent",
+  },
+  basket_excess_30d: {
+    title: "私募信貸籃子對美股大盤 · 近 30 日",
+    description: "4 檔私募信貸相關股票的平均報酬，減去美股大盤（SPY）的報酬。",
+    direction: "往上代表相對大盤表現改善，往下代表變弱。負值代表跑輸大盤的警訊，但個股雜訊較多，建議搭配其他訊號一起看。",
+    format: "points",
+  },
+  bizd_drawdown_130d: {
+    title: "私募信貸基金距高點跌幅 · 近 130 日",
+    description: "看一籃子 BDC 的基金（BIZD）距離近 130 個日曆日高點（約 4 個多月）跌了多少。",
+    direction: "往上接近 0 代表靠近高點，往下代表離高點越遠、壓力越大。",
+    format: "percent",
+  },
+};
 let macro;
 let macroWindow = "90";
 let macroResizeObserver;
+
+function macroReading(stress, freshness) {
+  if (stress.state === "stale") return "信用資料已過期。下方保留上次的數值，請等更新後再判讀目前的壓力。";
+  if (stress.state === "unavailable") {
+    return `目前只有 ${stress.available_signals} 項訊號可用，至少需要 3 項才能判讀整體信用壓力。`;
+  }
+  const stressed = stress.signals.filter((signal) => signal.level === 2).length;
+  const watch = stress.signals.filter((signal) => signal.level === 1).length;
+  const readings = {
+    calm: watch > 0 ? "單一留意訊號尚未觸發整體警示。" : "目前未出現轉弱訊號，信用環境平穩。",
+    watch: "已出現轉弱跡象，接下來可看其他訊號是否也走弱。",
+    stress: "多個訊號同時顯示壓力，企業借貸市場的風險升高。",
+  };
+  const reading = Object.hasOwn(readings, stress.state) ? readings[stress.state] : "目前無法判讀整體信用壓力。";
+  const delayed = freshness === "delayed" ? "資料更新有延遲，這是根據最近可用資料的解讀。" : "";
+  return `可用的 ${stress.available_signals} 項訊號中，${stressed} 項承壓、${watch} 項留意。${reading}${delayed}`;
+}
 
 function renderMacroSummary(data) {
   const { stress, freshness } = data;
@@ -409,28 +464,36 @@ function renderMacroSummary(data) {
   show("macro-stress", stress.label);
   byId("macro-stress").dataset.stress = stress.state;
   const meta = [`${stress.available_signals} / 4 項訊號可用`];
-  if (stress.state === "stale") meta.push(`最後計算為${stress.computed_label}`);
+  if (stress.state === "stale") meta.push(`上次燈號為 ${stress.computed_label}`);
   else if (stress.changed_on) meta.push(`自 ${stress.changed_on} 起`);
   if (data.asof !== data.expected_date) meta.push(`應到 ${data.expected_date}`);
   show("macro-stress-meta", meta.join(" · "));
+  const reading = byId("macro-stress-reading");
+  if (reading) reading.textContent = macroReading(stress, freshness.state);
   const grid = byId("macro-signals");
   grid.dataset.stress = stress.state;
   grid.replaceChildren(...stress.signals.map((signal) => {
+    const guide = signalGuides[signal.key];
     const card = element("article", null, "metric");
+    const title = element("h4", guide.title);
+    title.id = `macro-signal-${signal.key}-title`;
+    card.setAttribute("aria-labelledby", title.id);
     const line = element("div");
-    const value = element("strong", formatted(signal.value, "percent"));
+    const value = element("strong", formatted(signal.value, guide.format));
     if (signal.value) value.dataset.sign = signal.value > 0 ? "positive" : "negative";
-    if (signal.reason) value.title = signal.reason;
     const level = element("span", signalNames[signal.level] || "資料不足");
     level.dataset.stress = signalStates[signal.level] || "unavailable";
-    if (signal.level !== signal.raw_level) level.textContent += "（緩衝）";
+    if (signal.level !== signal.raw_level) level.textContent += "（緩衝中）";
     line.replaceChildren(value, level);
     const high = data.kpis[signal.key].high_date;
-    const period = signal.base_date ? `${signal.base_date} 至 ${signal.end_date}` : "缺少基準日";
-    card.replaceChildren(element("h3", signal.label), line,
-      element("p", `留意 ${formatted(signal.watch, "percent")} · 承壓 ${formatted(signal.stress, "percent")}`),
-      element("p", period));
-    if (high) card.append(element("p", `高點 ${high}`));
+    const details = element("details", null, "channel-help signal-details");
+    details.append(element("summary", "門檻與日期"));
+    details.append(element("p", `留意 ${formatted(signal.watch, guide.format)} · 承壓 ${formatted(signal.stress, guide.format)}`));
+    details.append(element("p", signal.base_date ? `${signal.base_date} 至 ${signal.end_date}` : "缺少基準日"));
+    if (high) details.append(element("p", `高點 ${high}`));
+    if (signal.reason) details.append(element("p", signal.reason));
+    card.replaceChildren(title, line, element("p", guide.description),
+      element("p", guide.direction, "chart-guide"), details);
     return card;
   }));
 }
@@ -462,19 +525,20 @@ function renderMacroStatus(data) {
 
 function renderMacroTable(data, key) {
   const w = data.windows[key];
-  show("macro-table-caption", `各標的表現 · ${key}D`);
+  show("macro-table-caption", `各標的表現 · ${key} 個日曆日`);
   byId("macro-table-body").replaceChildren(...data.tickers.map((item) => {
     const t = item.ticker;
     const row = element("tr");
     const name = element("th", t);
     name.setAttribute("scope", "row");
+    if (Object.hasOwn(tickerLabels, t)) name.append(element("small", tickerLabels[t], "ticker-name"));
     const latest = element("td", item.latest_date || "—");
     const notes = [item.stale && "較舊", item.has_partial_bar && "盤中資料未計入",
       w.insufficient.includes(t) && "樣本不足", item.error && `${item.error} · 上次成功 ${taipei(item.last_success_utc)}`];
     if (notes.some(Boolean)) latest.append(element("small", notes.filter(Boolean).join(" · ")));
     const values = [item.return_30d, w.window_return[t], w.drawdown[t], w.excess_vs_spy[t]];
-    row.replaceChildren(name, element("td", macroGroups[item.group]), latest, ...values.map((v) => {
-      const cell = element("td", formatted(v, "percent"));
+    row.replaceChildren(name, element("td", macroGroups[item.group]), latest, ...values.map((v, index) => {
+      const cell = element("td", formatted(v, index === 3 ? "points" : "percent"));
       if (v) cell.dataset.sign = v > 0 ? "positive" : "negative";
       return cell;
     }));
@@ -482,14 +546,15 @@ function renderMacroTable(data, key) {
   }));
 }
 
-function macroOptions(w, color, series) {
+function macroOptions(w, color, series, labels) {
   const rows = w.dates.map((date) => ({ date }));
+  const label = (name) => Object.hasOwn(labels, name) ? `${name} · ${labels[name]}` : name;
   const option = commonOptions(rows, color, (_, index, points) => points.map((point) => {
     const s = series[point.seriesIndex ?? 0];
-    return `${s.name}  ${s.data[index]?.toFixed(3) ?? "缺資料"}`;
+    return `${label(s.name)}  ${s.data[index]?.toFixed(3) ?? "缺資料"}`;
   }), { bottom: 64, right: 44 });
   Object.assign(option.legend, { type: "scroll", left: 4, right: 4, pageIconSize: 11,
-    pageIconColor: color.muted, pageTextStyle: { color: color.muted } });
+    pageIconColor: color.muted, pageTextStyle: { color: color.muted }, formatter: label });
   return { ...option, series };
 }
 
@@ -501,7 +566,7 @@ function macroRebasedOptions(data, key, color) {
     const type = group === "credit" ? "dashed" : ["ARES", "APO"].includes(t) ? "dotted" : "solid";
     return plotLine(t, w.rebased[t], colors[t], { lineStyle: { color: colors[t], type, width: 2 } });
   });
-  const option = macroOptions(w, color, series);
+  const option = macroOptions(w, color, series, tickerLabels);
   option.legend.selected = { ARCC: false, OWL: false, ARES: false, APO: false };
   option.yAxis = axis("指數", color, { scale: true });
   return option;
@@ -517,7 +582,7 @@ function macroRatioOptions(data, key, color) {
         lineStyle: { color: ink, type: "dashed", opacity: 0.45 } },
     });
   });
-  const option = macroOptions(w, color, series);
+  const option = macroOptions(w, color, series, ratioLabels);
   option.yAxis = series.map((s, index) => (index ? rightAxis : axis)(s.name,
     { ...color, muted: s.itemStyle.color }, {
       scale: true, min: (v) => Math.min(v.min, 100), max: (v) => Math.max(v.max, 100),
@@ -527,17 +592,17 @@ function macroRatioOptions(data, key, color) {
 
 function updateMacroCharts() {
   const color = palette();
-  [macroRebasedOptions, macroRatioOptions].forEach((options, i) => {
+  for (const { id, title, options } of macroPlots) {
     const option = options(macro, macroWindow, color);
     const summary = option.series.map((s) => `${s.name} ${s.data.at(-1) ?? "缺資料"}`).join("、");
-    byId(macroChartIds[i]).setAttribute("aria-label", `${macroWindow}D 期初 100，期末 ${summary}`);
-    macroCharts.get(macroChartIds[i]).setOption(option, { notMerge: true });
-  });
+    byId(id).setAttribute("aria-label", `${title}，回看 ${macroWindow} 個日曆日，期初 100，期末 ${summary}`);
+    macroCharts.get(id).setOption(option, { notMerge: true });
+  }
 }
 
 function createMacroCharts() {
   const theme = document.documentElement.dataset.theme === "dark" ? "dark" : undefined;
-  for (const id of macroChartIds) {
+  for (const { id } of macroPlots) {
     macroCharts.get(id)?.dispose();
     macroCharts.set(id, echarts.init(byId(id), theme, { renderer: "canvas" }));
   }
@@ -550,7 +615,7 @@ function setMacroWindow(key) {
   try { localStorage.setItem("macroWindow", key); } catch { /* Storage is optional. */ }
   for (const w of macroWindows) byId(`macro-window-${w}`)?.setAttribute("aria-pressed", String(key === w));
   const w = macro.windows[key];
-  show("macro-rebased-caption", `${w.base_date} 至 ${w.end} · ${key} 個日曆日 · 僅列 NYSE 交易日`);
+  show("macro-rebased-caption", `${w.base_date} 至 ${w.end} · 回看 ${key} 個日曆日 · 僅顯示美股交易日`);
   renderMacroTable(macro, key);
   if (macroCharts.size) updateMacroCharts();
 }
@@ -585,6 +650,13 @@ function macroExpired(data, now) {
 async function loadMacro() {
   if (!byId("macro")) return;
   try {
+    byId("macro-glossary-link")?.addEventListener("click", () => {
+      const glossary = byId("macro-glossary");
+      if (!glossary) return;
+      glossary.open = true;
+      // Focus after the browser handles the fragment jump.
+      requestAnimationFrame(() => glossary.querySelector("summary")?.focus({ preventScroll: true }));
+    });
     for (const key of macroWindows) {
       byId(`macro-window-${key}`)?.addEventListener("click", () => setMacroWindow(key));
     }
@@ -620,7 +692,7 @@ async function loadMacro() {
     macroResizeObserver = new ResizeObserver((entries) => {
       for (const { target } of entries) macroCharts.get(target.id)?.resize();
     });
-    macroChartIds.forEach((id) => macroResizeObserver.observe(byId(id)));
+    for (const { id } of macroPlots) macroResizeObserver.observe(byId(id));
   } catch {
     byId("macro-plots").hidden = true;
     chartNote("macro-message", ["信用圖表無法載入，請參閱下方表格。"]);

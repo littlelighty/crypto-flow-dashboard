@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Crypto Capital Flow｜資金流向與市場健康度</title>
+  <title>加密貨幣資金流向與市場健康度</title>
   <script src="theme-init.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
@@ -17,8 +17,8 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <div>
-          <h1>Crypto Capital Flow</h1>
-          <p>資金流向與市場健康度</p>
+          <h1>加密貨幣資金流向</h1>
+          <p>看資金進出、幣圈情緒與美國信用市場</p>
         </div>
       </div>
       <div class="header-controls">
@@ -45,41 +45,44 @@
     <div id="dashboard" hidden>
       <section aria-labelledby="overview-title">
         <div class="section-heading">
-          <h2 id="overview-title">市場總覽</h2>
+          <h2 id="overview-title">幣圈市場總覽</h2>
           <p id="data-range"></p>
         </div>
         <div class="kpi-grid">
           <article class="metric">
             <h3>雙通道資金流向</h3>
             <strong id="kpi-direction" class="direction">—</strong>
-            <p>ETF × USDT＋USDC · 30D</p>
+            <p>看近 30 個日曆日，基金資金與美元穩定幣供給是否同向。</p>
           </article>
           <article class="metric">
-            <h3>BTC 現貨 ETF · 30D</h3>
+            <h3>比特幣現貨 ETF · 近 30 日</h3>
             <strong id="kpi-etf-30d">—</strong>
-            <p><span id="kpi-etf-date">最新 final 日</span> <span id="kpi-etf-day">—</span></p>
+            <p>正值是淨流入，負值是淨流出。</p>
+            <p>單日 <span id="kpi-etf-date">最新定稿日</span> <span id="kpi-etf-day">—</span></p>
           </article>
           <article class="metric">
-            <h3>法幣型穩定幣 · 30D</h3>
+            <h3>兩大美元穩定幣 · 近 30 日</h3>
             <strong id="kpi-fiat-30d">—</strong>
-            <p><span id="kpi-fiat-date">USDT＋USDC</span> <span id="kpi-fiat-day">—</span></p>
+            <p>正值是流通量增加，負值是減少。</p>
+            <p>單日 <span id="kpi-fiat-date">最新定稿日</span> <span id="kpi-fiat-day">—</span></p>
           </article>
           <article class="metric">
-            <h3>穩定幣 Total 30D</h3>
+            <h3>全部穩定幣 · 近 30 日</h3>
             <strong id="kpi-stable-30d">—</strong>
-            <p>Others 30D <span id="kpi-others-30d">—</span></p>
-            <p>Others 含 CDP 與合成穩定幣</p>
+            <p>看整體流通量比 30 天前增加或減少多少。</p>
+            <p>其中其他穩定幣 <span id="kpi-others-30d">—</span></p>
           </article>
           <article class="metric">
             <h3>恐懼貪婪指數</h3>
             <strong id="kpi-fng">—</strong>
-            <p><span id="kpi-fng-label">—</span> · 30D 均值 <span id="kpi-fng-mean">—</span></p>
+            <p>分數越高，市場越樂觀。</p>
+            <p><span id="kpi-fng-label">—</span> · 近 30 日平均 <span id="kpi-fng-mean">—</span></p>
           </article>
           <article class="metric">
-            <h3>BTC 價格</h3>
+            <h3>比特幣（BTC）價格</h3>
             <strong id="kpi-btc">—</strong>
             <p id="kpi-btc-source">—</p>
-            <p>資金費率 APR <span id="kpi-apr">—</span></p>
+            <p>永續合約資金費率（年化）<span id="kpi-apr">—</span></p>
           </article>
         </div>
       </section>
@@ -88,72 +91,92 @@
         <div class="channel-heading">
           <div>
             <h2 id="channel-title">雙通道資金流向</h2>
-            <p>BTC 現貨 ETF × 法幣型穩定幣 · 30 日曆日</p>
+            <p>近 30 個日曆日 · 看比特幣基金與兩大美元穩定幣是否同向。</p>
           </div>
           <span id="channel-direction" class="direction direction-tag">—</span>
         </div>
         <div class="channel-grid">
           <div>
-            <h3>BTC 現貨 ETF</h3>
+            <h3>比特幣現貨 ETF</h3>
             <strong id="channel-etf">—</strong>
             <p id="channel-etf-window">—</p>
           </div>
           <div>
-            <h3>USDT＋USDC</h3>
+            <h3>泰達幣（USDT）與美元幣（USDC）</h3>
             <strong id="channel-stable">—</strong>
             <p id="channel-stable-window">—</p>
           </div>
         </div>
+        <p class="chart-guide">兩邊往上代表資金環境轉強，兩邊往下代表轉弱。兩邊都高於 0，才表示基金淨流入且穩定幣流通量增加。</p>
         <details class="channel-help">
-          <summary><span aria-hidden="true">?</span> 代理指標，非判定</summary>
-          <p>PVP／PVE 框架用來思考圈內交易與外部資金參與。ETF 流量可能來自現貨 ETF 多頭搭配 CME 期貨空頭的基差套利。交易所直接法幣入金及企業買幣超出兩條通道的觀測範圍。穩定幣供給也會受支付、套利和庫存影響。</p>
+          <summary>各種資金狀態怎麼看？</summary>
+          <p>雙通道淨流入是兩邊都增加，淨流出是兩邊都減少。通道分歧是兩邊方向相反。任一邊增減在 5 億美元（0.5 十億美元）以內就屬中性，缺任一邊則顯示資料不完整。</p>
+          <p>基金流量也可能來自套利，穩定幣供給也可能用於支付或庫存。這兩項數字只涵蓋部分資金管道，例如交易所直接入金就不在其中。</p>
         </details>
       </section>
 
       <section aria-labelledby="trends-title">
         <div class="section-heading">
           <h2 id="trends-title">90 日趨勢</h2>
-          <p>按來源日期標籤對齊</p>
+          <p>依各來源的日期對齊 · 累計以日曆日為準</p>
         </div>
         <div class="chart-grid">
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <h3>BTC 現貨 ETF</h3>
-                <p>美東交易日 · 日淨流量與 30D</p>
+                <h3>比特幣現貨 ETF 資金流</h3>
+                <p>長條看每天進出，藍線看近 30 個日曆日累計。</p>
               </div>
-              <label class="overlay-control"><input type="checkbox" id="btc-overlay" checked> BTC 價格</label>
+              <label class="overlay-control"><input type="checkbox" id="btc-overlay" checked> 顯示比特幣價格</label>
             </div>
-            <div id="chart-etf" class="chart" role="img" aria-label="BTC 現貨 ETF 日淨流長條、30 日累計與 BTC 價格趨勢"></div>
+            <p class="chart-guide">往上代表流入增加或流出減少，往下代表流入減少或流出增加。高於 0 是淨流入，低於 0 是淨流出。</p>
+            <div id="chart-etf" class="chart" role="img" aria-label="比特幣現貨 ETF 日淨流量與 30 日累計，可加上比特幣價格"></div>
             <p id="etf-chart-note" class="panel-note" hidden></p>
+            <details class="channel-help">
+              <summary>現貨 ETF 與比特幣價格怎麼看？</summary>
+              <p>現貨 ETF 是可在證券交易所買賣、持有比特幣的基金。淨流量是這類基金收到的資金減掉流出的資金。紫色虛線是比特幣價格，往上代表變貴，往下代表變便宜。</p>
+            </details>
           </article>
           <article class="panel">
             <div class="panel-heading">
               <div>
                 <h3>穩定幣流通量變化</h3>
-                <p>UTC 日 · USDT、USDC、Others 與 Total 30D</p>
+                <p>長條看每天增減，藍線看近 30 個日曆日的總變化。</p>
               </div>
             </div>
-            <div id="chart-stable" class="chart" role="img" aria-label="穩定幣每日流通量變化堆疊圖與 Total 30 日累計"></div>
+            <p class="chart-guide">往上代表供給增加得更快或縮得較少，往下代表增幅縮小或供給縮得更多。低於 0 表示流通量減少。</p>
+            <div id="chart-stable" class="chart" role="img" aria-label="穩定幣每日流通量變化與近 30 日總變化"></div>
             <p id="stable-chart-note" class="panel-note" hidden></p>
+            <details class="channel-help">
+              <summary>認識穩定幣與圖例</summary>
+              <p>穩定幣是設計來維持固定價格的代幣。泰達幣（USDT）與美元幣（USDC）都以 1 美元為目標。「其他穩定幣」也包含以加密資產作抵押或靠金融工具維持價格的代幣。</p>
+              <p>供給增加代表市面上多了可用的穩定幣，實際用途可能是買幣、支付或庫存。</p>
+            </details>
           </article>
           <article class="panel">
             <div class="panel-heading">
               <div>
                 <h3>恐懼貪婪指數</h3>
-                <p>UTC 日 · 低分代表恐懼，高分代表貪婪</p>
+                <p>用 0 到 100 分看幣圈情緒。</p>
               </div>
             </div>
+            <p class="chart-guide">往上代表市場更樂觀、願意冒險。往下代表市場更擔心、趨於保守。</p>
             <div id="chart-fng" class="chart" role="img" aria-label="恐懼貪婪指數 0 至 100 分的 90 日趨勢"></div>
           </article>
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <h3>BTC 永續資金費率</h3>
-                <p id="apr-chart-caption">UTC 日 · 簡單年化與 7D 平均</p>
+                <h3>比特幣永續合約資金費率</h3>
+                <p>永續合約買賣雙方定期互付的費用，圖上換算成年率（APR）。</p>
               </div>
             </div>
-            <div id="chart-funding" class="chart" role="img" aria-label="BTC 永續資金費率簡單年化與 7 日平均"></div>
+            <p class="chart-guide">往上代表偏向看漲，往下代表偏向看跌。費率為正是看漲方付給看跌方，負值則反過來。</p>
+            <div id="chart-funding" class="chart" role="img" aria-label="比特幣永續合約資金費率年化值與 7 日平均"></div>
+            <p id="apr-chart-caption" class="panel-note" hidden></p>
+            <details class="channel-help">
+              <summary>年化費率怎麼看？</summary>
+              <p>年化是把當日費率換算成一年的尺度，方便比較。實際每天的費率會變動，紫線是近 7 個日曆日的平均，可用來觀察短期趨勢。</p>
+            </details>
           </article>
         </div>
       </section>
@@ -161,7 +184,8 @@
       <footer class="footer">
         <div class="footer-grid">
           <section aria-labelledby="fresh-title">
-            <h2 id="fresh-title">資料新鮮度</h2>
+            <h2 id="fresh-title">資料更新狀態</h2>
+            <p class="chart-guide">延遲或過期表示資料尚未更新。數值顯示「—」、圖表留空都表示沒有可用數字。</p>
             <ul id="badges" class="badges"></ul>
             <ul id="notices" class="notices" hidden></ul>
           </section>
@@ -181,11 +205,45 @@
     <section id="macro" aria-labelledby="macro-title">
       <div class="section-heading">
         <div>
-          <h2 id="macro-title">Macro Credit Stress</h2>
-          <p>美股信用與影子銀行壓力 · 美東交易日 · 除息與分割調整</p>
+          <h2 id="macro-title">美國信用市場壓力</h2>
+          <p>從企業借貸市場看幣圈的外部風險</p>
         </div>
         <p><span id="macro-asof"></span> <span class="badge-state" id="macro-freshness"></span></p>
       </div>
+      <aside class="macro-primer" aria-labelledby="macro-primer-title">
+        <h3 id="macro-primer-title">30 秒看懂</h3>
+        <ul>
+          <li><strong>先看燈號。</strong>4 項訊號裡，至少 2 項轉弱到承壓門檻，整體才亮「承壓」。</li>
+          <li><strong>再看兩張信用比值線。</strong>BIZD／XLF 看私募信貸能不能跟上大型金融股，HYG／IEI 看市場願不願意買風險較高的公司債。</li>
+          <li><strong>找是否一起轉弱。</strong>比值持續下跌或私募信貸籃子持續跑輸美股大盤，表示風險訊號升高。多個訊號同時轉弱，更值得留意。</li>
+        </ul>
+        <details class="channel-help" id="macro-glossary">
+          <summary>名詞小辭典與判讀提醒</summary>
+          <dl class="glossary-list">
+            <dt>SPY · 美股 S&amp;P 500 大盤 ETF</dt>
+            <dd>追蹤美國大型股，作為衡量表現的比較基準。</dd>
+            <dt>XLF · 美國金融股 ETF</dt>
+            <dd>持有摩根大通、美國銀行等大型銀行，也包含保險和其他金融公司。</dd>
+            <dt>BIZD · 一籃子 BDC 的 ETF</dt>
+            <dd>持有多家企業發展公司（BDC）。它們像「上市版私募信貸基金」，常借錢給較難從銀行借到錢的中型企業。</dd>
+            <dt>ARCC · Ares Capital（艾瑞斯資本）</dt>
+            <dd>以市值計是美國最大的上市 BDC，主要替中型企業提供融資。</dd>
+            <dt>ARES · Ares Management（艾瑞斯資產管理）</dt>
+            <dd>透過旗下子公司管理 ARCC 的投資。</dd>
+            <dt>OWL · Blue Owl（藍貓頭鷹資本）</dt>
+            <dd>主打私募信貸的資產管理公司，幫投資人把資金借給企業。</dd>
+            <dt>APO · Apollo（阿波羅全球管理）</dt>
+            <dd>大型私募股權與私募信貸公司，會投資企業，也會借錢給企業。</dd>
+            <dt>HYG · 高收益（垃圾）公司債 ETF</dt>
+            <dd>買進信用評等較低的公司債，較高的利息用來補償較高的違約風險。</dd>
+            <dt>IEI · 3–7 年期美國公債 ETF</dt>
+            <dd>持有幾乎沒有違約風險的美國公債，價格仍會隨利率變動。</dd>
+          </dl>
+          <p><strong>信用市場健康度</strong>可從 BIZD／XLF 和 HYG／IEI 兩張比值線觀察。比值是用前者的價格除以後者，分母大漲也可能讓比值下跌。單一指標下跌也可能只是個別產業的變化。</p>
+          <p>比值持續下跌，是信用市場相對轉弱的線索。再看其他訊號是否同時轉弱，才能判斷壓力是否更廣。私募信貸籃子跑輸美股大盤（SPY）時，也用同樣的方式判讀。</p>
+          <p>信用緊縮時，資金常先撤出最高風險的資產，幣圈也可能受影響。把這區當成幣圈的「外部天氣預報」，用來觀察外部環境。</p>
+        </details>
+      </aside>
       <div id="macro-message" class="banner" role="status" hidden></div>
       <ul class="notices" id="macro-notices" hidden></ul>
       <div id="macro-body" hidden>
@@ -197,11 +255,15 @@
             </div>
             <span class="stress-tag" id="macro-stress"></span>
           </div>
+          <p id="macro-stress-reading" class="stress-reading" role="status"></p>
+          <p class="chart-guide">越接近「承壓」代表轉弱的訊號越多或跌得越深，回到「平穩」代表訊號已改善。</p>
           <div id="macro-signals" class="kpi-grid macro-kpis"></div>
           <details class="channel-help">
-            <summary>如何解讀訊號與門檻</summary>
-            <p>BIZD/XLF 反映 BDC 相對金融類股的表現。BIZD 與 ARCC、ARES、OWL 的成分或業務有重疊，訊號可能同時變動。個別公司的財報也會影響結果。</p>
-            <p>HYG/IEI 比較高收益債與美國公債 ETF，仍受存續期差異與流動性影響，無法直接衡量信用利差。美股收盤與 UTC 日結算不同步，燈號不預測加密貨幣走勢。</p>
+            <summary>平穩、留意、承壓的門檻與緩衝</summary>
+            <p>4 項訊號是私募信貸對大型金融股、高收益債對美債、私募信貸籃子對美股大盤，以及 BIZD 距高點跌幅。至少 3 項有資料才會亮燈。至少 2 項達到承壓門檻會亮「承壓」，1 項承壓或至少 2 項達留意門檻會亮「留意」，其餘為「平穩」。</p>
+            <p>緩衝機制會等訊號明顯回升才降級，避免數值在門檻附近時燈號來回跳動。</p>
+            <p>私募信貸籃子包含 ARCC、ARES、OWL 和 APO。若籃子漲 2%、大盤漲 5%，報酬差就是 −3 個百分點。ARES、OWL 和 APO 的股價也受募資與管理費收入影響，加上個股波動，跑輸大盤時宜搭配其他訊號一起判讀。</p>
+            <p>HYG／IEI 用兩類債券的相對表現觀察企業借貸風險。信用利差是企業借錢比政府多付的利率，比值只能提供線索，公債利率與兩檔基金的期限差異也會影響它。</p>
             <dl id="macro-methodology" class="macro-methodology"></dl>
           </details>
         </article>
@@ -211,24 +273,29 @@
             <p id="macro-rebased-caption"></p>
           </div>
           <div class="range-toggle" role="group" aria-label="圖表與表格的比較期間">
-            <button type="button" id="macro-window-30" aria-pressed="false">30D</button>
-            <button type="button" id="macro-window-90" aria-pressed="true">90D</button>
-            <button type="button" id="macro-window-130" aria-pressed="false">130D</button>
+            <button type="button" id="macro-window-30" aria-pressed="false">30 日</button>
+            <button type="button" id="macro-window-90" aria-pressed="true">90 日</button>
+            <button type="button" id="macro-window-130" aria-pressed="false">130 日</button>
           </div>
         </div>
         <div class="chart-grid" id="macro-plots">
           <article class="panel">
             <div class="panel-heading"><div>
-              <h3>標的走勢</h3>
-              <p>期初 = 100 · 點選圖例可切換標的</p>
+              <h3>各檔股票與基金的走勢</h3>
+              <p>每條線起點都設為 100，方便比較。可點選圖例切換標的，或<a id="macro-glossary-link" href="#macro-glossary">查詢代號</a>。</p>
             </div></div>
+            <p class="chart-guide">往上代表價格上升，往下代表價格下跌。高於 100 表示比起點漲了，低於 100 表示比起點跌了。</p>
             <div id="chart-macro-rebased" class="chart" role="img" aria-label="九檔標的基準化走勢"></div>
           </article>
           <article class="panel">
             <div class="panel-heading"><div>
               <h3>信用比值走勢</h3>
-              <p>期初 = 100 · 左右軸刻度不同，請勿直接比較振幅</p>
+              <p>看風險較高的一方能否跟上。兩條線起點都是 100，請各自對照左右軸。</p>
             </div></div>
+            <ul class="chart-guide ratio-guide">
+              <li><strong>BIZD／XLF（左軸）</strong> · 往上是私募信貸跑贏大型金融股，往下是落後。</li>
+              <li><strong>HYG／IEI（右軸）</strong> · 往上是高收益債較受青睞，往下是市場轉向較安全的美債。</li>
+            </ul>
             <div id="chart-macro-ratios" class="chart" role="img" aria-label="兩組信用比值基準化走勢"></div>
           </article>
         </div>
@@ -237,8 +304,8 @@
             <caption id="macro-table-caption">各標的表現</caption>
             <thead><tr>
               <th scope="col">標的</th><th scope="col">類別</th><th scope="col">最新定稿日</th>
-              <th scope="col">30D 報酬</th><th scope="col">期間報酬</th>
-              <th scope="col">距期間高點</th><th scope="col">期間對 SPY 超額</th>
+              <th scope="col">近 30 日報酬</th><th scope="col">期間報酬</th>
+              <th scope="col">距期間高點</th><th scope="col">與美股大盤（SPY）的報酬差</th>
             </tr></thead>
             <tbody id="macro-table-body"></tbody>
           </table>

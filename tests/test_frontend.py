@@ -62,12 +62,37 @@ def test_static_assets_apply_theme_before_styles_and_use_self_only():
     for clause in ("default-src 'self'", "script-src 'self'", "style-src 'self'",
                    "img-src 'self' data:", "connect-src 'self'", "object-src 'none'"):
         assert clause in csp
+    assert "unsafe-inline" not in csp
+    assert not soup.select("[style], style, script:not([src])")
+    assert not any(attr.startswith("on") for tag in soup.find_all(True) for attr in tag.attrs)
     scripts = [script["src"] for script in soup.select("script")]
     assert scripts == ["theme-init.js", "vendor/echarts.min.js", "app.js"]
     for name in ("theme-init.js", "app.js"):
         source = (SITE / name).read_text()
-        for method in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"):
+        for method in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", ".style", "cssText"):
             assert method not in source
+
+
+def test_crypto_charts_have_always_visible_directions_and_optional_explanations():
+    soup = BeautifulSoup((SITE / "index.html").read_text(), "html.parser")
+    for chart_id, phrase in {
+        "chart-etf": "淨流入",
+        "chart-stable": "流通量減少",
+        "chart-fng": "更樂觀",
+        "chart-funding": "看漲方付給看跌方",
+    }.items():
+        chart = soup.select_one(f"#dashboard #{chart_id}")
+        guide = chart.find_previous_sibling(class_="chart-guide")
+        assert guide.find_parent("details") is None
+        text = guide.get_text()
+        assert all(part in text for part in ("往上", "往下", phrase))
+    details = soup.select("#dashboard .channel-help")
+    assert len(details) >= 4
+    assert all(item.name == "details" and item.summary for item in details)
+    channel_help = soup.select_one(".channel-card details").get_text()
+    assert "通道分歧" in channel_help
+    assert "5 億美元（0.5 十億美元）" in channel_help
+    assert "資料尚未更新" in soup.select_one(".footer .chart-guide").get_text()
 
 
 def test_etf_daily_bars_have_static_legend_color_and_negative_datum_style(run_app_js):
@@ -84,6 +109,61 @@ assert.equal(bars.color, color.usdt);
 assert.equal(bars.itemStyle.color, color.usdt);
 assert.notEqual(bars.color, rolling.itemStyle.color);
 assert.deepEqual(bars.data, [12, { value: -10, itemStyle: { color: color.negative } }, null]);
+""")
+
+
+def test_crypto_summary_and_charts_render_plain_language(run_app_js):
+    run_app_js(r"""
+// Synthetic test data.
+const date = '2026-12-10';
+const etf = { date, status: 'final', daily_usd_m: 12, rolling_30d_usd_b: 1.25, trading_days: 21, missing_dates: [] };
+const stable = {
+  date, status: 'final', anomaly: [], missing_30d_dates: {},
+  daily_usd_m: { fiat: 50, usdt: 25, usdc: 20, others: 5 },
+  rolling_30d_usd_b: { fiat: 0.50, total: 0.75, others: 0.25 },
+};
+const fng = { date, value: 20, mean_30d: 35, classification: 'Extreme Fear' };
+const funding = { date, status: 'final', source: 'binance', apr: 0.08, avg_apr_7d: 0.04, valid_days_7d: 7 };
+const data = {
+  kpis: {
+    etf_flows: etf, stablecoins: stable, fng, funding,
+    dual_channel: { state: 'inflow', label: '雙通道淨流入', etf: {}, stablecoins: {} },
+  },
+  series: { etf_flows: [etf], stablecoins: [stable], fng: [fng], funding: [funding], btc_price: [] },
+};
+renderSummary(data);
+assert.equal(byId('kpi-etf-day').textContent, '+12.0 百萬美元');
+assert.equal(byId('kpi-etf-30d').textContent, '+1.25 十億美元');
+assert.equal(byId('kpi-fiat-day').textContent, '+50.0 百萬美元');
+assert.equal(byId('kpi-stable-30d').textContent, '+0.75 十億美元');
+assert.equal(byId('kpi-fng-label').textContent, '極度恐懼');
+assert.equal(byId('kpi-apr').textContent, '+8.00%');
+const caption = byId('apr-chart-caption');
+assert.equal(caption.hidden, false);
+assert.equal(caption.textContent, '最新完整日 2026-12-10（UTC） · 近 7 日平均 +4.00%');
+
+const tooltip = option => option.tooltip.formatter([{dataIndex: 0}]);
+for (const [options, names, daily, rolling] of [
+  [etfOptions, ['每日淨流量', '近 30 日累計'], '+12.0', '+1.25'],
+  [stableOptions, ['USDT', 'USDC', '其他穩定幣', '近 30 日總變化'], '+25.0', '+0.75'],
+]) {
+  const option = options(data, {});
+  assert.deepEqual(option.yAxis.map(axis => axis.name), ['百萬美元', '十億美元']);
+  assert.deepEqual(option.series.map(series => series.name), names);
+  assert(tooltip(option).includes(daily + ' 百萬美元'));
+  assert(tooltip(option).includes(rolling + ' 十億美元'));
+}
+assert.equal(fngOptions(data, {}).series[0].name, '恐懼貪婪指數');
+const apr = fundingOptions(data, {});
+assert.equal(apr.yAxis.name, '年化費率');
+assert.deepEqual(apr.series.map(series => series.name), ['日費率換算成年率', '近 7 日平均']);
+assert.match(tooltip(apr), /日費率換算成年率  \+8\.00%/);
+assert.match(tooltip(apr), /近 7 日平均  \+4\.00% · 7 個有效日/);
+
+renderSummary({...data, kpis: {...data.kpis, funding: null}});
+assert.equal(byId('kpi-apr').textContent, '—');
+assert.equal(caption.textContent, '');
+assert.equal(caption.hidden, true);
 """)
 
 
