@@ -14,6 +14,8 @@
 | SoSoValue | `https://sosovalue.com/assets/etf/us-btc-spot`、`https://api.sosovalue.xyz/openapi/v2/etf/historicalInflowChart` | **403**（Cloudflare 擋） | ❌ 不可用 |
 | Coinglass | `https://open-api.coinglass.com/public/v2/indicator/bitcoin_etf_flows` | **500** | ❌ 不可用（舊 API 已失效）；`https://www.coinglass.com/bitcoin-etf` 為 200 的前端頁（Next.js），無穩定公開 JSON，未採用 |
 
+台北 13:30 更新，建議 21:00 補跑。部分公布或尚未定稿時，`provisional_total_usd_m` 加總已公布的基金（含零），`missing_funds` 列出缺值代號，`total_usd_m` 保持 null。當日或前一個有公布數值的交易日曾報值（含零）的基金視為活躍，未首報或連續停報的空欄不列為缺檔。缺檔寬限至下一個交易日開始報值或到達其定稿門檻，以較早者為準。超過寬限且已過本日定稿門檻，缺檔日有來源 Total 並通過加總檢查即可定稿，分項仍保留 null。整日未公布不補零。30 個日曆日內若有暫定日，累計標記 `rolling_30d_includes_provisional`，若有交易日完全缺值則留白。雙通道只採定稿資料。
+
 **Farside 解析細節與怪癖（實測）**
 - 表格 `<table class="etf">`，欄位：Date、IBIT、FBTC、BITB、ARKB、BTCO、EZBC、BRRR、HODL、BTCW、MSBT、GBTC、BTC、Total。**單位：US$ 百萬（US$m）**。
 - 負數以括號表示：`(715.6)` ＝ −715.6；無資料以 `-` 表示；千分位逗號（如 `60,066`）。
@@ -21,7 +23,7 @@
 - **最新日期列（2026-12-11）所有 ETF 皆為 `-`、Total 顯示 `0.0`＝尚未公布，不是真的 0**。必須把「該日全為 `-`」判定為 pending（null），不得當成 0 流量。
 - **美國假日／週末不會出現列**（實測 2026-11-26 感恩節、2025-12-25、2026-01-01 皆無列）。因此資料為「交易日序列」，不是連續日曆日。
 - 最近有效資料：2026-12-10 Total = −40.8；2026-12-09 = +177.1；2026-12-08 = +418.2；2026-12-07 = +214.0；2026-12-04 = −535.7。
-- 欄位集合會隨新 ETF 上市增加（如近期出現 MSBT），解析時要以表頭名稱對應，不可寫死欄位位置；只信 `Total` 欄並與各欄加總做 sanity check。
+- 欄位集合會隨新 ETF 上市增加（如近期出現 MSBT），解析時要以表頭名稱對應，不可寫死欄位位置；定稿只信 `Total` 欄並與各欄加總做 sanity check。
 - 非官方 API，屬 HTML 爬取；請低頻（每日 1–2 次）、帶合理 User-Agent。
 
 ## 2. 穩定幣每日淨流入／出（DeFiLlama Stablecoins，免金鑰）
@@ -100,7 +102,7 @@
 
 | 來源 | 觀測日與單位 | 更新及計算 |
 |---|---|---|
-| Farside | 美東交易日，US$m | 每交易日盤後更新。採來源 Total，美東次日 01:00 後且有數值才定稿。按 30 個日曆日內的交易日加總 |
+| Farside | 美東交易日，US$m | 每交易日盤後更新。美東次日 01:00 後，基金齊備且有來源 Total 才定稿。按 30 個日曆日內的交易日加總 |
 | DeFiLlama | UTC 日，USD | 每日存量，當日可隨即時快照變動。取 USD 錨定的流通量與前日或 30 日前作差 |
 | Alternative.me | UTC 日，0–100 分 | 每日一筆，取得即 final，最近 2 日可修正。30 日曆日均值須有連續觀測 |
 | Binance／Bybit 價格 | UTC 日，USDT／BTC | 日更請求 4 筆現貨／永續日 K，UTC 次日 01:00 才定稿。Bybit 備援可補新日與更新暫定日，已定稿的 Binance 現貨列維持原值 |

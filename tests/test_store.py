@@ -331,3 +331,29 @@ def test_funding_merge_does_not_keep_legacy_unsupported_interval(tmp_path):
     upsert(tmp_path, "funding", before, NOW, Mock())
     after = [{**row, "interval_h": None} for row in before]
     assert upsert(tmp_path, "funding", after, NOW, Mock()) == [before[0], after[1]]
+
+
+def test_partial_etf_upgrade_without_revision(tmp_path):
+    from flowdash.sources import farside
+
+    # Synthetic test data, after the ET cutoff.
+    html = """<table class="etf"><tr><th>Date</th><th>IBIT</th><th>ARKB</th>
+    <th>BTC</th><th>FBTC</th><th>Total</th></tr>
+    <tr><td>09 Dec 2026</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>10 Dec 2026</td><td>(1.2)</td><td>-</td><td>0.5</td><td>-</td><td>(0.7)</td></tr></table>"""
+    warn = Mock()
+    partial = farside.parse(html, NOW, warn)
+    assert partial[-1]["total_usd_m"] is None
+    assert partial[-1]["provisional_total_usd_m"] == -0.7
+    assert partial[-1]["missing_funds"] == ["ARKB", "FBTC"]
+    upsert(tmp_path, "etf_flows", partial, NOW, warn)
+    progress = farside.parse(html.replace(">-<", ">0<", 1), NOW, warn)
+    assert progress[-1]["missing_funds"] == ["FBTC"]
+    assert upsert(tmp_path, "etf_flows", progress, NOW, warn) == progress
+    later = NOW + timedelta(hours=1)
+    repeat = farside.parse(html.replace(">-<", ">0<", 1), later, warn)
+    assert upsert(tmp_path, "etf_flows", repeat, later, warn) == progress
+    final = farside.parse(html.replace(">-<", ">0<"), NOW, warn)
+    assert final[-1]["total_usd_m"] == -0.7
+    assert upsert(tmp_path, "etf_flows", final, NOW, warn) == final
+    warn.assert_not_called()

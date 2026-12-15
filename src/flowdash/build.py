@@ -25,7 +25,7 @@ SOURCE_LINKS = [
     {"label": "Bybit 永續費率", "url": bybit.FUNDING_URL},
 ]
 METHODOLOGY = [
-    {"label": "ETF", "text": "以美東交易日標示。次日 01:00 ET 後才認定 final。30 日曆日窗口內，任何應有交易日缺漏或尚未完成時，30D 留白。"},
+    {"label": "ETF", "text": "以美東交易日標示。次日 01:00 ET 後才認定 final。部分公布時先加總已公布的基金，近 30 個日曆日累計會標示含暫定值。交易日整天缺資料時，累計留白。"},
     {"label": "穩定幣", "text": "以 UTC 日標示。日淨流量為 USD 流通量日差，30D 為當日減去 30 日前存量，期間須連續。Others 為 Total 減 USDT 與 USDC，涵蓋 CDP 與合成穩定幣。"},
     {"label": "雙通道", "text": "以 ETF 與 USDT＋USDC 的 30D 變化衡量資金環境。各通道採各自最新 final 日，任一通道絕對值小於或等於 US$0.50B 時為中性。"},
     {"label": "時間與價格", "text": "ETF 和 BTC 價格依日期標籤對齊，涵蓋時段有差異。價格主來源為 Binance 現貨 BTCUSDT，Bybit 備援採永續合約，可能出現基差。穩定幣和價格在 UTC 次日 01:00 前標為暫定。"},
@@ -98,6 +98,8 @@ def make_dashboard(data, status, now):
     if last_etf:
         day = date.fromisoformat(last_etf)
         latest_etf = compute.etf_series(data["etf_flows"], day, day, now=now)[0]
+    display_etf = _latest(series["etf_flows"], lambda row: row["daily_usd_m"] is not None
+                          or row.get("provisional_total_usd_m") is not None) or latest_etf
     last_stable = max((row["date"] for row in data["stablecoins"] if row["status"] == "final"),
                       default=None)
     latest_stable = None
@@ -114,7 +116,7 @@ def make_dashboard(data, status, now):
         "range": {"start": str(start), "end": str(end), "days": 90},
         "data_available": any(data.values()), "series": series,
         "kpis": {
-            "etf_flows": latest_etf, "stablecoins": latest_stable,
+            "etf_flows": display_etf, "stablecoins": latest_stable,
             "fng": _latest(series["fng"], lambda row: row["value"] is not None),
             "btc_price": _latest(series["btc_price"], lambda row: row["close"] is not None),
             "funding": _latest(series["funding"], lambda row: row["apr"] is not None),

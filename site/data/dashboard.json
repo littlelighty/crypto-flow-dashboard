@@ -9,12 +9,12 @@
       "state": "fresh"
     },
     "etf_flows": {
-      "expected_date": "2026-12-11",
+      "expected_date": "2026-12-14",
       "failed": false,
       "label": "BTC 現貨 ETF",
       "last_success_utc": "2026-12-15T05:30:04.197366Z",
       "latest_observation": "2026-12-11",
-      "state": "fresh"
+      "state": "delayed"
     },
     "fng": {
       "expected_date": null,
@@ -43,7 +43,7 @@
   },
   "data_available": true,
   "errors": [],
-  "generated_utc": "2026-12-15T05:30:23.445137Z",
+  "generated_utc": "2026-12-15T08:47:37.752032Z",
   "kpis": {
     "btc_price": {
       "close": 44537.31,
@@ -71,13 +71,18 @@
     },
     "etf_flows": {
       "calendar_known": true,
-      "daily_usd_m": -197.2,
-      "date": "2026-12-11",
+      "daily_usd_m": null,
+      "date": "2026-12-14",
       "missing_dates": [],
-      "rolling_30d_usd_b": -5.1303,
-      "status": "final",
-      "trading_days": 21,
-      "window_start": "2026-11-12"
+      "missing_funds": [
+        "ARKB"
+      ],
+      "provisional_total_usd_m": -289.0,
+      "rolling_30d_includes_provisional": true,
+      "rolling_30d_usd_b": -4.9498,
+      "status": "partial",
+      "trading_days": 20,
+      "window_start": "2026-11-15"
     },
     "fng": {
       "classification": "Extreme Fear",
@@ -130,7 +135,7 @@
   "methodology": [
     {
       "label": "ETF",
-      "text": "以美東交易日標示。次日 01:00 ET 後才認定 final。30 日曆日窗口內，任何應有交易日缺漏或尚未完成時，30D 留白。"
+      "text": "以美東交易日標示。次日 01:00 ET 後才認定 final。部分公布時先加總已公布的基金，近 30 個日曆日累計會標示含暫定值。交易日整天缺資料時，累計留白。"
     },
     {
       "label": "穩定幣",
@@ -1686,7 +1691,12 @@
         "daily_usd_m": null,
         "date": "2026-12-14",
         "missing_dates": [],
-        "rolling_30d_usd_b": null,
+        "missing_funds": [
+          "ARKB"
+        ],
+        "provisional_total_usd_m": -289.0,
+        "rolling_30d_includes_provisional": true,
+        "rolling_30d_usd_b": -4.9498,
         "status": "partial",
         "trading_days": 20,
         "window_start": "2026-11-15"

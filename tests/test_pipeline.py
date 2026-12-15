@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 
 from flowdash.build import DASHBOARD_PATH, make_dashboard
+from flowdash.calendar import is_trading_day
 from flowdash.cli import main
 from flowdash.http import HttpClient
 from flowdash.lock import operation_lock
@@ -201,3 +202,26 @@ def test_build_failure_preserves_dashboard_and_records_status(tmp_path, recorded
     series.write_bytes(observation)
     assert main(["build"], root=tmp_path, clock=lambda: NOW) == 0
     assert json.loads((tmp_path / STATUS_PATH).read_text())["build_error"] is None
+
+
+def test_dashboard_partial_etf_keeps_last_final_channel(recorded):
+    data = {name: [] for name in SERIES}
+    files = ("defillama_all.json", "defillama_usdt.json", "defillama_usdc.json")
+    data["stablecoins"] = stable.parse([recorded(name) for name in files], NOW)
+    # Synthetic ETF history with a full rolling window.
+    for offset in range(35, 0, -1):
+        day = NOW.date() - timedelta(days=offset)
+        if is_trading_day(day):
+            data["etf_flows"].append({"date": str(day), "status": "final",
+                                      "by_fund": {"ARKB": 40}, "total_usd_m": 40})
+    before = make_dashboard(data, {}, NOW)["kpis"]["dual_channel"]
+    assert before["state"] != "unavailable"
+    data["etf_flows"].append({"date": "2026-12-11", "status": "partial", "total_usd_m": None,
+                              "by_fund": {"ARKB": None, "BTC": 123}})
+    result = make_dashboard(data, {}, NOW)
+    point = result["kpis"]["etf_flows"]
+    assert point["date"] == "2026-12-11" and point["daily_usd_m"] is None
+    assert point["provisional_total_usd_m"] == 123 and point["missing_funds"] == ["ARKB"]
+    assert point["rolling_30d_includes_provisional"]
+    assert result["kpis"]["dual_channel"] == before
+    assert before["etf"]["end"] == result["badges"]["etf_flows"]["latest_observation"] == "2026-12-10"

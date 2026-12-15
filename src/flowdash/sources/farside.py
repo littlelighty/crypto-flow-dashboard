@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from bs4 import BeautifulSoup
 
-from ..calendar import calendar_known, is_trading_day
+from ..calendar import calendar_known, expected_etf_date, is_trading_day
 from ..model import DataError, ET, decimal, etf_gate, iso_utc
 
 URL = "https://farside.co.uk/bitcoin-etf-flow-all-data/"
@@ -24,6 +24,27 @@ def amount(value):
     if value.startswith("(") and value.endswith(")"):
         value = "-" + value[1:-1]
     return decimal(value)
+
+
+def provisional_fields(funds):
+    values = [decimal(value) for value in funds.values() if value is not None]
+    return {
+        "provisional_total_usd_m": float(sum(values)) if values else None,
+        "missing_funds": sorted(name for name, value in funds.items() if value is None),
+    }
+
+
+def active_funds(rows):
+    """Yield published rows in date order, ignoring pre-launch and stopped funds."""
+    previous = set()
+    for row in sorted(rows, key=lambda item: item["date"]):
+        funds = row.get("by_fund", {})
+        reported = {name for name, value in funds.items() if value is not None}
+        if not reported:
+            continue
+        yield row, {name: value for name, value in funds.items()
+                    if value is not None or name in previous}
+        previous = reported
 
 
 def parse(html, now, warn):
@@ -78,6 +99,8 @@ def parse(html, now, warn):
                 diff = total - sum(values)
                 tolerance = max(Decimal("0.2"), Decimal("0.05") * (len(values) + 1))
                 if abs(diff) > tolerance:
+                    if None in funds.values():
+                        status = "partial"
                     warn("sum_check_failed", date=str(day), difference_usd_m=float(diff))
         parsed.append({
             "date": str(day),
@@ -87,4 +110,11 @@ def parse(html, now, warn):
             "sum_check_diff": None if diff is None else float(diff),
             "fetched_utc": iso_utc(now),
         })
+    # A pending placeholder does not end the latest session's settlement grace.
+    latest = max((r["date"] for r in parsed if r["status"] != "pending"), default=None)
+    expected = expected_etf_date(now)
+    for row, active in active_funds(parsed):
+        settling = row["date"] == latest and (expected is None or row["date"] >= str(expected))
+        if row["status"] == "partial" or (settling and None in active.values()):
+            row.update(status="partial", total_usd_m=None, **provisional_fields(active))
     return parsed

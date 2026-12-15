@@ -183,6 +183,7 @@ main.shell { padding-block: 30px 0; }
 }
 .metric .direction { font-size: clamp(1.06rem, 1.35vw, 1.41rem); }
 .metric p { color: var(--muted); font-size: .75rem; line-height: 1.6; overflow-wrap: anywhere; }
+.metric .etf-note { color: var(--amber); font-weight: 650; }
 .metric p span[data-sign], .metric p #kpi-others-30d { font-weight: 650; }
 [data-sign="positive"], [data-direction="inflow"] { color: var(--positive); }
 [data-sign="negative"], [data-direction="outflow"] { color: var(--negative); }

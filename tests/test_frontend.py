@@ -186,3 +186,49 @@ for (const [item, label] of [[malformed, 'Malformed'], [insecure, 'Insecure'], [
 assert.equal(valid.children[0].href, 'https://farside.co.uk/');
 assert.equal(valid.children[0].textContent, 'Farside');
 """)
+
+
+def test_etf_provisional_display(run_app_js):
+    run_app_js("""
+// Synthetic test data.
+window.innerWidth = 390;
+const row = { date: '2026-12-14', status: 'partial', daily_usd_m: null,
+  provisional_total_usd_m: -12, missing_funds: ['ARKB', 'BTC'], missing_dates: [],
+  rolling_30d_usd_b: 1.25, rolling_30d_includes_provisional: true };
+const data = {series: {etf_flows: [row], btc_price: [], stablecoins: []},
+  kpis: {etf_flows: row, dual_channel: {etf: {}, stablecoins: {}}}};
+renderSummary(data);
+assert.equal(byId('kpi-etf-day').textContent, '-12.0 百萬美元');
+assert.equal(byId('etf-daily-note').textContent, '暫定・缺 ARKB、BTC');
+assert.equal(byId('etf-window-note').textContent, '含暫定值');
+assert.ok(byId('etf-chart-note').textContent.includes('暫定・缺 ARKB、BTC'));
+const option = etfOptions(data, {});
+const bar = option.series[0].data[0];
+assert.equal(bar.value, -12);
+assert.ok(bar.itemStyle.opacity < 1);
+const tip = option.tooltip.formatter([{dataIndex: 0}]);
+for (const text of ['暫定・缺 ARKB、BTC', '含暫定值', '-12.0 百萬美元']) assert.ok(tip.includes(text));
+""")
+
+
+def test_etf_zero_pending_and_long_fund_list(run_app_js):
+    run_app_js(r"""
+// Synthetic test data.
+const row = {date: '2026-12-14', status: 'partial', provisional_total_usd_m: 0,
+  missing_funds: [], missing_dates: []};
+const data = {series: {etf_flows: [row], btc_price: [], stablecoins: []},
+  kpis: {etf_flows: row, dual_channel: {etf: {}, stablecoins: {}}}};
+renderSummary(data);
+assert.equal(byId('kpi-etf-day').textContent, '+0.0 百萬美元');
+assert.equal(byId('etf-daily-note').textContent, '暫定・待定稿');
+row.missing_funds = ['A','B','C','D','<b>&'];
+renderSummary(data);
+const note = byId('etf-daily-note');
+assert.equal(note.textContent, '暫定・缺 A、B、C、D、<b>&');
+assert.equal(note.children.length, 0);
+assert.equal(note.innerHTML, undefined);
+const option = etfOptions(data, {});
+assert.equal(option.series[0].data[0].value, 0);
+assert.equal(option.tooltip.renderMode, 'richText');
+assert.ok(option.tooltip.formatter([{dataIndex: 0}]).includes('D、\n<b>&'));
+""")

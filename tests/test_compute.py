@@ -180,3 +180,16 @@ def test_etf_freshness_eastern_gate_and_nyse_holiday():
     assert freshness("etf_flows", "2025-01-10", after) == "fresh"
     assert freshness("etf_flows", "2025-01-08", after) == "delayed"
     assert freshness("etf_flows", "2025-01-07", after) == "stale"
+
+
+def test_etf_legacy_partial_in_rolling_window(synthetic):
+    settings, end, rows = etf_fixture(synthetic)
+    rows[-2]["by_fund"] = {"ARKB": 0, "NEW": None}
+    rows[-1].update(status="partial", total_usd_m=None, by_fund={"BTC": 0, "ARKB": None, "NEW": None})
+    rows.append({"date": str(end + DAY), "status": "final", "total_usd_m": 1, "by_fund": {"NEW": 1}})
+    point, = etf_series(rows, end, end)
+    assert point["daily_usd_m"] is None and point["provisional_total_usd_m"] == 0
+    assert point["missing_funds"] == ["ARKB"] and not point["missing_dates"]
+    assert point["rolling_30d_includes_provisional"]
+    assert point["rolling_30d_usd_b"] == pytest.approx(19 * settings["daily_usd_m"] / 1000)
+    assert dual_channel(point, None)["etf"]["value_usd_b"] is None

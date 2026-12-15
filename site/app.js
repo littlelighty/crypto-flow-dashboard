@@ -70,6 +70,18 @@ function interval(channel, suffix) {
   return `${channel.start} 至 ${channel.end} · ${suffix}`;
 }
 
+function etfDaily(row) {
+  return row?.status === "partial" ? row.provisional_total_usd_m : row?.daily_usd_m;
+}
+
+function etfLabel(row, wrap = false) {
+  if (row.status !== "partial") return statusText[row.status];
+  const funds = row.missing_funds || [];
+  if (!funds.length) return "暫定・待定稿";
+  const list = funds.map((name, i) => wrap && i && i % 4 === 0 ? "\n" + name : name);
+  return "暫定・缺 " + list.join("、");
+}
+
 function renderSummary(data) {
   const { etf_flows: etf, stablecoins: stable, fng, btc_price: btc, funding, dual_channel: dual } = data.kpis;
   for (const id of ["kpi-direction", "channel-direction"]) {
@@ -77,7 +89,9 @@ function renderSummary(data) {
     byId(id).dataset.direction = dual.state;
   }
   signed("kpi-etf-30d", etf?.rolling_30d_usd_b, "billions");
-  signed("kpi-etf-day", etf?.daily_usd_m, "millions");
+  signed("kpi-etf-day", etfDaily(etf), "millions");
+  chartNote("etf-daily-note", [etf?.status === "partial" && etfLabel(etf)]);
+  chartNote("etf-window-note", [etf?.rolling_30d_includes_provisional && "含暫定值"]);
   if (etf) show("kpi-etf-date", etf.date);
   signed("kpi-fiat-30d", stable?.rolling_30d_usd_b.fiat, "billions");
   signed("kpi-fiat-day", stable?.daily_usd_m.fiat, "millions");
@@ -99,11 +113,17 @@ function renderSummary(data) {
     present(dual.etf.trading_days) ? `${dual.etf.trading_days} 個交易日 · 美東` : "美東"));
   show("channel-stable-window", interval(dual.stablecoins, "UTC"));
 
-  const etfPending = data.series.etf_flows.filter((point) => ["pending", "partial"].includes(point.status)).at(-1);
+  const etfRows = data.series.etf_flows;
+  const etfPending = etfRows.filter((row) => row.status === "pending").at(-1);
+  const partialNotes = etfRows.filter((row) => row.status === "partial").map((row) =>
+    `${row.date} ${formatted(etfDaily(row), "millions")}（${etfLabel(row)}）`);
   const etfMissing = etf?.missing_dates.length ? `近 30 日資料不完整，缺 ${etf.missing_dates.join("、")}` : "";
   const stableLatest = data.series.stablecoins.filter((point) => point.status !== "missing").at(-1);
   const anomaly = data.series.stablecoins.filter((point) => point.anomaly.length).at(-1);
-  chartNote("etf-chart-note", [etfPending && `${etfPending.date} ${statusText[etfPending.status]}`, etfMissing]);
+  chartNote("etf-chart-note", [...partialNotes,
+    partialNotes.length && "淡色長條只計入已公布的基金",
+    etfRows.some((row) => row.rolling_30d_includes_provisional) && "涵蓋暫定日的 30 日累計含暫定值",
+    etfPending && `${etfPending.date} ${statusText[etfPending.status]}`, etfMissing]);
   chartNote("stable-chart-note", [
     stableLatest?.status === "provisional" && `${stableLatest.date} 為暫定資料`,
     anomaly && `最近一次異常變動 ${anomaly.date}`,
@@ -225,14 +245,19 @@ function etfOptions(data, color) {
   const rows = data.series.etf_flows;
   const prices = data.series.btc_price;
   const overlay = byId("btc-overlay").checked;
-  const unsettled = rows.filter((row) => ["partial", "pending"].includes(row.status)).at(-1);
+  const unsettled = rows.filter((row) => row.status === "pending").at(-1);
   const pendingMarker = unsettled ? {
     silent: true, symbol: "none", data: [{ xAxis: unsettled.date }],
     lineStyle: { color: color.amber, type: "dashed", opacity: 0.5 },
     label: { formatter: "更新中", position: "insideEndTop", color: color.amber, fontSize: 10 },
   } : undefined;
-  const flows = rows.map(({ daily_usd_m: value }) =>
-    value < 0 ? { value, itemStyle: { color: color.negative } } : value);
+  const flows = rows.map((row) => {
+    const value = etfDaily(row);
+    if (row.status === "partial") {
+      return { value, itemStyle: { color: value < 0 ? color.negative : color.usdt, opacity: 0.5 } };
+    }
+    return value < 0 ? { value, itemStyle: { color: color.negative } } : value;
+  });
   const series = [
     plotBar("每日淨流量", flows, color.usdt, {
       color: color.usdt,
@@ -249,8 +274,9 @@ function etfOptions(data, color) {
   }
   return {
     ...commonOptions(rows, color, (row, index) => {
-      const notes = [`日淨流量  ${formatted(row.daily_usd_m, "millions")} · ${statusText[row.status]}`,
+      const notes = [`日淨流量  ${formatted(etfDaily(row), "millions")}\n${etfLabel(row, true)}`,
         `近 30 日累計  ${formatted(row.rolling_30d_usd_b, "billions")} · ${row.trading_days ?? "—"} 個交易日`];
+      if (row.rolling_30d_includes_provisional) notes.push("含暫定值");
       if (row.missing_dates.length) {
         for (let offset = 0; offset < row.missing_dates.length; offset += 3) {
           notes.push(`缺 ${row.missing_dates.slice(offset, offset + 3).map(shortDate).join("、")}`);

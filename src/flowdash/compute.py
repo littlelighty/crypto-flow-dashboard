@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from .calendar import calendar_known, expected_etf_date, is_trading_day, previous_trading_day
 from .model import DAY, dates, decimal, etf_gate
+from .sources.farside import active_funds, provisional_fields
 from .validate import circulation, complete_funding_day, funding_days, stable_anomalies
 
 MILLION = 1_000_000
@@ -22,21 +23,28 @@ def etf_series(rows, start, end, *, now=None):
     by_date = _indexed_days(rows)
     result = []
 
+    # Older snapshots only store by_fund. Derive the display fields in memory.
+    active = {row["date"]: funds for row, funds in active_funds(by_date.values())
+              if row["status"] == "partial"}
+    partials = {
+        day: row if "provisional_total_usd_m" in row else provisional_fields(active.get(row["date"], {}))
+        for day, row in by_date.items() if row["status"] == "partial"
+    }
+    values = {day: row["total_usd_m"] for day, row in by_date.items() if row["status"] == "final"}
+    values.update({day: row["provisional_total_usd_m"] for day, row in partials.items()})
+
     def before_gate(day):
         return now is not None and now < etf_gate(day)
 
     for day in dates(start, end):
         first = day - 29 * DAY
         trading = [candidate for candidate in dates(first, day) if is_trading_day(candidate)]
-        incomplete = [
-            candidate for candidate in trading
-            if candidate not in by_date or by_date[candidate]["status"] != "final"
-            or by_date[candidate]["total_usd_m"] is None
-        ]
+        incomplete = [candidate for candidate in trading if values.get(candidate) is None]
         known = calendar_known(first) and calendar_known(day)
         total = None
         if known and trading and not incomplete:
-            total = sum(decimal(by_date[candidate]["total_usd_m"]) for candidate in trading)
+            total = sum(decimal(values[candidate]) for candidate in trading)
+        provisional = total is not None and any(candidate in partials for candidate in trading)
         row = by_date.get(day)
         if not calendar_known(day):
             status = "calendar_unavailable"
@@ -49,7 +57,10 @@ def etf_series(rows, start, end, *, now=None):
         result.append({
             "date": str(day), "status": status,
             "daily_usd_m": row["total_usd_m"] if status == "final" else None,
+            **({key: partials[day][key] for key in ("provisional_total_usd_m", "missing_funds")}
+               if status == "partial" else {}),
             "rolling_30d_usd_b": _number(total, 1000),
+            **({"rolling_30d_includes_provisional": True} if provisional else {}),
             "window_start": str(first), "trading_days": len(trading) if known else None,
             "missing_dates": [str(candidate) for candidate in incomplete if not before_gate(candidate)],
             "calendar_known": known,
@@ -154,7 +165,7 @@ CHANNEL_LABELS = {
 
 
 def dual_channel(etf, stable):
-    etf_value = etf["rolling_30d_usd_b"] if etf else None
+    etf_value = etf["rolling_30d_usd_b"] if etf and not etf.get("rolling_30d_includes_provisional") else None
     stable_value = stable["rolling_30d_usd_b"]["fiat"] if stable else None
     threshold = 0.5
     if None in (etf_value, stable_value):

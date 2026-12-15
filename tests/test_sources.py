@@ -55,11 +55,14 @@ def farside_html(headers, rows):
 def test_farside_dst_gate(synthetic, label, cutoff):
     fixture = synthetic("FARSIDE")
     selected = [r for r in fixture["rows"] if r[2] == label]
+    # Test the clock with all funds reported.
+    selected[0] = ["0" if value == "-" else value for value in selected[0]]
     html = farside_html(fixture["headers"], selected)
     cutoff = datetime.fromisoformat(cutoff)
     before, = farside.parse(html, cutoff - timedelta(seconds=1), Mock())
     after, = farside.parse(html, cutoff, Mock())
     assert before["status"] == "partial" and before["total_usd_m"] is None
+    assert before["missing_funds"] == []
     assert after["status"] == "final"
 
 
@@ -251,3 +254,32 @@ def test_farside_sum_tolerance_scales_with_reporting_funds():
     assert first["sum_check_diff"] == 0.35
     assert second["total_usd_m"] == 6.36
     assert warn.call_count == 1 and warn.call_args.args == ("sum_check_failed",)
+
+
+def test_farside_fund_lifecycle_and_settlement():
+    # Synthetic data, newest first on the source page.
+    headers = ["Date", "A", "B", "OLD", "NEW", "FUTURE", "Total"]
+    rows = [
+        ["07 Dec 2026", 1, 2, 0, "-", "-", 3],
+        ["08 Dec 2026", 1, "-", "-", "-", "-", 1],
+        ["09 Dec 2026", 1, 0, "-", 2, "-", 3],
+        ["10 Dec 2026", 1, "-", "-", "-", "-", 1],
+        ["11 Dec 2026", "-", "-", "-", "-", "-", "-"],
+    ]
+
+    def parse(now=RECORDED_AT):
+        return farside.parse(farside_html(headers, reversed(rows)), now, Mock())
+
+    pending, latest, launch, gap, first = parse()
+    assert pending["status"] == "pending"
+    assert [r["total_usd_m"] for r in (first, gap, launch)] == [3, 1, 3]
+    assert latest["missing_funds"] == ["B", "NEW"]
+    assert parse(datetime(2026, 12, 12, 6, tzinfo=UTC))[1]["total_usd_m"] == 1
+    rows[3][2] = 0
+    assert parse()[1]["missing_funds"] == ["NEW"]
+    assert parse() == parse()
+    rows[3][4] = 0
+    assert parse()[1]["status"] == "final"
+    for invalid in ("-", 100):
+        rows[1][-1] = invalid
+        assert parse()[3]["status"] == "partial"
