@@ -26427,11 +26427,11 @@
     },
     {
       "date": "2026-12-15",
-      "fetched_utc": "2026-12-15T05:30:05.032784Z",
+      "fetched_utc": "2026-12-15T13:00:04.299230Z",
       "status": "provisional",
-      "total_circ_usd": 280817311680.59,
-      "usdc_circ_usd": 69592755761.32,
-      "usdt_circ_usd": 172259283290.26
+      "total_circ_usd": 280822812203.8,
+      "usdc_circ_usd": 69597253004.94,
+      "usdt_circ_usd": 172261007434.82
     }
   ],
   "schema_version": 1,
