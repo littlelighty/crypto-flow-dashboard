@@ -15393,6 +15393,27 @@
       "status": "final",
       "sum_check_diff": 0.0,
       "total_usd_m": -197.2
+    },
+    {
+      "by_fund": {
+        "ARKB": null,
+        "BITB": -3.3,
+        "BRRR": 0.0,
+        "BTC": 37.2,
+        "BTCO": 0.0,
+        "BTCW": 0.0,
+        "EZBC": 0.0,
+        "FBTC": -115.4,
+        "GBTC": -48.0,
+        "HODL": 0.0,
+        "IBIT": -153.9,
+        "MSBT": -5.6
+      },
+      "date": "2026-12-14",
+      "fetched_utc": "2026-12-15T05:30:04.197366Z",
+      "status": "partial",
+      "sum_check_diff": 0.0,
+      "total_usd_m": null
     }
   ],
   "schema_version": 1,
