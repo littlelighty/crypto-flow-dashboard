@@ -15410,14 +15410,31 @@
         "MSBT": -5.6
       },
       "date": "2026-12-14",
-      "fetched_utc": "2026-12-15T13:00:03.451298Z",
-      "missing_funds": [
-        "ARKB"
-      ],
-      "provisional_total_usd_m": -289.0,
-      "status": "partial",
+      "fetched_utc": "2026-12-16T13:57:22.701792Z",
+      "status": "final",
       "sum_check_diff": 0.0,
-      "total_usd_m": null
+      "total_usd_m": -289.0
+    },
+    {
+      "by_fund": {
+        "ARKB": null,
+        "BITB": 0.0,
+        "BRRR": 0.0,
+        "BTC": 0.0,
+        "BTCO": 0.0,
+        "BTCW": 0.0,
+        "EZBC": 0.0,
+        "FBTC": -111.4,
+        "GBTC": 0.0,
+        "HODL": 1.3,
+        "IBIT": -140.7,
+        "MSBT": 0.0
+      },
+      "date": "2026-12-15",
+      "fetched_utc": "2026-12-16T13:57:22.701792Z",
+      "status": "final",
+      "sum_check_diff": 0.0,
+      "total_usd_m": -250.8
     },
     {
       "by_fund": {
@@ -15434,8 +15451,8 @@
         "IBIT": null,
         "MSBT": null
       },
-      "date": "2026-12-15",
-      "fetched_utc": "2026-12-15T13:00:03.451298Z",
+      "date": "2026-12-16",
+      "fetched_utc": "2026-12-16T13:57:22.701792Z",
       "status": "pending",
       "sum_check_diff": null,
       "total_usd_m": null
