@@ -2436,6 +2436,42 @@
       "interval_h": 8,
       "rate": 5.956e-05,
       "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-17T08:00:00Z",
+      "interval_h": 8,
+      "rate": 7.039e-05,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-17T16:00:00Z",
+      "interval_h": 8,
+      "rate": 6.037e-05,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-18T00:00:00Z",
+      "interval_h": 8,
+      "rate": 3.652e-05,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-18T08:00:00Z",
+      "interval_h": 8,
+      "rate": -1.472e-05,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-18T16:00:00Z",
+      "interval_h": 8,
+      "rate": 6.071e-05,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-19T00:00:00Z",
+      "interval_h": 8,
+      "rate": 9.262e-05,
+      "source": "binance"
     }
   ],
   "schema_version": 1,

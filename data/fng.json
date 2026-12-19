@@ -952,6 +952,20 @@
       "fetched_utc": "2026-12-17T05:40:52.989783Z",
       "status": "final",
       "value": 8
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-18",
+      "fetched_utc": "2026-12-19T05:42:46.378104Z",
+      "status": "final",
+      "value": 10
+    },
+    {
+      "classification": "Extreme Fear",
+      "date": "2026-12-19",
+      "fetched_utc": "2026-12-19T05:42:46.378104Z",
+      "status": "final",
+      "value": 12
     }
   ],
   "schema_version": 1,
