@@ -8,14 +8,14 @@
   "freshness": {
     "expected_date": "2026-12-18",
     "failed": false,
-    "last_success_utc": "2026-12-19T05:43:02.628975Z",
+    "last_success_utc": "2026-12-19T12:51:50.055258Z",
     "latest_common_date": "2026-12-18",
     "nyse_closures": [
       "2026-12-25"
     ],
     "state": "fresh"
   },
-  "generated_utc": "2026-12-19T05:43:02.832033Z",
+  "generated_utc": "2026-12-19T12:51:50.272288Z",
   "kpis": {
     "basket_excess_30d": {
       "base_date": "2026-11-18",
@@ -65,34 +65,14 @@
   ],
   "notices": [
     {
-      "code": "macro_adj_rebased",
-      "label": "調整基準已更新",
-      "ticker": "ARES"
-    },
-    {
-      "code": "macro_adj_rebased",
-      "label": "調整基準已更新",
-      "ticker": "SPY"
-    },
-    {
       "code": "macro_event_unverified",
       "label": "配息或分割缺少可比的定稿資料",
       "ticker": "SPY"
     },
     {
-      "code": "macro_adj_rebased",
-      "label": "調整基準已更新",
-      "ticker": "HYG"
-    },
-    {
       "code": "macro_event_unverified",
       "label": "配息或分割缺少可比的定稿資料",
       "ticker": "HYG"
-    },
-    {
-      "code": "macro_adj_rebased",
-      "label": "調整基準已更新",
-      "ticker": "IEI"
     },
     {
       "code": "macro_event_unverified",
@@ -556,7 +536,7 @@
       "excess_30d_vs_spy": -0.020816,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:50.014317Z",
+      "last_success_utc": "2026-12-19T12:51:37.460151Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.021417,
@@ -568,7 +548,7 @@
       "excess_30d_vs_spy": -0.019832,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:51.586008Z",
+      "last_success_utc": "2026-12-19T12:51:39.040944Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.020432,
@@ -580,7 +560,7 @@
       "excess_30d_vs_spy": -0.006975,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:53.146806Z",
+      "last_success_utc": "2026-12-19T12:51:40.610262Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.007576,
@@ -592,7 +572,7 @@
       "excess_30d_vs_spy": 0.014201,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:54.716846Z",
+      "last_success_utc": "2026-12-19T12:51:42.180361Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": 0.013601,
@@ -604,7 +584,7 @@
       "excess_30d_vs_spy": -0.026178,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:56.290335Z",
+      "last_success_utc": "2026-12-19T12:51:43.749730Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.026778,
@@ -616,7 +596,7 @@
       "excess_30d_vs_spy": 0.0,
       "group": "benchmark",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:57.902805Z",
+      "last_success_utc": "2026-12-19T12:51:45.335662Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.000601,
@@ -628,7 +608,7 @@
       "excess_30d_vs_spy": -0.026163,
       "group": "benchmark",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:42:59.478968Z",
+      "last_success_utc": "2026-12-19T12:51:46.908347Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": -0.026764,
@@ -640,7 +620,7 @@
       "excess_30d_vs_spy": 0.003319,
       "group": "credit",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:43:01.051580Z",
+      "last_success_utc": "2026-12-19T12:51:48.479855Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": 0.002718,
@@ -652,7 +632,7 @@
       "excess_30d_vs_spy": 0.007225,
       "group": "credit",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-19T05:43:02.628975Z",
+      "last_success_utc": "2026-12-19T12:51:50.055258Z",
       "latest_date": "2026-12-18",
       "latest_status": "final",
       "return_30d": 0.006625,
@@ -923,7 +903,7 @@
           100.771,
           100.77,
           100.739,
-          100.695,
+          100.696,
           100.646,
           100.289,
           100.203,
@@ -1097,7 +1077,7 @@
           100.35,
           99.75,
           99.6,
-          99.5,
+          99.499,
           99.85,
           100.45,
           99.65,
@@ -1959,7 +1939,7 @@
           99.772,
           99.428,
           99.589,
-          99.516,
+          99.515,
           98.852,
           98.918,
           98.652,

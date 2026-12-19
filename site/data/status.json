@@ -1,92 +1,75 @@
 {
   "failed_sources": [],
-  "last_attempt_utc": "2026-12-19T05:42:49.902700Z",
+  "last_attempt_utc": "2026-12-19T12:51:37.335029Z",
   "macro_credit": {
     "budget_exhausted": false,
     "disabled": false,
     "error": null,
     "failed_tickers": [],
-    "last_attempt_utc": "2026-12-19T05:42:49.920813Z",
-    "last_success_utc": "2026-12-19T05:43:02.628975Z",
+    "last_attempt_utc": "2026-12-19T12:51:37.364038Z",
+    "last_success_utc": "2026-12-19T12:51:50.055258Z",
     "notices": [],
     "rate_limited": false,
     "skipped_tickers": [],
     "tickers": {
       "APO": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:56.290335Z",
+        "last_success_utc": "2026-12-19T12:51:43.749730Z",
         "warnings": []
       },
       "ARCC": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:51.586008Z",
+        "last_success_utc": "2026-12-19T12:51:39.040944Z",
         "warnings": []
       },
       "ARES": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:54.716846Z",
-        "warnings": [
-          {
-            "code": "macro_adj_rebased",
-            "factor": 0.9889714736645051
-          }
-        ]
+        "last_success_utc": "2026-12-19T12:51:42.180361Z",
+        "warnings": []
       },
       "BIZD": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:50.014317Z",
+        "last_success_utc": "2026-12-19T12:51:37.460151Z",
         "warnings": []
       },
       "HYG": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:43:01.051580Z",
+        "last_success_utc": "2026-12-19T12:51:48.479855Z",
         "warnings": [
           {
             "code": "macro_event_unverified",
             "date": "2025-12-19"
-          },
-          {
-            "code": "macro_adj_rebased",
-            "factor": 0.9944794271557256
           }
         ]
       },
       "IEI": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:43:02.628975Z",
+        "last_success_utc": "2026-12-19T12:51:50.055258Z",
         "warnings": [
           {
             "code": "macro_event_unverified",
             "date": "2025-12-19"
-          },
-          {
-            "code": "macro_adj_rebased",
-            "factor": 0.996667792726307
           }
         ]
       },
       "OWL": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:53.146806Z",
+        "last_success_utc": "2026-12-19T12:51:40.610262Z",
         "warnings": []
       },
       "SPY": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:57.902805Z",
+        "last_success_utc": "2026-12-19T12:51:45.335662Z",
         "warnings": [
           {
             "code": "macro_event_unverified",
             "date": "2025-12-19"
-          },
-          {
-            "code": "macro_adj_rebased",
-            "factor": 0.9967503010401331
           }
         ]
       },
       "XLF": {
         "error": null,
-        "last_success_utc": "2026-12-19T05:42:59.478968Z",
+        "last_success_utc": "2026-12-19T12:51:46.908347Z",
         "warnings": []
       }
     }
@@ -94,12 +77,12 @@
   "sources": {
     "btc_price": {
       "error": null,
-      "last_success_utc": "2026-12-19T05:42:48.124785Z",
+      "last_success_utc": "2026-12-19T12:51:35.634739Z",
       "warnings": []
     },
     "etf_flows": {
       "error": null,
-      "last_success_utc": "2026-12-19T05:42:43.632251Z",
+      "last_success_utc": "2026-12-19T12:51:31.509607Z",
       "warnings": [
         {
           "code": "closure_placeholder",
@@ -5988,77 +5971,22 @@
             "by_fund.ARKB",
             "by_fund.TBIT"
           ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-07",
-          "fields": [
-            "by_fund.ARKB",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-08",
-          "fields": [
-            "by_fund.ARKB",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-09",
-          "fields": [
-            "by_fund.ARKB",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-10",
-          "fields": [
-            "by_fund.ARKB",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-11",
-          "fields": [
-            "by_fund.ARKB",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-14",
-          "fields": [
-            "total_usd_m",
-            "by_fund.TBIT"
-          ]
-        },
-        {
-          "code": "final_revision",
-          "date": "2026-12-15",
-          "fields": [
-            "by_fund.TBIT"
-          ]
         }
       ]
     },
     "fng": {
       "error": null,
-      "last_success_utc": "2026-12-19T05:42:46.378104Z",
+      "last_success_utc": "2026-12-19T12:51:33.954178Z",
       "warnings": []
     },
     "funding": {
       "error": null,
-      "last_success_utc": "2026-12-19T05:42:48.126672Z",
+      "last_success_utc": "2026-12-19T12:51:35.640983Z",
       "warnings": []
     },
     "stablecoins": {
       "error": null,
-      "last_success_utc": "2026-12-19T05:42:44.576516Z",
+      "last_success_utc": "2026-12-19T12:51:32.582047Z",
       "warnings": [
         {
           "code": "anomaly",
