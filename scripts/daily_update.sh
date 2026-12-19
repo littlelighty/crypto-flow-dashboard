@@ -12,6 +12,34 @@ DAY="$(date +%F)" || exit 1
 exec >>"$LOG_DIR/$DAY.log" 2>&1
 cd -- "$ROOT" || exit 1
 
+# Self-heal: the box may be rebuilt and drop .venv (it is gitignored / rebuildable).
+# Recreate it in place (never build elsewhere and mv: venv shebangs hard-code the path).
+if [[ ! -x "$PY" ]]; then
+    printf '[%s] %s missing or not executable; rebuilding .venv\n' "$(date '+%F %T %Z')" "$PY"
+    REQ="$ROOT/requirements.lock"
+    [[ -f "$REQ" ]] || REQ="$ROOT/requirements.txt"
+    venv_ok=1
+    if [[ ! -f "$REQ" ]]; then
+        printf 'No requirements.lock or requirements.txt found; cannot rebuild .venv\n'
+        venv_ok=0
+    elif ! python3 -m venv "$ROOT/.venv"; then
+        printf 'python3 -m venv failed\n'
+        venv_ok=0
+    elif ! "$ROOT/.venv/bin/pip" install --no-cache-dir -r "$REQ"; then
+        printf 'pip install -r %s failed\n' "$REQ"
+        venv_ok=0
+    elif [[ ! -x "$PY" ]]; then
+        printf '%s still missing after rebuild\n' "$PY"
+        venv_ok=0
+    fi
+    if (( venv_ok == 0 )); then
+        rm -rf -- "$ROOT/.venv"
+        printf '[%s] .venv rebuild failed; removed incomplete .venv\n' "$(date '+%F %T %Z')"
+        exit 1
+    fi
+    printf '[%s] .venv rebuilt from %s\n' "$(date '+%F %T %Z')" "${REQ##*/}"
+fi
+
 exec 9>>"$LOG_DIR/daily_update.lock"
 if ! "$PY" -c '
 import sys
