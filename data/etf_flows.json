@@ -15498,6 +15498,29 @@
       "status": "final",
       "sum_check_diff": 0.0,
       "total_usd_m": 12.6
+    },
+    {
+      "by_fund": {
+        "BITB": 1.0,
+        "BRRR": 0.0,
+        "BTC": 8.7,
+        "BTCO": 0.0,
+        "BTCW": 0.0,
+        "EZBC": 0.0,
+        "FBTC": -100.8,
+        "GBTC": 0.0,
+        "HODL": 0.0,
+        "IBIT": -102.0,
+        "MSBT": 0.0,
+        "TBIT": -23.5
+      },
+      "date": "2026-12-21",
+      "fetched_utc": "2026-12-22T05:34:00.884297Z",
+      "missing_funds": [],
+      "provisional_total_usd_m": -216.6,
+      "status": "partial",
+      "sum_check_diff": 0.0,
+      "total_usd_m": null
     }
   ],
   "schema_version": 1,
