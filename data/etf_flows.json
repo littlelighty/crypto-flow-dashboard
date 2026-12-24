@@ -15557,11 +15557,30 @@
         "TBIT": -8.6
       },
       "date": "2026-12-23",
-      "fetched_utc": "2026-12-24T05:31:13.063905Z",
-      "missing_funds": [],
-      "provisional_total_usd_m": 19.8,
-      "status": "partial",
+      "fetched_utc": "2026-12-24T12:56:27.828075Z",
+      "status": "final",
       "sum_check_diff": 0.0,
+      "total_usd_m": 19.8
+    },
+    {
+      "by_fund": {
+        "BITB": null,
+        "BRRR": null,
+        "BTC": null,
+        "BTCO": null,
+        "BTCW": null,
+        "EZBC": null,
+        "FBTC": null,
+        "GBTC": null,
+        "HODL": null,
+        "IBIT": null,
+        "MSBT": null,
+        "TBIT": null
+      },
+      "date": "2026-12-24",
+      "fetched_utc": "2026-12-24T12:56:27.828075Z",
+      "status": "pending",
+      "sum_check_diff": null,
       "total_usd_m": null
     }
   ],
