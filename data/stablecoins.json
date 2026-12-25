@@ -26507,11 +26507,11 @@
     },
     {
       "date": "2026-12-25",
-      "fetched_utc": "2026-12-25T05:29:30.795859Z",
+      "fetched_utc": "2026-12-25T12:51:14.809448Z",
       "status": "provisional",
-      "total_circ_usd": 278797900568.31,
-      "usdc_circ_usd": 69190717420.44,
-      "usdt_circ_usd": 169546230269.63
+      "total_circ_usd": 278778470588.11,
+      "usdc_circ_usd": 69184490088.26,
+      "usdt_circ_usd": 169532658156.5
     }
   ],
   "schema_version": 1,

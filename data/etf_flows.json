@@ -15578,12 +15578,10 @@
         "TBIT": 0.0
       },
       "date": "2026-12-24",
-      "fetched_utc": "2026-12-25T05:29:29.879338Z",
-      "missing_funds": [],
-      "provisional_total_usd_m": 281.7,
-      "status": "partial",
+      "fetched_utc": "2026-12-25T12:51:13.564748Z",
+      "status": "final",
       "sum_check_diff": 0.0,
-      "total_usd_m": null
+      "total_usd_m": 281.7
     }
   ],
   "schema_version": 1,
