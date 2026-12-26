@@ -26515,11 +26515,11 @@
     },
     {
       "date": "2026-12-26",
-      "fetched_utc": "2026-12-26T05:33:40.671185Z",
+      "fetched_utc": "2026-12-26T12:54:38.125988Z",
       "status": "provisional",
-      "total_circ_usd": 278942537118.14,
-      "usdc_circ_usd": 69239558802.46,
-      "usdt_circ_usd": 169376660565.63
+      "total_circ_usd": 278934082606.23,
+      "usdc_circ_usd": 69249233958.56,
+      "usdt_circ_usd": 169358861866.31
     }
   ],
   "schema_version": 1,
