@@ -2586,6 +2586,18 @@
       "interval_h": 8,
       "rate": 0.0001,
       "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-25T16:00:00Z",
+      "interval_h": 8,
+      "rate": 0.0001,
+      "source": "binance"
+    },
+    {
+      "funding_time_utc": "2026-12-26T00:00:00Z",
+      "interval_h": 8,
+      "rate": 1.982e-05,
+      "source": "binance"
     }
   ],
   "schema_version": 1,

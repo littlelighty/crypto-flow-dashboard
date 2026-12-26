@@ -1003,9 +1003,16 @@
       "status": "final"
     },
     {
-      "close": 50308.78,
+      "close": 49907.12,
       "date": "2026-12-25",
       "open": 49212.94,
+      "source": "binance",
+      "status": "final"
+    },
+    {
+      "close": 48947.18,
+      "date": "2026-12-26",
+      "open": 49907.11,
       "source": "binance",
       "status": "provisional"
     }
