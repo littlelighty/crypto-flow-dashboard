@@ -15582,6 +15582,27 @@
       "status": "final",
       "sum_check_diff": 0.0,
       "total_usd_m": 281.7
+    },
+    {
+      "by_fund": {
+        "BITB": null,
+        "BRRR": null,
+        "BTC": null,
+        "BTCO": null,
+        "BTCW": null,
+        "EZBC": null,
+        "FBTC": null,
+        "GBTC": null,
+        "HODL": null,
+        "IBIT": null,
+        "MSBT": null,
+        "TBIT": null
+      },
+      "date": "2026-12-28",
+      "fetched_utc": "2026-12-28T12:50:39.260572Z",
+      "status": "pending",
+      "sum_check_diff": null,
+      "total_usd_m": null
     }
   ],
   "schema_version": 1,
