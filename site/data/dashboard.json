@@ -4,15 +4,15 @@
       "expected_date": null,
       "failed": false,
       "label": "BTC 價格",
-      "last_success_utc": "2026-12-27T12:46:34.219779Z",
-      "latest_observation": "2026-12-27",
+      "last_success_utc": "2026-12-28T05:32:02.398703Z",
+      "latest_observation": "2026-12-28",
       "state": "fresh"
     },
     "etf_flows": {
       "expected_date": "2026-12-24",
       "failed": false,
       "label": "BTC 現貨 ETF",
-      "last_success_utc": "2026-12-27T12:46:32.174687Z",
+      "last_success_utc": "2026-12-28T05:32:00.243472Z",
       "latest_observation": "2026-12-24",
       "state": "fresh"
     },
@@ -20,35 +20,35 @@
       "expected_date": null,
       "failed": false,
       "label": "恐懼貪婪指數",
-      "last_success_utc": "2026-12-27T12:46:33.735848Z",
-      "latest_observation": "2026-12-27",
+      "last_success_utc": "2026-12-28T05:32:01.624362Z",
+      "latest_observation": "2026-12-28",
       "state": "fresh"
     },
     "funding": {
       "expected_date": null,
       "failed": false,
       "label": "永續資金費率",
-      "last_success_utc": "2026-12-27T12:46:34.221498Z",
-      "latest_observation": "2026-12-27T08:00:00Z",
+      "last_success_utc": "2026-12-28T05:32:02.400972Z",
+      "latest_observation": "2026-12-28T00:00:00Z",
       "state": "fresh"
     },
     "stablecoins": {
       "expected_date": null,
       "failed": false,
       "label": "穩定幣流通量",
-      "last_success_utc": "2026-12-27T12:46:33.165972Z",
-      "latest_observation": "2026-12-27",
+      "last_success_utc": "2026-12-28T05:32:01.287201Z",
+      "latest_observation": "2026-12-28",
       "state": "fresh"
     }
   },
   "data_available": true,
   "errors": [],
-  "generated_utc": "2026-12-27T12:46:47.965808Z",
+  "generated_utc": "2026-12-28T05:32:15.774249Z",
   "kpis": {
     "btc_price": {
-      "close": 49827.5,
-      "date": "2026-12-27",
-      "open": 49346.4,
+      "close": 48300.01,
+      "date": "2026-12-28",
+      "open": 49282.2,
       "source": "binance",
       "status": "provisional"
     },
@@ -62,10 +62,10 @@
       "label": "雙通道淨流出",
       "neutral_threshold_usd_b": 0.5,
       "stablecoins": {
-        "baseline": "2026-11-26",
-        "end": "2026-12-26",
-        "start": "2026-11-27",
-        "value_usd_b": -4.472246717
+        "baseline": "2026-11-27",
+        "end": "2026-12-27",
+        "start": "2026-11-28",
+        "value_usd_b": -4.186959027
       },
       "state": "outflow"
     },
@@ -81,16 +81,16 @@
     },
     "fng": {
       "classification": "Extreme Fear",
-      "date": "2026-12-27",
-      "mean_30d": 9.9,
+      "date": "2026-12-28",
+      "mean_30d": 10.0,
       "status": "final",
-      "value": 16
+      "value": 13
     },
     "funding": {
-      "apr": 0.04673825,
-      "avg_apr_7d": 0.07107697142857143,
-      "daily_rate": 0.00012805,
-      "date": "2026-12-26",
+      "apr": 0.03721905,
+      "avg_apr_7d": 0.06767308571428571,
+      "daily_rate": 0.00010197,
+      "date": "2026-12-27",
       "settlements": 3,
       "source": "binance",
       "status": "final",
@@ -98,35 +98,35 @@
     },
     "stablecoins": {
       "anomaly": [],
-      "baseline_date": "2026-11-26",
+      "baseline_date": "2026-11-27",
       "circulation_usd_b": {
-        "fiat": 238.612357285,
-        "others": 40.328787808,
-        "total": 278.941145093,
-        "usdc": 69.241629619,
-        "usdt": 169.370727666
+        "fiat": 238.618863527,
+        "others": 40.461645954,
+        "total": 279.080509481,
+        "usdc": 69.276543448,
+        "usdt": 169.342320079
       },
       "daily_usd_m": {
-        "fiat": -106.362203,
-        "others": 234.318008,
-        "total": 127.955805,
-        "usdc": 45.389203,
-        "usdt": -151.751406
+        "fiat": 6.506242,
+        "others": 132.858146,
+        "total": 139.364388,
+        "usdc": 34.913829,
+        "usdt": -28.407587
       },
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "missing_30d_dates": {},
       "rolling_30d_usd_b": {
-        "fiat": -4.472246717,
-        "others": 2.073899665,
-        "total": -2.398347052,
-        "usdc": -0.130252859,
-        "usdt": -4.341993858
+        "fiat": -4.186959027,
+        "others": 2.214985327,
+        "total": -1.9719737,
+        "usdc": 0.070805817,
+        "usdt": -4.257764844
       },
       "status": "final",
-      "window_start": "2026-11-27"
+      "window_start": "2026-11-28"
     }
   },
-  "last_updated_utc": "2026-12-27T12:46:34.221498Z",
+  "last_updated_utc": "2026-12-28T05:32:02.400972Z",
   "methodology": [
     {
       "label": "ETF",
@@ -169,19 +169,12 @@
   ],
   "range": {
     "days": 90,
-    "end": "2026-12-27",
-    "start": "2026-09-29"
+    "end": "2026-12-28",
+    "start": "2026-09-30"
   },
   "schema_version": 1,
   "series": {
     "btc_price": [
-      {
-        "close": 83663.66,
-        "date": "2026-09-29",
-        "open": 83500.01,
-        "source": "binance",
-        "status": "final"
-      },
       {
         "close": 83623.6,
         "date": "2026-09-30",
@@ -799,24 +792,21 @@
         "status": "final"
       },
       {
-        "close": 49827.5,
+        "close": 49282.2,
         "date": "2026-12-27",
         "open": 49346.4,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 48300.01,
+        "date": "2026-12-28",
+        "open": 49282.2,
         "source": "binance",
         "status": "provisional"
       }
     ],
     "etf_flows": [
-      {
-        "calendar_known": true,
-        "daily_usd_m": 66.2,
-        "date": "2026-09-29",
-        "missing_dates": [],
-        "rolling_30d_usd_b": 3.0131,
-        "status": "final",
-        "trading_days": 21,
-        "window_start": "2026-08-31"
-      },
       {
         "calendar_known": true,
         "daily_usd_m": -148.7,
@@ -1706,16 +1696,19 @@
         "status": "closed",
         "trading_days": 19,
         "window_start": "2026-11-28"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-28",
+        "missing_dates": [],
+        "rolling_30d_usd_b": null,
+        "status": "pending",
+        "trading_days": 20,
+        "window_start": "2026-11-29"
       }
     ],
     "fng": [
-      {
-        "classification": "Greed",
-        "date": "2026-09-29",
-        "mean_30d": 67.03333333333333,
-        "status": "final",
-        "value": 73
-      },
       {
         "classification": "Greed",
         "date": "2026-09-30",
@@ -2338,19 +2331,16 @@
         "mean_30d": 9.9,
         "status": "final",
         "value": 16
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-28",
+        "mean_30d": 10.0,
+        "status": "final",
+        "value": 13
       }
     ],
     "funding": [
-      {
-        "apr": 0.04392045,
-        "avg_apr_7d": 0.022127342857142858,
-        "daily_rate": 0.00012033,
-        "date": "2026-09-29",
-        "settlements": 3,
-        "source": "binance",
-        "status": "final",
-        "valid_days_7d": 7
-      },
       {
         "apr": 0.05131535,
         "avg_apr_7d": 0.028081014285714287,
@@ -3232,46 +3222,27 @@
         "valid_days_7d": 7
       },
       {
-        "apr": null,
-        "avg_apr_7d": 0.07274875833333333,
-        "daily_rate": null,
+        "apr": 0.03721905,
+        "avg_apr_7d": 0.06767308571428571,
+        "daily_rate": 0.00010197,
         "date": "2026-12-27",
-        "settlements": 2,
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": null,
+        "avg_apr_7d": 0.07243181666666666,
+        "daily_rate": null,
+        "date": "2026-12-28",
+        "settlements": 1,
         "source": "binance",
         "status": "incomplete",
         "valid_days_7d": 6
       }
     ],
     "stablecoins": [
-      {
-        "anomaly": [],
-        "baseline_date": "2026-08-30",
-        "circulation_usd_b": {
-          "fiat": 258.652114925,
-          "others": 44.255115755,
-          "total": 302.90723068,
-          "usdc": 74.858223801,
-          "usdt": 183.793891124
-        },
-        "daily_usd_m": {
-          "fiat": -327.222344,
-          "others": -25.340576,
-          "total": -352.56292,
-          "usdc": -386.986248,
-          "usdt": 59.763904
-        },
-        "date": "2026-09-29",
-        "missing_30d_dates": {},
-        "rolling_30d_usd_b": {
-          "fiat": 1.229249652,
-          "others": 3.713498539,
-          "total": 4.942748191,
-          "usdc": 0.80333926,
-          "usdt": 0.425910392
-        },
-        "status": "final",
-        "window_start": "2026-08-31"
-      },
       {
         "anomaly": [],
         "baseline_date": "2026-08-31",
@@ -5834,30 +5805,59 @@
         "anomaly": [],
         "baseline_date": "2026-11-27",
         "circulation_usd_b": {
-          "fiat": 238.60684535503,
-          "others": 40.45796031886,
-          "total": 279.06480567389,
-          "usdc": 69.2780828294,
-          "usdt": 169.32876252563
+          "fiat": 238.618863527,
+          "others": 40.461645954,
+          "total": 279.080509481,
+          "usdc": 69.276543448,
+          "usdt": 169.342320079
         },
         "daily_usd_m": {
-          "fiat": -5.51192997,
-          "others": 129.17251086,
-          "total": 123.66058089,
-          "usdc": 36.4532104,
-          "usdt": -41.96514037
+          "fiat": 6.506242,
+          "others": 132.858146,
+          "total": 139.364388,
+          "usdc": 34.913829,
+          "usdt": -28.407587
         },
         "date": "2026-12-27",
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
-          "fiat": -4.19897719897,
-          "others": 2.21129969186,
-          "total": -1.98767750711,
-          "usdc": 0.0723451984,
-          "usdt": -4.27132239737
+          "fiat": -4.186959027,
+          "others": 2.214985327,
+          "total": -1.9719737,
+          "usdc": 0.070805817,
+          "usdt": -4.257764844
+        },
+        "status": "final",
+        "window_start": "2026-11-28"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-28",
+        "circulation_usd_b": {
+          "fiat": 238.64394628851,
+          "others": 40.46576987905,
+          "total": 279.10971616756,
+          "usdc": 69.32874121686,
+          "usdt": 169.31520507165
+        },
+        "daily_usd_m": {
+          "fiat": 25.08276151,
+          "others": 4.12392505,
+          "total": 29.20668656,
+          "usdc": 52.19776886,
+          "usdt": -27.11500735
+        },
+        "date": "2026-12-28",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.46142105349,
+          "others": 2.25382138605,
+          "total": -2.20759966744,
+          "usdc": -0.05044372714,
+          "usdt": -4.41097732635
         },
         "status": "provisional",
-        "window_start": "2026-11-28"
+        "window_start": "2026-11-29"
       }
     ]
   },
