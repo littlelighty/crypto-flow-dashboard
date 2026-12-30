@@ -8,7 +8,7 @@
   "freshness": {
     "expected_date": "2026-12-29",
     "failed": false,
-    "last_success_utc": "2026-12-30T05:33:30.893725Z",
+    "last_success_utc": "2026-12-30T12:54:07.108275Z",
     "latest_common_date": "2026-12-29",
     "nyse_closures": [
       "2026-12-25",
@@ -16,7 +16,7 @@
     ],
     "state": "fresh"
   },
-  "generated_utc": "2026-12-30T05:33:31.119582Z",
+  "generated_utc": "2026-12-30T12:54:07.299977Z",
   "kpis": {
     "basket_excess_30d": {
       "base_date": "2026-11-27",
@@ -65,11 +65,6 @@
     }
   ],
   "notices": [
-    {
-      "code": "macro_adj_rebased",
-      "label": "調整基準已更新",
-      "ticker": "BIZD"
-    },
     {
       "code": "macro_event_unverified",
       "label": "配息或分割缺少可比的定稿資料",
@@ -520,7 +515,7 @@
       "excess_30d_vs_spy": -0.036203,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:18.260798Z",
+      "last_success_utc": "2026-12-30T12:53:54.381172Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.021992,
@@ -532,7 +527,7 @@
       "excess_30d_vs_spy": -0.033832,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:19.836462Z",
+      "last_success_utc": "2026-12-30T12:53:56.069811Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.019621,
@@ -544,7 +539,7 @@
       "excess_30d_vs_spy": 0.003932,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:21.406939Z",
+      "last_success_utc": "2026-12-30T12:53:57.642485Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": 0.018143,
@@ -556,7 +551,7 @@
       "excess_30d_vs_spy": -0.04248,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:22.975332Z",
+      "last_success_utc": "2026-12-30T12:53:59.215092Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.028269,
@@ -568,7 +563,7 @@
       "excess_30d_vs_spy": -0.064712,
       "group": "shadow",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:24.547484Z",
+      "last_success_utc": "2026-12-30T12:54:00.783183Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.0505,
@@ -580,7 +575,7 @@
       "excess_30d_vs_spy": 0.0,
       "group": "benchmark",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:26.126805Z",
+      "last_success_utc": "2026-12-30T12:54:02.370075Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": 0.014211,
@@ -592,7 +587,7 @@
       "excess_30d_vs_spy": -0.031217,
       "group": "benchmark",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:27.739240Z",
+      "last_success_utc": "2026-12-30T12:54:03.949374Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.017006,
@@ -604,7 +599,7 @@
       "excess_30d_vs_spy": -0.007803,
       "group": "credit",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:29.317784Z",
+      "last_success_utc": "2026-12-30T12:54:05.522868Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": 0.006408,
@@ -616,7 +611,7 @@
       "excess_30d_vs_spy": -0.016763,
       "group": "credit",
       "has_partial_bar": false,
-      "last_success_utc": "2026-12-30T05:33:30.893725Z",
+      "last_success_utc": "2026-12-30T12:54:07.108275Z",
       "latest_date": "2026-12-29",
       "latest_status": "final",
       "return_30d": -0.002552,
@@ -1401,7 +1396,7 @@
           98.218,
           98.438,
           98.334,
-          98.322
+          98.321
         ],
         "IEI": [
           100.0,
@@ -2660,7 +2655,7 @@
           100.615,
           100.34,
           100.209,
-          100.235,
+          100.236,
           100.079,
           99.817,
           100.065,
