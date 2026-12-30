@@ -4,15 +4,15 @@
       "expected_date": null,
       "failed": false,
       "label": "BTC 價格",
-      "last_success_utc": "2026-12-29T12:49:48.269890Z",
-      "latest_observation": "2026-12-29",
+      "last_success_utc": "2026-12-30T05:33:17.479606Z",
+      "latest_observation": "2026-12-30",
       "state": "fresh"
     },
     "etf_flows": {
       "expected_date": "2026-12-28",
       "failed": false,
       "label": "BTC 現貨 ETF",
-      "last_success_utc": "2026-12-29T12:49:46.283803Z",
+      "last_success_utc": "2026-12-30T05:33:15.747846Z",
       "latest_observation": "2026-12-28",
       "state": "fresh"
     },
@@ -20,35 +20,35 @@
       "expected_date": null,
       "failed": false,
       "label": "恐懼貪婪指數",
-      "last_success_utc": "2026-12-29T12:49:47.546411Z",
-      "latest_observation": "2026-12-29",
+      "last_success_utc": "2026-12-30T05:33:17.120143Z",
+      "latest_observation": "2026-12-30",
       "state": "fresh"
     },
     "funding": {
       "expected_date": null,
       "failed": false,
       "label": "永續資金費率",
-      "last_success_utc": "2026-12-29T12:49:48.271694Z",
-      "latest_observation": "2026-12-29T08:00:00Z",
+      "last_success_utc": "2026-12-30T05:33:17.481691Z",
+      "latest_observation": "2026-12-30T00:00:00Z",
       "state": "fresh"
     },
     "stablecoins": {
       "expected_date": null,
       "failed": false,
       "label": "穩定幣流通量",
-      "last_success_utc": "2026-12-29T12:49:47.240028Z",
-      "latest_observation": "2026-12-29",
+      "last_success_utc": "2026-12-30T05:33:16.850125Z",
+      "latest_observation": "2026-12-30",
       "state": "fresh"
     }
   },
   "data_available": true,
   "errors": [],
-  "generated_utc": "2026-12-29T12:50:01.736019Z",
+  "generated_utc": "2026-12-30T05:33:31.119582Z",
   "kpis": {
     "btc_price": {
-      "close": 48389.3,
-      "date": "2026-12-29",
-      "open": 49024.36,
+      "close": 48593.78,
+      "date": "2026-12-30",
+      "open": 48074.97,
       "source": "binance",
       "status": "provisional"
     },
@@ -62,35 +62,38 @@
       "label": "雙通道淨流出",
       "neutral_threshold_usd_b": 0.5,
       "stablecoins": {
-        "baseline": "2026-11-28",
-        "end": "2026-12-28",
-        "start": "2026-11-29",
-        "value_usd_b": -4.47807337
+        "baseline": "2026-11-29",
+        "end": "2026-12-29",
+        "start": "2026-11-30",
+        "value_usd_b": -4.731466572
       },
       "state": "outflow"
     },
     "etf_flows": {
       "calendar_known": true,
-      "daily_usd_m": 147.8,
-      "date": "2026-12-28",
+      "daily_usd_m": null,
+      "date": "2026-12-29",
       "missing_dates": [],
-      "rolling_30d_usd_b": -1.9747,
-      "status": "final",
-      "trading_days": 20,
-      "window_start": "2026-11-29"
+      "missing_funds": [],
+      "provisional_total_usd_m": -12.7,
+      "rolling_30d_includes_provisional": true,
+      "rolling_30d_usd_b": -1.9874,
+      "status": "partial",
+      "trading_days": 21,
+      "window_start": "2026-11-30"
     },
     "fng": {
       "classification": "Extreme Fear",
-      "date": "2026-12-29",
-      "mean_30d": 10.033333333333333,
+      "date": "2026-12-30",
+      "mean_30d": 9.733333333333333,
       "status": "final",
-      "value": 12
+      "value": 10
     },
     "funding": {
-      "apr": 0.03385375,
-      "avg_apr_7d": 0.06692066428571429,
-      "daily_rate": 9.275e-05,
-      "date": "2026-12-28",
+      "apr": 0.06278,
+      "avg_apr_7d": 0.07032924285714286,
+      "daily_rate": 0.000172,
+      "date": "2026-12-29",
       "settlements": 3,
       "source": "binance",
       "status": "final",
@@ -98,35 +101,35 @@
     },
     "stablecoins": {
       "anomaly": [],
-      "baseline_date": "2026-11-28",
+      "baseline_date": "2026-11-29",
       "circulation_usd_b": {
-        "fiat": 238.627293972,
-        "others": 40.47062275,
-        "total": 279.097916722,
-        "usdc": 69.327341148,
-        "usdt": 169.299952824
+        "fiat": 238.306433565,
+        "others": 40.440419905,
+        "total": 278.74685347,
+        "usdc": 69.164536676,
+        "usdt": 169.141896889
       },
       "daily_usd_m": {
-        "fiat": 8.430445,
-        "others": 8.976796,
-        "total": 17.407241,
-        "usdc": 50.7977,
-        "usdt": -42.367255
+        "fiat": -320.860407,
+        "others": -28.268539,
+        "total": -349.128946,
+        "usdc": -162.804472,
+        "usdt": -158.055935
       },
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "missing_30d_dates": {},
       "rolling_30d_usd_b": {
-        "fiat": -4.47807337,
-        "others": 2.258674257,
-        "total": -2.219399113,
-        "usdc": -0.051843796,
-        "usdt": -4.426229574
+        "fiat": -4.731466572,
+        "others": 2.728651081,
+        "total": -2.002815491,
+        "usdc": -0.390435819,
+        "usdt": -4.341030753
       },
       "status": "final",
-      "window_start": "2026-11-29"
+      "window_start": "2026-11-30"
     }
   },
-  "last_updated_utc": "2026-12-29T12:49:48.271694Z",
+  "last_updated_utc": "2026-12-30T05:33:17.481691Z",
   "methodology": [
     {
       "label": "ETF",
@@ -169,19 +172,12 @@
   ],
   "range": {
     "days": 90,
-    "end": "2026-12-29",
-    "start": "2026-10-01"
+    "end": "2026-12-30",
+    "start": "2026-10-02"
   },
   "schema_version": 1,
   "series": {
     "btc_price": [
-      {
-        "close": 84880.05,
-        "date": "2026-10-01",
-        "open": 83623.59,
-        "source": "binance",
-        "status": "final"
-      },
       {
         "close": 84518.01,
         "date": "2026-10-02",
@@ -799,24 +795,21 @@
         "status": "final"
       },
       {
-        "close": 48389.3,
+        "close": 48074.98,
         "date": "2026-12-29",
         "open": 49024.36,
+        "source": "binance",
+        "status": "final"
+      },
+      {
+        "close": 48593.78,
+        "date": "2026-12-30",
+        "open": 48074.97,
         "source": "binance",
         "status": "provisional"
       }
     ],
     "etf_flows": [
-      {
-        "calendar_known": true,
-        "daily_usd_m": 102.7,
-        "date": "2026-10-01",
-        "missing_dates": [],
-        "rolling_30d_usd_b": 2.9869,
-        "status": "final",
-        "trading_days": 21,
-        "window_start": "2026-09-02"
-      },
       {
         "calendar_known": true,
         "daily_usd_m": 189.9,
@@ -1702,20 +1695,26 @@
         "daily_usd_m": null,
         "date": "2026-12-29",
         "missing_dates": [],
+        "missing_funds": [],
+        "provisional_total_usd_m": -12.7,
+        "rolling_30d_includes_provisional": true,
+        "rolling_30d_usd_b": -1.9874,
+        "status": "partial",
+        "trading_days": 21,
+        "window_start": "2026-11-30"
+      },
+      {
+        "calendar_known": true,
+        "daily_usd_m": null,
+        "date": "2026-12-30",
+        "missing_dates": [],
         "rolling_30d_usd_b": null,
         "status": "pending",
         "trading_days": 21,
-        "window_start": "2026-11-30"
+        "window_start": "2026-12-01"
       }
     ],
     "fng": [
-      {
-        "classification": "Greed",
-        "date": "2026-10-01",
-        "mean_30d": 67.5,
-        "status": "final",
-        "value": 74
-      },
       {
         "classification": "Greed",
         "date": "2026-10-02",
@@ -2338,19 +2337,16 @@
         "mean_30d": 10.033333333333333,
         "status": "final",
         "value": 12
+      },
+      {
+        "classification": "Extreme Fear",
+        "date": "2026-12-30",
+        "mean_30d": 9.733333333333333,
+        "status": "final",
+        "value": 10
       }
     ],
     "funding": [
-      {
-        "apr": 0.07128085,
-        "avg_apr_7d": 0.034952921428571426,
-        "daily_rate": 0.00019529,
-        "date": "2026-10-01",
-        "settlements": 3,
-        "source": "binance",
-        "status": "final",
-        "valid_days_7d": 7
-      },
       {
         "apr": 0.05076055,
         "avg_apr_7d": 0.04056088571428571,
@@ -3232,46 +3228,27 @@
         "valid_days_7d": 7
       },
       {
-        "apr": null,
-        "avg_apr_7d": 0.07158745,
-        "daily_rate": null,
+        "apr": 0.06278,
+        "avg_apr_7d": 0.07032924285714286,
+        "daily_rate": 0.000172,
         "date": "2026-12-29",
-        "settlements": 2,
+        "settlements": 3,
+        "source": "binance",
+        "status": "final",
+        "valid_days_7d": 7
+      },
+      {
+        "apr": null,
+        "avg_apr_7d": 0.06380078333333333,
+        "daily_rate": null,
+        "date": "2026-12-30",
+        "settlements": 1,
         "source": "binance",
         "status": "incomplete",
         "valid_days_7d": 6
       }
     ],
     "stablecoins": [
-      {
-        "anomaly": [],
-        "baseline_date": "2026-09-01",
-        "circulation_usd_b": {
-          "fiat": 257.940204587,
-          "others": 44.403315495,
-          "total": 302.343520082,
-          "usdc": 74.142945613,
-          "usdt": 183.797258974
-        },
-        "daily_usd_m": {
-          "fiat": -401.454075,
-          "others": -82.781164,
-          "total": -484.235239,
-          "usdc": -433.480231,
-          "usdt": 32.026156
-        },
-        "date": "2026-10-01",
-        "missing_30d_dates": {},
-        "rolling_30d_usd_b": {
-          "fiat": 0.969216485,
-          "others": 3.329175813,
-          "total": 4.298392298,
-          "usdc": 0.450996766,
-          "usdt": 0.518219719
-        },
-        "status": "final",
-        "window_start": "2026-09-02"
-      },
       {
         "anomaly": [],
         "baseline_date": "2026-09-02",
@@ -5487,15 +5464,15 @@
         "baseline_date": "2026-11-17",
         "circulation_usd_b": {
           "fiat": 240.669919848,
-          "others": 39.214717862,
-          "total": 279.88463771,
+          "others": 39.212783557,
+          "total": 279.882703405,
           "usdc": 69.18880436,
           "usdt": 171.481115488
         },
         "daily_usd_m": {
           "fiat": -594.245896,
-          "others": -17.488205,
-          "total": -611.734101,
+          "others": -19.42251,
+          "total": -613.668406,
           "usdc": 149.910623,
           "usdt": -744.156519
         },
@@ -5503,8 +5480,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.019744497,
-          "others": -1.688517991,
-          "total": -5.708262488,
+          "others": -1.690452296,
+          "total": -5.710196793,
           "usdc": -0.261202246,
           "usdt": -3.758542251
         },
@@ -5516,8 +5493,8 @@
         "baseline_date": "2026-11-18",
         "circulation_usd_b": {
           "fiat": 240.758963514,
-          "others": 39.371881022,
-          "total": 280.130844536,
+          "others": 39.369946717,
+          "total": 280.128910231,
           "usdc": 69.257555294,
           "usdt": 171.50140822
         },
@@ -5532,8 +5509,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -3.734382898,
-          "others": -1.534479485,
-          "total": -5.268862383,
+          "others": -1.53641379,
+          "total": -5.270796688,
           "usdc": -0.068429274,
           "usdt": -3.665953624
         },
@@ -5545,8 +5522,8 @@
         "baseline_date": "2026-11-19",
         "circulation_usd_b": {
           "fiat": 239.316569973,
-          "others": 39.462017949,
-          "total": 278.778587922,
+          "others": 39.460083644,
+          "total": 278.776653617,
           "usdc": 69.291645752,
           "usdt": 170.024924221
         },
@@ -5561,8 +5538,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.285004382,
-          "others": -1.323390975,
-          "total": -5.608395357,
+          "others": -1.32532528,
+          "total": -5.610329662,
           "usdc": 0.71272182,
           "usdt": -4.997726202
         },
@@ -5574,8 +5551,8 @@
         "baseline_date": "2026-11-20",
         "circulation_usd_b": {
           "fiat": 239.317763518,
-          "others": 39.68313785,
-          "total": 279.000901368,
+          "others": 39.681203545,
+          "total": 278.998967063,
           "usdc": 69.310242558,
           "usdt": 170.00752096
         },
@@ -5590,8 +5567,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.377138747,
-          "others": 0.80954825,
-          "total": -3.567590497,
+          "others": 0.807613945,
+          "total": -3.569524802,
           "usdc": 0.497421778,
           "usdt": -4.874560525
         },
@@ -5603,8 +5580,8 @@
         "baseline_date": "2026-11-21",
         "circulation_usd_b": {
           "fiat": 239.266251632,
-          "others": 39.806608811,
-          "total": 279.072860443,
+          "others": 39.804674506,
+          "total": 279.070926138,
           "usdc": 69.301266156,
           "usdt": 169.964985476
         },
@@ -5619,8 +5596,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -3.863395161,
-          "others": 1.286216467,
-          "total": -2.577178694,
+          "others": 1.284282162,
+          "total": -2.579112999,
           "usdc": 0.60574353,
           "usdt": -4.469138691
         },
@@ -5632,8 +5609,8 @@
         "baseline_date": "2026-11-22",
         "circulation_usd_b": {
           "fiat": 238.997035556,
-          "others": 39.889522463,
-          "total": 278.886558019,
+          "others": 39.887588158,
+          "total": 278.884623714,
           "usdc": 69.039853063,
           "usdt": 169.957182493
         },
@@ -5648,8 +5625,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.237124741,
-          "others": 1.494970481,
-          "total": -2.74215426,
+          "others": 1.493036176,
+          "total": -2.744088565,
           "usdc": 0.31630036,
           "usdt": -4.553425101
         },
@@ -5661,15 +5638,15 @@
         "baseline_date": "2026-11-23",
         "circulation_usd_b": {
           "fiat": 238.681863519,
-          "others": 39.831025745,
-          "total": 278.512889264,
+          "others": 39.829091439,
+          "total": 278.510954958,
           "usdc": 68.971835971,
           "usdt": 169.710027548
         },
         "daily_usd_m": {
           "fiat": -315.172037,
-          "others": -58.496718,
-          "total": -373.668755,
+          "others": -58.496719,
+          "total": -373.668756,
           "usdc": -68.017092,
           "usdt": -247.154945
         },
@@ -5677,8 +5654,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.593997872,
-          "others": 1.238022735,
-          "total": -3.355975137,
+          "others": 1.236088429,
+          "total": -3.357909443,
           "usdc": 0.294039322,
           "usdt": -4.888037194
         },
@@ -5690,8 +5667,8 @@
         "baseline_date": "2026-11-24",
         "circulation_usd_b": {
           "fiat": 238.192887718,
-          "others": 40.058451261,
-          "total": 278.251338979,
+          "others": 40.056516955,
+          "total": 278.249404673,
           "usdc": 68.646419229,
           "usdt": 169.546468489
         },
@@ -5706,8 +5683,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -5.820766674,
-          "others": 1.713522554,
-          "total": -4.10724412,
+          "others": 1.711588248,
+          "total": -4.109178426,
           "usdc": -0.721379231,
           "usdt": -5.099387443
         },
@@ -5719,15 +5696,15 @@
         "baseline_date": "2026-11-25",
         "circulation_usd_b": {
           "fiat": 238.718719488,
-          "others": 40.0944698,
-          "total": 278.813189288,
+          "others": 40.092535495,
+          "total": 278.811254983,
           "usdc": 69.196240416,
           "usdt": 169.522479072
         },
         "daily_usd_m": {
           "fiat": 525.83177,
-          "others": 36.018539,
-          "total": 561.850309,
+          "others": 36.01854,
+          "total": 561.85031,
           "usdc": 549.821187,
           "usdt": -23.989417
         },
@@ -5735,8 +5712,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.504208333,
-          "others": 1.723143974,
-          "total": -2.781064359,
+          "others": 1.721209669,
+          "total": -2.782998664,
           "usdc": 0.162778695,
           "usdt": -4.666987028
         },
@@ -5748,15 +5725,15 @@
         "baseline_date": "2026-11-26",
         "circulation_usd_b": {
           "fiat": 238.612357285,
-          "others": 40.328787808,
-          "total": 278.941145093,
+          "others": 40.326853502,
+          "total": 278.939210787,
           "usdc": 69.241629619,
           "usdt": 169.370727666
         },
         "daily_usd_m": {
           "fiat": -106.362203,
-          "others": 234.318008,
-          "total": 127.955805,
+          "others": 234.318007,
+          "total": 127.955804,
           "usdc": 45.389203,
           "usdt": -151.751406
         },
@@ -5764,8 +5741,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.472246717,
-          "others": 2.073899665,
-          "total": -2.398347052,
+          "others": 2.071965359,
+          "total": -2.400281358,
           "usdc": -0.130252859,
           "usdt": -4.341993858
         },
@@ -5777,8 +5754,8 @@
         "baseline_date": "2026-11-27",
         "circulation_usd_b": {
           "fiat": 238.618863527,
-          "others": 40.461645954,
-          "total": 279.080509481,
+          "others": 40.459711648,
+          "total": 279.078575175,
           "usdc": 69.276543448,
           "usdt": 169.342320079
         },
@@ -5793,8 +5770,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.186959027,
-          "others": 2.214985327,
-          "total": -1.9719737,
+          "others": 2.213051021,
+          "total": -1.973908006,
           "usdc": 0.070805817,
           "usdt": -4.257764844
         },
@@ -5806,8 +5783,8 @@
         "baseline_date": "2026-11-28",
         "circulation_usd_b": {
           "fiat": 238.627293972,
-          "others": 40.47062275,
-          "total": 279.097916722,
+          "others": 40.468688444,
+          "total": 279.095982416,
           "usdc": 69.327341148,
           "usdt": 169.299952824
         },
@@ -5822,8 +5799,8 @@
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
           "fiat": -4.47807337,
-          "others": 2.258674257,
-          "total": -2.219399113,
+          "others": 2.256739951,
+          "total": -2.221333419,
           "usdc": -0.051843796,
           "usdt": -4.426229574
         },
@@ -5834,30 +5811,59 @@
         "anomaly": [],
         "baseline_date": "2026-11-29",
         "circulation_usd_b": {
-          "fiat": 238.29287848262,
-          "others": 40.44030099507,
-          "total": 278.73317947769,
-          "usdc": 69.1645263548,
-          "usdt": 169.12835212782
+          "fiat": 238.306433565,
+          "others": 40.440419905,
+          "total": 278.74685347,
+          "usdc": 69.164536676,
+          "usdt": 169.141896889
         },
         "daily_usd_m": {
-          "fiat": -334.41548938,
-          "others": -30.32175493,
-          "total": -364.73724431,
-          "usdc": -162.8147932,
-          "usdt": -171.60069618
+          "fiat": -320.860407,
+          "others": -28.268539,
+          "total": -349.128946,
+          "usdc": -162.804472,
+          "usdt": -158.055935
         },
         "date": "2026-12-29",
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
-          "fiat": -4.74502165438,
-          "others": 2.72853217107,
-          "total": -2.01648948331,
-          "usdc": -0.3904461402,
-          "usdt": -4.35457551418
+          "fiat": -4.731466572,
+          "others": 2.728651081,
+          "total": -2.002815491,
+          "usdc": -0.390435819,
+          "usdt": -4.341030753
+        },
+        "status": "final",
+        "window_start": "2026-11-30"
+      },
+      {
+        "anomaly": [],
+        "baseline_date": "2026-11-30",
+        "circulation_usd_b": {
+          "fiat": 238.29085016326,
+          "others": 40.38689075514,
+          "total": 278.6777409184,
+          "usdc": 69.08771930685,
+          "usdt": 169.20313085641
+        },
+        "daily_usd_m": {
+          "fiat": -15.58340174,
+          "others": -53.52914986,
+          "total": -69.1125516,
+          "usdc": -76.81736915,
+          "usdt": 61.23396741
+        },
+        "date": "2026-12-30",
+        "missing_30d_dates": {},
+        "rolling_30d_usd_b": {
+          "fiat": -4.53492923874,
+          "others": 2.81827003814,
+          "total": -1.7166592006,
+          "usdc": -0.27944583615,
+          "usdt": -4.25548340259
         },
         "status": "provisional",
-        "window_start": "2026-11-30"
+        "window_start": "2026-12-01"
       }
     ]
   },
