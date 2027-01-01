@@ -15648,32 +15648,25 @@
     },
     {
       "by_fund": {
-        "BITB": null,
+        "BITB": 0.0,
         "BRRR": null,
         "BTC": 0.0,
-        "BTCO": null,
-        "BTCW": null,
-        "EZBC": null,
-        "FBTC": null,
+        "BTCO": 0.0,
+        "BTCW": 0.0,
+        "EZBC": 0.0,
+        "FBTC": -25.7,
         "GBTC": 0.0,
-        "HODL": null,
-        "IBIT": null,
+        "HODL": 0.0,
+        "IBIT": -6.7,
         "MSBT": 0.0,
         "TBIT": 0.0
       },
       "date": "2026-12-31",
-      "fetched_utc": "2027-01-01T05:28:48.241191Z",
+      "fetched_utc": "2027-01-01T12:56:38.667102Z",
       "missing_funds": [
-        "BITB",
-        "BRRR",
-        "BTCO",
-        "BTCW",
-        "EZBC",
-        "FBTC",
-        "HODL",
-        "IBIT"
+        "BRRR"
       ],
-      "provisional_total_usd_m": 0.0,
+      "provisional_total_usd_m": -32.4,
       "status": "partial",
       "sum_check_diff": 0.0,
       "total_usd_m": null

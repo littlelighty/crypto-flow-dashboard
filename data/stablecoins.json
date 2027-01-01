@@ -26563,11 +26563,11 @@
     },
     {
       "date": "2027-01-01",
-      "fetched_utc": "2027-01-01T05:28:49.164072Z",
+      "fetched_utc": "2027-01-01T12:56:39.641689Z",
       "status": "provisional",
-      "total_circ_usd": 278123229768.21,
-      "usdc_circ_usd": 68835999320.98,
-      "usdt_circ_usd": 169063439892.07
+      "total_circ_usd": 278132553886.83,
+      "usdc_circ_usd": 68835319610.81,
+      "usdt_circ_usd": 169073596495.79
     }
   ],
   "schema_version": 1,

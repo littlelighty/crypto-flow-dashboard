@@ -4,23 +4,23 @@
       "expected_date": null,
       "failed": false,
       "label": "BTC 價格",
-      "last_success_utc": "2027-01-01T05:28:50.166784Z",
+      "last_success_utc": "2027-01-01T12:56:40.363670Z",
       "latest_observation": "2027-01-01",
       "state": "fresh"
     },
     "etf_flows": {
-      "expected_date": "2026-12-30",
+      "expected_date": "2026-12-31",
       "failed": false,
       "label": "BTC 現貨 ETF",
-      "last_success_utc": "2027-01-01T05:28:48.241191Z",
+      "last_success_utc": "2027-01-01T12:56:38.667102Z",
       "latest_observation": "2026-12-30",
-      "state": "fresh"
+      "state": "delayed"
     },
     "fng": {
       "expected_date": null,
       "failed": false,
       "label": "恐懼貪婪指數",
-      "last_success_utc": "2027-01-01T05:28:49.803903Z",
+      "last_success_utc": "2027-01-01T12:56:40.038680Z",
       "latest_observation": "2027-01-01",
       "state": "fresh"
     },
@@ -28,25 +28,25 @@
       "expected_date": null,
       "failed": false,
       "label": "永續資金費率",
-      "last_success_utc": "2027-01-01T05:28:50.169292Z",
-      "latest_observation": "2027-01-01T00:00:00Z",
+      "last_success_utc": "2027-01-01T12:56:40.365638Z",
+      "latest_observation": "2027-01-01T08:00:00Z",
       "state": "fresh"
     },
     "stablecoins": {
       "expected_date": null,
       "failed": false,
       "label": "穩定幣流通量",
-      "last_success_utc": "2027-01-01T05:28:49.286834Z",
+      "last_success_utc": "2027-01-01T12:56:39.768265Z",
       "latest_observation": "2027-01-01",
       "state": "fresh"
     }
   },
   "data_available": true,
   "errors": [],
-  "generated_utc": "2027-01-01T05:29:03.428219Z",
+  "generated_utc": "2027-01-01T12:56:53.700698Z",
   "kpis": {
     "btc_price": {
-      "close": 49175.54,
+      "close": 49356.43,
       "date": "2027-01-01",
       "open": 49382.95,
       "source": "binance",
@@ -75,18 +75,11 @@
       "date": "2026-12-31",
       "missing_dates": [],
       "missing_funds": [
-        "BITB",
-        "BRRR",
-        "BTCO",
-        "BTCW",
-        "EZBC",
-        "FBTC",
-        "HODL",
-        "IBIT"
+        "BRRR"
       ],
-      "provisional_total_usd_m": 0.0,
+      "provisional_total_usd_m": -32.4,
       "rolling_30d_includes_provisional": true,
-      "rolling_30d_usd_b": -1.1963,
+      "rolling_30d_usd_b": -1.2287,
       "status": "partial",
       "trading_days": 21,
       "window_start": "2026-12-02"
@@ -138,7 +131,7 @@
       "window_start": "2026-12-02"
     }
   },
-  "last_updated_utc": "2027-01-01T05:28:50.169292Z",
+  "last_updated_utc": "2027-01-01T12:56:40.365638Z",
   "methodology": [
     {
       "label": "ETF",
@@ -811,7 +804,7 @@
         "status": "final"
       },
       {
-        "close": 49175.54,
+        "close": 49356.43,
         "date": "2027-01-01",
         "open": 49382.95,
         "source": "binance",
@@ -1705,18 +1698,11 @@
         "date": "2026-12-31",
         "missing_dates": [],
         "missing_funds": [
-          "BITB",
-          "BRRR",
-          "BTCO",
-          "BTCW",
-          "EZBC",
-          "FBTC",
-          "HODL",
-          "IBIT"
+          "BRRR"
         ],
-        "provisional_total_usd_m": 0.0,
+        "provisional_total_usd_m": -32.4,
         "rolling_30d_includes_provisional": true,
-        "rolling_30d_usd_b": -1.1963,
+        "rolling_30d_usd_b": -1.2287,
         "status": "partial",
         "trading_days": 21,
         "window_start": "2026-12-02"
@@ -1727,7 +1713,7 @@
         "date": "2027-01-01",
         "missing_dates": [],
         "rolling_30d_includes_provisional": true,
-        "rolling_30d_usd_b": -1.3865,
+        "rolling_30d_usd_b": -1.4189,
         "status": "closed",
         "trading_days": 20,
         "window_start": "2026-12-03"
@@ -3261,7 +3247,7 @@
         "avg_apr_7d": 0.061820658333333334,
         "daily_rate": null,
         "date": "2027-01-01",
-        "settlements": 1,
+        "settlements": 2,
         "source": "binance",
         "status": "incomplete",
         "valid_days_7d": 6
@@ -5859,27 +5845,27 @@
         "anomaly": [],
         "baseline_date": "2026-12-02",
         "circulation_usd_b": {
-          "fiat": 237.89943921305,
-          "others": 40.22379055516,
-          "total": 278.12322976821,
-          "usdc": 68.83599932098,
-          "usdt": 169.06343989207
+          "fiat": 237.9089161066,
+          "others": 40.22363778023,
+          "total": 278.13255388683,
+          "usdc": 68.83531961081,
+          "usdt": 169.07359649579
         },
         "daily_usd_m": {
-          "fiat": -389.45581495,
-          "others": -105.78947284,
-          "total": -495.24528779,
-          "usdc": -184.50210402,
-          "usdt": -204.95371093
+          "fiat": -379.9789214,
+          "others": -105.94224777,
+          "total": -485.92116917,
+          "usdc": -185.18181419,
+          "usdt": -194.79710721
         },
         "date": "2027-01-01",
         "missing_30d_dates": {},
         "rolling_30d_usd_b": {
-          "fiat": -4.07610399595,
-          "others": 1.65770292216,
-          "total": -2.41840107379,
-          "usdc": 0.02123048398,
-          "usdt": -4.09733447993
+          "fiat": -4.0666271024,
+          "others": 1.65755014723,
+          "total": -2.40907695517,
+          "usdc": 0.02055077381,
+          "usdt": -4.08717787621
         },
         "status": "provisional",
         "window_start": "2026-12-03"
